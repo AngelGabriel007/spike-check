@@ -110,8 +110,10 @@ private fun VerdictCard(
 
         budget?.let { b ->
             val after = b.remainingToday - v.caloriesEstimate
+            val fmt = java.text.NumberFormat.getIntegerInstance()
             Text(
-                if (after >= 0) "Leaves you $after kcal for today" else "Takes you ${-after} kcal over today's target",
+                if (after >= 0) "Leaves you ${fmt.format(after)} kcal for today"
+                else "Takes you ${fmt.format(-after)} kcal over today's target",
                 style = MaterialTheme.typography.bodyLarge,
             )
         }

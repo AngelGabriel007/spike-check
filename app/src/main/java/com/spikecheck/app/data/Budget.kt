@@ -52,9 +52,16 @@ data class DayBudget(
             val pastWeekendDays = generateSequence(monday.plusDays(5)) { it.plusDays(1) }
                 .takeWhile { it.isBefore(today) }
                 .toList()
-            // Banked from weekdays, minus anything already spent above target on earlier weekend days.
-            val banked = pastWeekdays.sumOf { target - (eatenByDay[it] ?: 0) } -
-                pastWeekendDays.sumOf { (eatenByDay[it] ?: 0) - target }
+            // Each logged weekday banks what was left under the full target, capped at the planned
+            // bank so a forgotten meal can't inflate the weekend. Days with nothing logged bank
+            // nothing (we don't know what was eaten). Overeating reduces the bank.
+            val banked = pastWeekdays.sumOf { day ->
+                val eaten = eatenByDay[day] ?: return@sumOf 0
+                minOf(target - eaten, profile.bankPerWeekday)
+            } - pastWeekendDays.sumOf { day ->
+                val eaten = eatenByDay[day] ?: return@sumOf 0
+                eaten - target
+            }
 
             val todayTarget = when (today.dayOfWeek) {
                 DayOfWeek.SATURDAY -> target + banked.coerceAtLeast(0) / 2

@@ -37,6 +37,17 @@ class BudgetAndRulesTest {
         assertEquals(2900, b.todayTarget)
     }
 
+    @Test fun unloggedDaysBankNothing() {
+        val b = DayBudget.compute(monday.plusDays(1), profile, emptyMap())
+        assertEquals(0, b.bankedSoFar)
+    }
+
+    @Test fun undereatingIsCappedAtPlannedBankButOvereatingCounts() {
+        val eaten = mapOf(monday to 1200, monday.plusDays(1) to 2700)
+        val b = DayBudget.compute(monday.plusDays(2), profile, eaten)
+        assertEquals(200 - 300, b.bankedSoFar)
+    }
+
     @Test fun alertAt70Percent() {
         val b = DayBudget.compute(monday, profile, mapOf(monday to 1540)) // 70% of 2200
         assertEquals(AlertLevel.APPROACHING, b.alertLevel)
