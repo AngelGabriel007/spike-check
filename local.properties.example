@@ -1,0 +1,3 @@
+# Copy to local.properties (git-ignored) and fill in.
+# Android Studio adds sdk.dir automatically.
+ANTHROPIC_API_KEY=sk-ant-...
