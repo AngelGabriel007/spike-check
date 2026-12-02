@@ -73,9 +73,9 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
   <header class="card" style="gap:16px">
     <div class="num">Spike Check · design review</div>
     <h1>every screen, in one place<span>.</span></h1>
-    <p class="lede">33 screens from the live web app, numbered in the order you meet them. Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
+    <p class="lede">40 screens from the live web app. Screens keep their numbers so your notes stay attached; new ones are 34–40. Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
     <div class="steps">
-      <div class="card" style="background:var(--soft)"><b>1</b><h3>Look through</h3><p class="muted">Screens are grouped: opening and setup, Today, scanning, and Settings.</p></div>
+      <div class="card" style="background:var(--soft)"><b>1</b><h3>Look through</h3><p class="muted">Screens are grouped: setup, Today, Plate, adding food, Settings and Fasting.</p></div>
       <div class="card" style="background:var(--soft)"><b>2</b><h3>Write your changes</h3><p class="muted">Type under any screen and tap Save. Words, layout, colours, features: anything goes.</p></div>
       <div class="card" style="background:var(--soft)"><b>3</b><h3>Tell me "go"</h3><p class="muted">Say so in chat. I'll read every note, confirm the plan with you, then update the app.</p></div>
     </div>
@@ -88,27 +88,29 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       <span class="node ink">1 Splash</span><span class="arrow">→</span>
       <span class="node">2–9 Setup (first time only)</span><span class="arrow">→</span>
       <span class="node ink">10–13 Today</span><span class="arrow">⇄</span>
-      <span class="node ink">14–17 Scan</span><span class="arrow">→</span>
+      <span class="node ink">34–38 Plate</span><span class="arrow">→</span>
+      <span class="node">36 Add to a meal</span><span class="arrow">→</span>
+      <span class="node ink">14–17 Label · Meal · Type it · Nigerian</span><span class="arrow">→</span>
       <span class="node">18 Checking</span><span class="arrow">→</span>
-      <span class="node ink">19–20 Verdict</span><span class="arrow">→</span>
-      <span class="node">Log it → back to Today</span>
+      <span class="node ink">19, 20, 40 Verdict</span><span class="arrow">→</span>
+      <span class="node">Log it → back to Plate</span>
       <span class="node ink">24–33 Fast</span>
     </div>
-    <p class="muted">Fast (24–33) and Settings (22–23) are always one tap away in the bottom bar. If a check fails, you see screen 21.</p>
+    <p class="muted">The bottom bar is Today · Plate · Fast · Settings. Favourites and recent foods add in one tap from screen 36, skipping the check. If a check fails, you see screen 21.</p>
   </section>
 
   <section class="card" aria-labelledby="scan-h">
-    <h2 id="scan-h">How the scan pages work</h2>
-    <p class="muted">There are four ways to check a food. Three ask Claude, and one uses a list built into the app.</p>
+    <h2 id="scan-h">How adding food works</h2>
+    <p class="muted">Tap + on a meal in Plate (or the search, camera or label buttons at the top). There are four ways to check a food. Three ask Claude, and one uses a list built into the app. Whatever you log goes into the meal and day you picked.</p>
     <div class="scan-grid">
       <div class="lane">
         <span class="pill ai">Asks Claude</span>
         <h3>Label (screen 14)</h3>
         <ol>
-          <li>You take or choose a photo of the ingredients or nutrition panel.</li>
+          <li>Take photo opens the camera; Choose from gallery uses one you already took.</li>
           <li>The photo is shrunk on your phone, then sent to Claude with Spike Check's nutrition instructions.</li>
-          <li>Claude reads the label and works out one typical serving.</li>
-          <li>Calories come from the label, so the number is exact or close.</li>
+          <li>Claude reads the per-100 g values, the serving size and the pack size.</li>
+          <li>You pick a serving, the whole pack, 50 g, 100 g, or type the exact weight. The numbers come straight from the label.</li>
         </ol>
       </div>
       <div class="lane">
@@ -116,7 +118,7 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
         <h3>Meal (screen 15)</h3>
         <ol>
           <li>You photograph your plate from above.</li>
-          <li>Claude names the food and estimates the portion it can see.</li>
+          <li>Claude names the food, estimates the portion and its weight, and its per-100 g values.</li>
           <li>Calories come back as a range, for example 600–780 kcal, because oil and sauces are hidden.</li>
           <li>The verdict carries a warning that photos can be 30–50% out.</li>
         </ol>
@@ -135,18 +137,18 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
         <span class="pill local">Built in · free · instant</span>
         <h3>Nigerian (screen 17)</h3>
         <ol>
-          <li>You search 32 common dishes: swallows, soups, rice, beans, snacks.</li>
+          <li>You search 33 common dishes: swallows, soups, rice, beans, snacks.</li>
           <li>Each has a typical home portion, a calorie range and a blood-sugar rating written into the app.</li>
           <li>Nothing is sent anywhere, and it works offline.</li>
-          <li>The numbers are estimates to check during your 4-week trial.</li>
+          <li>Figures come from the FAO West African food table and scale to the weight you enter.</li>
         </ol>
       </div>
     </div>
     <h3 style="margin-top:8px">What Claude sends back</h3>
-    <p class="muted">Every check, from any of the four, ends on the same verdict card (19–20): the food's name and portion, calories, likely blood-sugar impact (Low, Medium or High) with a reason, up to three ingredients to watch, and a quality rating (Good, OK or Limit). Claude judges blood sugar from sugars, refined starch, fibre, protein and fat, the same idea as glycaemic index and load. It can't measure insulin, so it's always "likely".</p>
+    <p class="muted">Every check, from any of the four, ends on the same verdict card (19, 20, 40): a "How much are you having?" table with kcal, carbs and sugars, then the food's name and portion, calories, likely blood-sugar impact (Low, Medium or High) with a reason, up to three ingredients to watch, and a quality rating (Good, OK or Limit). Claude judges blood sugar from sugars, refined starch, fibre, protein and fat, the same idea as glycaemic index and load. It can't measure insulin, so it's always "likely". The rating moves with the amount: a small portion of rice can be Medium where a full plate is High (screen 40).</p>
     <h3 style="margin-top:8px">What happens after the verdict</h3>
     <div class="after">
-      <div><strong>Log it</strong>Saves the food to today using the middle of the calorie range. Today's total, alerts, score and encouragement update.</div>
+      <div><strong>Log it</strong>Saves the amount you chose to the meal you picked (Breakfast, Lunch, Dinner, Snacks or Drinks). Plate, Today, alerts and the score update.</div>
       <div><strong>Log as treat</strong>The same, tagged as a treat. The food is added to your treat list for weekend ideas.</div>
       <div><strong>Find cheaper</strong>Packaged products only. Opens Trolley's price search for that product in a new tab.</div>
       <div><strong>Skip</strong>Nothing is saved. Useful when you're only checking in a shop.</div>
@@ -161,7 +163,7 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
   <section class="card" aria-labelledby="noticed-h">
     <h2 id="noticed-h">Things I noticed while capturing these</h2>
     <ul class="issues">
-      <li>Screens 12 and 23: the line at the bottom says "Not saved". That's only because these were captured in a test preview. In the real app it says your log is saved to your account.</li>
+      <li>All screens use sample food for Wednesday 2 December. Foods logged before the Plate update show "–" for carbs and sugars because those weren't stored then.</li>
       <li>There's no barcode scanning in the web version, because claude.ai pages can't reach the product database. It comes back in the Android app.</li>
       <li>Gym calories are typed in by hand here. The automatic Google Fit / Health Connect link only works in the Android app.</li>
     </ul>
@@ -193,20 +195,29 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       ["08", "08-treats", "Favourite treats", ["Tiles pop in and icons draw.", "Pick any, or add your own."]],
       ["09", "09-all-set", "You're all set", ["Tick and dots burst.", "Summary of your choices, including your goal, then Start."]]
     ]},
-    { title: "Today", blurb: "Your home screen. Shown here with sample entries, close to the 70% warning.", screens: [
-      ["10", "10-today", "Today: banner and calories", ["\"No food logged yet today\" banner when nothing is logged; dismiss for the day. Hidden while fasting.", "Black card: eaten vs today's target, bar turns amber then red.", "Your goal and goal date show under the card."]],
-      ["11", "11-today-week", "Today: week, gym and score", ["Week chart with today ringed.", "Gym calories typed in, shown separately.", "Daily score out of 100."]],
-      ["12", "12-today-food", "Today: food list and encouragement", ["Everything logged today with badges; bin icon deletes.", "Smaller encouragement card at the bottom (verse or quote picked using COM-B)."]],
+    { title: "Today", blurb: "Your home screen, shown with sample food close to the 70% warning.", screens: [
+      ["10", "10-today", "Today: calories and weekend bank", ["Ring with calories eaten inside; % used, kcal left and gym burned on the right.", "Weekend bank jar. When a weekday banks calories, a coin drops in and a \"+200 kcal banked\" tag pops up.", "\"No food logged yet\" banner appears at the top on days with nothing logged."]],
+      ["11", "11-today-week", "Today: week, gym and weigh-in", ["Week chart with today ringed.", "Gym calories typed in, shown separately.", "Compact weight row under the gym card. Shows \"Due this week\" when a weigh-in is due; tap to open."]],
+      ["12", "12-today-food", "Today: score, plate summary and encouragement", ["Daily score out of 100.", "Today's plate: each meal with its spike dot, items and kcal. Tap to open Plate.", "Encouragement card at the bottom (verse or quote picked using COM-B)."]],
+      ["39", "39-weight", "Today: weight opened", ["Tap the weight row to open it: trend chart against your planned pace, goal and goal date.", "Update logs this week's weight; tap the header to fold it away."]],
       ["13", "13-alert", "Warning pop-up", ["Appears when a log crosses your warning level, and again at 100%.", "Includes a fitting verse and one action."]]
     ]},
-    { title: "Scanning and the verdict", blurb: "See \"How the scan pages work\" above for what happens behind each one.", screens: [
-      ["14", "14-scan-label", "Scan: label photo", ["Take or choose a photo of the label, then Check this label."]],
-      ["15", "15-scan-meal", "Scan: meal photo", ["Photo of your plate, then Check this meal."]],
-      ["16", "16-scan-type", "Scan: type it", ["Describe a product or dish in words."]],
-      ["17", "17-scan-nigerian", "Scan: Nigerian dishes", ["Search 32 dishes; tap one for its verdict.", "Free, instant, offline."]],
+    { title: "Plate", blurb: "The food diary tab (design P3). Breakfast, Lunch, Dinner, Snacks and Drinks, with a likely-spike colour on everything.", screens: [
+      ["34", "34-plate", "Plate", ["‹ Today › arrows to move between days.", "Ring split by meal, each coloured green, amber or red by its likely spike, with kcal eaten and left.", "Type, photo and label buttons, then meals that fold open with kcal, carbs and sugars per food."]],
+      ["35", "35-plate-food", "Plate: tap a food", ["Add to favourites, Have again (adds another one now) or Delete.", "+ Add to lunch opens the add sheet for that meal."]],
+      ["36", "36-plate-add", "Add to a meal", ["Switch meal at the top.", "Scan a label, Photo of meal, Type it or Nigerian dish.", "Favourites and Recent: tap + to add in one tap, heart to keep at the top."]],
+      ["37", "37-plate-search", "Add: search", ["Searches your own foods and the Nigerian dishes as you type.", "Anything else: Check \"…\" with Claude."]],
+      ["38", "38-plate-yesterday", "Plate: another day", ["Go back to see or fill in an earlier day. New food is added to that day."]]
+    ]},
+    { title: "Adding food and the verdict", blurb: "See \"How adding food works\" above for what happens behind each one.", screens: [
+      ["14", "14-scan-label", "Label photo", ["Shows which meal and day you're adding to, with a back button to Plate.", "Note under the tabs says what each one is for.", "Take photo (camera) or Choose from gallery."]],
+      ["15", "15-scan-meal", "Meal photo", ["Photo of your plate from above, then Check this meal."]],
+      ["16", "16-scan-type", "Type it", ["Describe a product or dish in words."]],
+      ["17", "17-scan-nigerian", "Nigerian dishes", ["Search 33 dishes; tap one for its verdict.", "Free, instant, offline."]],
       ["18", "18-checking", "Checking", ["Shown while Claude looks (5–30 seconds).", "Stop cancels the check."]],
-      ["19", "19-verdict", "Verdict", ["Calories, what's left today, blood-sugar and quality badges, reasons, ingredients to watch."]],
-      ["20", "20-verdict-actions", "Verdict: actions", ["Log it, Log as treat, Find cheaper, Skip.", "Was the blood-sugar call right? No / Yes."]],
+      ["19", "19-verdict", "Verdict: how much?", ["Portion rows like Nutracheck: servings, whole pack, 50 g, 100 g, with kcal, carbs and sugars.", "Enter weight for the exact amount; everything below updates as you type."]],
+      ["40", "40-verdict-weight", "Verdict: your own weight", ["120 g of jollof instead of a 300 g plate.", "The blood-sugar rating drops to Medium, with a line explaining why."]],
+      ["20", "20-verdict-actions", "Verdict: add to a meal", ["Nutrition for the amount, reasons and ingredients to watch.", "Add to: Breakfast, Lunch, Dinner, Snacks or Drinks. Then Log it, Log as treat, Find cheaper or Skip.", "Was the blood-sugar call right? No / Yes."]],
       ["21", "21-error", "Couldn't check that", ["Plain-English reason and Try again."]]
     ]},
     { title: "Settings", blurb: "Change anything you chose in setup, plus the encouragement setting.", screens: [
@@ -223,7 +234,7 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       ["30", "30-fast-goal", "Goal reached", ["Ring turns green, tick and dots burst.", "End now or keep going."]],
       ["31", "31-fast-breathe", "Breathe", ["Sun rises as you breathe in (4 s), holds (4 s), sinks as you breathe out (6 s).", "Five breaths, with Psalm 46:10."]],
       ["32", "32-fast-end", "Fast finished", ["How long you fasted.", "Break-your-fast-gently tips matched to the length; Log first meal."]],
-      ["33", "33-today-fasting", "Today while fasting", ["Fasting card under your calories; tap to open the Fast tab."]]
+      ["33", "33-today-fasting", "Today while fasting", ["Fasting card under the weekend bank; tap to open the Fast tab."]]
     ]}
   ];
 
