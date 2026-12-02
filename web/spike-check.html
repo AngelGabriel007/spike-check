@@ -412,6 +412,30 @@ h2 { font-size: 20px; margin-top: 10px; }
 .tab-about { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 18px; background: var(--surface); font-size: 14px; line-height: 1.4; }
 .tab-about strong { font-size: 15px; }
 .tab-about span { color: var(--muted); }
+.macros { grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); }
+.portions { padding: 16px 0 12px; gap: 0; }
+.portions h3 { margin: 0 16px 8px; }
+.portions > p { margin: 10px 16px 0; }
+.pt-row { display: grid; grid-template-columns: minmax(0, 1fr) 54px 54px 58px; align-items: center; gap: 6px; width: 100%; min-height: 52px; padding: 6px 12px 6px 16px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; box-sizing: border-box; }
+.pt-head { min-height: 28px; border-top: 0; cursor: default; font-size: 12px; font-weight: 600; color: var(--muted); }
+.pt-head span:not(.pt-label), .pt-num { text-align: right; font-variant-numeric: tabular-nums; }
+.pt-label { font-size: 15px; line-height: 1.3; }
+.pt-num { font-size: 15px; }
+.pt-row[aria-pressed="true"] { background: var(--ink); color: var(--ink-fg); }
+.pt-row[aria-pressed="true"] .pt-label { font-weight: 600; }
+.pt-weigh { grid-template-columns: 36px minmax(0, 1fr) auto; cursor: text; }
+.pt-weigh input { border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--fg); min-height: 44px; width: 100%; padding: 0; }
+.pt-weigh input:focus { outline: none; }
+.pt-weigh:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+.pt-scale svg { width: 24px; height: 24px; }
+.pt-unit { color: var(--muted); font-size: 15px; }
+.meal-pick-title { margin: 8px 0 0; }
+.meal-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 30px; background: var(--surface); }
+.meal-pick button { min-height: 46px; border: 0; border-radius: 26px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 0 2px; }
+.meal-pick button[aria-checked="true"] { background: var(--ink); color: var(--ink-fg); }
+.meal-group { display: flex; flex-direction: column; gap: 8px; }
+.meal-head { display: flex; align-items: baseline; justify-content: space-between; padding: 4px 4px 0; }
+.meal-head h3 { margin: 0; }
 .preview { border-radius: 18px; }
 .field input, .field textarea, .search { border-radius: 16px; border-color: var(--line); }
 .dish { border-bottom-color: var(--line); border-radius: 0; padding: 14px 6px; }
@@ -511,7 +535,8 @@ h2 { font-size: 20px; margin-top: 10px; }
   // Calculated from the West African Food Composition Table (FAO/INFOODS 2019): a typical home recipe per
   // portion, light vs generous oil. Source and method: data/nigerian_dishes.py
   var DISHES = [{"name": "Eba (garri)", "portion": "1 fist-sized wrap, about 250g", "low": 330, "high": 440, "carbs": 91, "fibre": 6, "protein": 1, "fat": 1, "impact": "HIGH", "impactWhy": "Cassava starch with almost no fibre, so it digests very fast.", "quality": "LIMIT", "qualityWhy": "Very high in fast carbs and low in protein. Eat a smaller wrap with more soup.", "watch": [{"name": "Garri (cassava)", "reason": "Very high glycaemic load per portion."}], "recipe": ["110 g gari (toasted fermented cassava)"]}, {"name": "Pounded yam", "portion": "1 fist-sized wrap, about 250g", "low": 280, "high": 380, "carbs": 67, "fibre": 15, "protein": 6, "fat": 1, "impact": "HIGH", "impactWhy": "Pounding breaks down the yam starch, making it quick to absorb.", "quality": "LIMIT", "qualityWhy": "Large starch portion. Pair it with a leafy soup and protein.", "watch": [], "recipe": ["250 g yam, boiled"]}, {"name": "Amala (yam flour)", "portion": "1 wrap, about 250g", "low": 210, "high": 280, "carbs": 50, "fibre": 11, "protein": 5, "fat": 0, "impact": "MEDIUM", "impactWhy": "Dried yam flour keeps more fibre than pounded yam.", "quality": "OK", "qualityWhy": "Lighter than eba or pounded yam, but still mostly starch.", "watch": [], "recipe": ["75 g yam flour (elubo)"]}, {"name": "Fufu (cassava)", "portion": "1 wrap, about 250g", "low": 350, "high": 470, "carbs": 97, "fibre": 4, "protein": 2, "fat": 1, "impact": "HIGH", "impactWhy": "Fermented cassava is almost pure starch.", "quality": "LIMIT", "qualityWhy": "Low in fibre and protein.", "watch": [], "recipe": ["250 g cassava fermented paste (wet fufu)"]}, {"name": "Semovita", "portion": "1 wrap, about 250g", "low": 220, "high": 300, "carbs": 54, "fibre": 2, "protein": 8, "fat": 1, "impact": "HIGH", "impactWhy": "Made from refined wheat semolina.", "quality": "LIMIT", "qualityWhy": "Refined starch, low fibre.", "watch": [{"name": "Refined wheat", "reason": "Refined starch digests fast and spikes blood sugar."}], "recipe": ["75 g wheat flour, white"]}, {"name": "Wheat swallow", "portion": "1 wrap, about 250g", "low": 220, "high": 300, "carbs": 54, "fibre": 2, "protein": 8, "fat": 1, "impact": "MEDIUM", "impactWhy": "Usually made with more bran than semovita, which can slow it a little. Figures use white-flour values, as the FAO table has no wholewheat flour.", "quality": "OK", "qualityWhy": "One of the better swallow choices.", "watch": [], "recipe": ["75 g wheat flour, white"]}, {"name": "Oat swallow", "portion": "1 wrap, about 250g", "low": 240, "high": 330, "carbs": 45, "fibre": 8, "protein": 9, "fat": 6, "impact": "LOW", "impactWhy": "Oats are high in soluble fibre, which slows sugar release.", "quality": "GOOD", "qualityWhy": "A good swap for garri or pounded yam.", "watch": [], "recipe": ["75 g oats, rolled"]}, {"name": "Egusi soup", "portion": "1 bowl, about 300g", "low": 550, "high": 730, "carbs": 8, "fibre": 4, "protein": 42, "fat": 48, "impact": "LOW", "impactWhy": "Melon seeds, leaves and protein: very little starch.", "quality": "OK", "qualityWhy": "Nutritious, but rich: the melon seeds and palm oil make it calorie-dense.", "watch": [{"name": "Palm oil", "reason": "Most of the calories here. Ask for less oil."}], "recipe": ["40 g melon seed (egusi), dried", "60 g pumpkin leaves, boiled", "60 g beef, lean, stewed", "10 g fish, whole, dried", "5 g crayfish, dried", "15 g onion, raw", "15–35 g palm oil, red"]}, {"name": "Efo riro", "portion": "1 bowl, about 300g", "low": 400, "high": 530, "carbs": 10, "fibre": 8, "protein": 37, "fat": 29, "impact": "LOW", "impactWhy": "Mostly leafy greens and protein.", "quality": "GOOD", "qualityWhy": "Plenty of vegetables. Watch the oil.", "watch": [{"name": "Palm oil", "reason": "Most of the calories here. Ask for less oil."}], "recipe": ["150 g amaranth leaves, boiled", "60 g beef, lean, stewed", "10 g fish, whole, dried", "5 g crayfish, dried", "5 g locust bean, fermented (iru)", "40 g pepper, sweet red (tatashe)", "15 g onion, raw", "15–30 g palm oil, red"]}, {"name": "Okra soup", "portion": "1 bowl, about 300g", "low": 250, "high": 340, "carbs": 7, "fibre": 7, "protein": 29, "fat": 15, "impact": "LOW", "impactWhy": "Okra is high in soluble fibre, which slows digestion.", "quality": "GOOD", "qualityWhy": "Light and fibre-rich.", "watch": [], "recipe": ["150 g okra, boiled", "50 g beef, lean, stewed", "10 g fish, whole, dried", "5 g crayfish, dried", "30 g pumpkin leaves, boiled", "5–15 g palm oil, red"]}, {"name": "Ogbono soup", "portion": "1 bowl, about 300g", "low": 470, "high": 600, "carbs": 3, "fibre": 5, "protein": 31, "fat": 43, "impact": "LOW", "impactWhy": "Seed-based, very low in starch.", "quality": "OK", "qualityWhy": "Filling, but ogbono and palm oil are both high in fat.", "watch": [{"name": "Palm oil", "reason": "Adds a lot of calories. Ask for less oil."}], "recipe": ["25 g dika nut (ogbono), dried", "60 g beef, lean, stewed", "10 g fish, whole, dried", "5 g crayfish, dried", "30 g pumpkin leaves, boiled", "15–30 g palm oil, red"]}, {"name": "Banga soup", "portion": "1 bowl, about 300g", "low": 430, "high": 570, "carbs": 1, "fibre": 0, "protein": 28, "fat": 42, "impact": "LOW", "impactWhy": "Palm-fruit base with very little starch.", "quality": "LIMIT", "qualityWhy": "Very high in fat from the palm fruit.", "watch": [{"name": "Palm fruit", "reason": "Very high in fat and calories."}], "recipe": ["50 g beef, lean, stewed", "15 g fish, whole, dried", "5 g crayfish, dried", "15 g onion, raw", "30–45 g palm oil, red"]}, {"name": "Pepper soup (goat)", "portion": "1 bowl, about 350g", "low": 180, "high": 250, "carbs": 2, "fibre": 1, "protein": 35, "fat": 8, "impact": "LOW", "impactWhy": "Broth and protein, almost no carbs.", "quality": "GOOD", "qualityWhy": "Lean, high-protein choice.", "watch": [], "recipe": ["120 g goat, lean, boiled", "15 g onion, raw", "15 g pepper, green"]}, {"name": "Afang soup", "portion": "1 bowl, about 300g", "low": 360, "high": 490, "carbs": 6, "fibre": 6, "protein": 33, "fat": 28, "impact": "LOW", "impactWhy": "Leafy greens and protein.", "quality": "GOOD", "qualityWhy": "Vegetable-rich.", "watch": [{"name": "Palm oil", "reason": "Most of the calories here. Ask for less oil."}], "recipe": ["100 g waterleaf, boiled", "60 g pumpkin leaves, boiled", "60 g beef, lean, stewed", "10 g fish, whole, dried", "5 g crayfish, dried", "15–30 g palm oil, red"]}, {"name": "Tomato stew", "portion": "1 ladle, about 150g", "low": 140, "high": 270, "carbs": 8, "fibre": 3, "protein": 2, "fat": 18, "impact": "LOW", "impactWhy": "Tomatoes and peppers are low in starch.", "quality": "OK", "qualityWhy": "Calories depend mostly on how much oil is used.", "watch": [{"name": "Vegetable oil", "reason": "Stews often use a lot. Skim the oil off the top."}], "recipe": ["100 g tomato, raw", "30 g pepper, sweet red (tatashe)", "15 g onion, raw", "10 g tomato paste", "10–25 g vegetable oil"]}, {"name": "Jollof rice", "portion": "1 plate, about 300g", "low": 370, "high": 530, "carbs": 66, "fibre": 3, "protein": 7, "fat": 17, "impact": "HIGH", "impactWhy": "White rice digests quickly. Oil slows it slightly.", "quality": "OK", "qualityWhy": "Halve the rice and add salad or protein.", "watch": [{"name": "White rice", "reason": "High glycaemic index."}], "recipe": ["230 g rice, white, boiled", "40 g tomato, raw", "20 g pepper, sweet red (tatashe)", "10 g onion, raw", "10 g tomato paste", "8–25 g vegetable oil"]}, {"name": "Fried rice", "portion": "1 plate, about 300g", "low": 400, "high": 520, "carbs": 65, "fibre": 3, "protein": 6, "fat": 19, "impact": "HIGH", "impactWhy": "White rice base.", "quality": "OK", "qualityWhy": "Has some vegetables, but oily.", "watch": [], "recipe": ["230 g rice, white, boiled", "25 g pepper, sweet red (tatashe)", "25 g pepper, green", "10 g onion, raw", "12–25 g vegetable oil"]}, {"name": "Ofada rice and ayamase", "portion": "1 plate with stew, about 350g", "low": 730, "high": 950, "carbs": 78, "fibre": 6, "protein": 29, "fat": 45, "impact": "MEDIUM", "impactWhy": "Unpolished local rice has more fibre than white rice.", "quality": "LIMIT", "qualityWhy": "The ayamase stew is very oily.", "watch": [{"name": "Palm oil", "reason": "Ayamase uses a lot of oil."}], "recipe": ["250 g rice, red native (ofada), boiled", "60 g pepper, green", "60 g beef, lean, stewed", "5 g locust bean, fermented (iru)", "25–50 g palm oil, red"]}, {"name": "Coconut rice", "portion": "1 plate, about 300g", "low": 450, "high": 540, "carbs": 65, "fibre": 3, "protein": 6, "fat": 23, "impact": "HIGH", "impactWhy": "White rice with coconut fat.", "quality": "OK", "qualityWhy": "Rich and calorie-dense.", "watch": [], "recipe": ["230 g rice, white, boiled", "60 g coconut milk", "15 g pepper, sweet red (tatashe)", "15 g onion, raw", "5–15 g vegetable oil"]}, {"name": "Beans porridge (ewa)", "portion": "1 bowl, about 300g", "low": 390, "high": 530, "carbs": 43, "fibre": 11, "protein": 23, "fat": 19, "impact": "LOW", "impactWhy": "Beans are high in fibre and protein: a slow, steady rise.", "quality": "GOOD", "qualityWhy": "One of the best everyday choices.", "watch": [{"name": "Palm oil", "reason": "Adds calories. Go easy."}], "recipe": ["220 g cowpea (beans), boiled", "25 g pepper, sweet red (tatashe)", "15 g onion, raw", "5 g crayfish, dried", "10–25 g palm oil, red"]}, {"name": "Moi moi", "portion": "1 wrap, about 150g", "low": 280, "high": 340, "carbs": 25, "fibre": 6, "protein": 17, "fat": 15, "impact": "LOW", "impactWhy": "Steamed bean pudding: fibre and protein.", "quality": "GOOD", "qualityWhy": "Excellent choice.", "watch": [], "recipe": ["45 g cowpea (beans), dry", "20 g egg, boiled", "5 g crayfish, dried", "25 g pepper, sweet red (tatashe)", "5 g onion, raw", "8–15 g vegetable oil"]}, {"name": "Akara", "portion": "5 balls, about 120g", "low": 300, "high": 390, "carbs": 26, "fibre": 7, "protein": 12, "fat": 21, "impact": "LOW", "impactWhy": "Bean-based, but deep-fried.", "quality": "OK", "qualityWhy": "Good protein, but fried.", "watch": [{"name": "Deep frying", "reason": "Absorbs oil, which raises calories sharply."}], "recipe": ["50 g cowpea (beans), dry", "10 g onion, raw", "5 g pepper, sweet red (tatashe)", "15–25 g vegetable oil"]}, {"name": "Boiled yam", "portion": "3 slices, about 250g", "low": 280, "high": 380, "carbs": 67, "fibre": 15, "protein": 6, "fat": 1, "impact": "MEDIUM", "impactWhy": "Whole boiled yam releases sugar more slowly than pounded yam.", "quality": "OK", "qualityWhy": "Pair it with egg sauce or vegetables.", "watch": [], "recipe": ["250 g yam, boiled"]}, {"name": "Yam porridge (asaro)", "portion": "1 bowl, about 350g", "low": 460, "high": 590, "carbs": 71, "fibre": 16, "protein": 10, "fat": 19, "impact": "HIGH", "impactWhy": "Mashed yam cooked soft digests quickly.", "quality": "OK", "qualityWhy": "Starchy and oily.", "watch": [{"name": "Palm oil", "reason": "Adds calories. Go easy."}], "recipe": ["250 g yam, boiled", "30 g tomato, raw", "20 g pepper, sweet red (tatashe)", "5 g crayfish, dried", "10 g onion, raw", "10–25 g palm oil, red"]}, {"name": "Fried plantain (dodo)", "portion": "1 plantain, about 150g", "low": 320, "high": 540, "carbs": 49, "fibre": 3, "protein": 2, "fat": 24, "impact": "MEDIUM", "impactWhy": "Ripe plantain is sweet; frying adds fat, which slows it slightly.", "quality": "LIMIT", "qualityWhy": "Grill or boil it instead.", "watch": [{"name": "Deep frying", "reason": "Absorbs oil, which raises calories sharply."}], "recipe": ["150 g plantain, ripe, raw", "12–36 g vegetable oil"]}, {"name": "Boiled unripe plantain", "portion": "1 plantain, about 150g", "low": 190, "high": 260, "carbs": 45, "fibre": 9, "protein": 3, "fat": 2, "impact": "LOW", "impactWhy": "Unripe plantain is rich in resistant starch.", "quality": "GOOD", "qualityWhy": "A good swap for ripe or fried plantain.", "watch": [], "recipe": ["150 g plantain, unripe, boiled"]}, {"name": "Puff-puff", "portion": "5 pieces, about 100g", "low": 300, "high": 370, "carbs": 40, "fibre": 1, "protein": 5, "fat": 17, "impact": "HIGH", "impactWhy": "Sweet fried dough made with white flour and sugar.", "quality": "LIMIT", "qualityWhy": "A treat food.", "watch": [{"name": "White flour", "reason": "Refined starch digests fast and spikes blood sugar."}, {"name": "Added sugar", "reason": "Raises blood sugar quickly."}, {"name": "Deep frying", "reason": "Absorbs oil, which raises calories sharply."}], "recipe": ["45 g wheat flour, white", "8 g sugar", "12–20 g vegetable oil"]}, {"name": "Chin chin", "portion": "1 handful, about 50g", "low": 220, "high": 250, "carbs": 29, "fibre": 1, "protein": 4, "fat": 12, "impact": "HIGH", "impactWhy": "Fried, sweetened flour.", "quality": "LIMIT", "qualityWhy": "Easy to overeat.", "watch": [{"name": "White flour", "reason": "Refined starch digests fast and spikes blood sugar."}, {"name": "Added sugar", "reason": "Raises blood sugar quickly."}], "recipe": ["30 g wheat flour, white", "6 g sugar", "4 g margarine", "3 g milk powder, whole", "5–9 g vegetable oil"]}, {"name": "Meat pie", "portion": "1 pie, about 120g", "low": 410, "high": 470, "carbs": 41, "fibre": 3, "protein": 13, "fat": 24, "impact": "MEDIUM", "impactWhy": "Pastry is refined flour and fat.", "quality": "LIMIT", "qualityWhy": "High in fat.", "watch": [{"name": "White flour", "reason": "Refined starch digests fast and spikes blood sugar."}], "recipe": ["50 g wheat flour, white", "25 g beef, minced, stewed", "20 g yam, raw (for frying weight)", "20–28 g margarine"]}, {"name": "Suya (beef)", "portion": "1 stick, about 100g", "low": 240, "high": 270, "carbs": 1, "fibre": 1, "protein": 30, "fat": 14, "impact": "LOW", "impactWhy": "Grilled meat with a peanut spice mix.", "quality": "GOOD", "qualityWhy": "High protein.", "watch": [], "recipe": ["85 g beef, lean, grilled", "12 g groundnut flour, full fat (for yaji)", "2–5 g vegetable oil"]}, {"name": "Agege bread", "portion": "2 slices, about 100g", "low": 210, "high": 290, "carbs": 50, "fibre": 3, "protein": 8, "fat": 1, "impact": "HIGH", "impactWhy": "Soft white bread with added sugar.", "quality": "LIMIT", "qualityWhy": "Refined and sweetened.", "watch": [{"name": "White flour", "reason": "Refined starch digests fast and spikes blood sugar."}, {"name": "Added sugar", "reason": "Raises blood sugar quickly."}], "recipe": ["100 g bread, white"]}, {"name": "Pap (ogi/akamu) with milk and sugar", "portion": "1 bowl, about 300ml", "low": 210, "high": 280, "carbs": 40, "fibre": 4, "protein": 6, "fat": 6, "impact": "HIGH", "impactWhy": "Fermented maize starch plus sugar.", "quality": "OK", "qualityWhy": "Skip the sugar or add groundnuts to slow it down.", "watch": [{"name": "Added sugar", "reason": "Raises blood sugar quickly."}], "recipe": ["300 g ogi (fermented maize porridge)", "30 g evaporated milk", "10 g sugar"]}].map(function (x) {
-    return Object.assign({ confidence: "MEDIUM", source: "dish" }, x);
+    var m = /about\s*(\d+)\s*(g|ml)/i.exec(x.portion || "");
+    return Object.assign({ confidence: "MEDIUM", source: "dish", baseG: m ? +m[1] : null, unit: m && m[2].toLowerCase() === "ml" ? "ml" : "g", sugars: null, servings: [] }, x);
   });
 
   // ---------- State ----------
@@ -676,14 +701,17 @@ h2 { font-size: 20px; margin-top: 10px; }
     "- Up to 3 ingredients worth watching (hidden sugars such as glucose syrup or maltodextrin, refined flour, lots of oil, trans fats), each with a short reason. Use an empty list if nothing stands out.",
     "- Overall quality: GOOD (eat freely), OK (fine in sensible portions) or LIMIT (occasional food), with a one-sentence reason.",
     "You know Nigerian dishes well (swallows such as eba, pounded yam, amala and fufu; soups such as egusi, efo riro, okra and ogbono; jollof and fried rice; beans, moi moi, akara, plantain, puff-puff, chin chin, suya) and their typical portions and oil use.",
+    "- portionGrams: the weight in grams of the portion you judged (or its volume in ml for drinks), with unit \"g\" or \"ml\". Calories and blood-sugar impact are for this portion.",
+    "- per100: nutrition per 100 g (or 100 ml): kcal, carbs (UK-style carbohydrate, excluding fibre), sugars, fat, protein and fibre, in grams except kcal. For a label, copy these exactly from the per-100 g column, or convert from per-serving values if that is all it shows. For a meal or description, give your best estimate for the whole dish as eaten.",
+    "- servings: portion sizes printed on the pack, plus the whole pack if its size is shown, as [{\"label\": \"1/3 of a pack\", \"grams\": 83}]. Use an empty list for meals and when none are shown.",
     "Write in plain British English for a non-expert. Keep each reason to one short sentence. Name the food the way a person would say it. Set isPackaged to true only for a packaged supermarket product.",
     "Reply with only one JSON object in exactly this shape:",
-    '{"recognised": true, "name": "Jollof rice", "portion": "1 plate, about 300g", "caloriesLow": 450, "caloriesHigh": 600, "confidence": "MEDIUM", "bloodSugarImpact": "HIGH", "bloodSugarReason": "...", "watchIngredients": [{"name": "White rice", "reason": "..."}], "quality": "OK", "qualityReason": "...", "isPackaged": false}',
+    '{"recognised": true, "name": "Jollof rice", "portion": "1 plate, about 300g", "portionGrams": 300, "unit": "g", "caloriesLow": 450, "caloriesHigh": 600, "per100": {"kcal": 175, "carbs": 24, "sugars": 2, "fat": 7, "protein": 3, "fibre": 1}, "servings": [], "confidence": "MEDIUM", "bloodSugarImpact": "HIGH", "bloodSugarReason": "...", "watchIngredients": [{"name": "White rice", "reason": "..."}], "quality": "OK", "qualityReason": "...", "isPackaged": false}',
     "confidence is HIGH, MEDIUM or LOW. If there is no food or food label to judge, reply with recognised set to false and placeholder values elsewhere."
   ].join("\n");
 
   var TASKS = {
-    label: "The image is a photo of a food label (ingredients and/or nutrition panel). Read it and judge one typical serving. If the serving size isn't visible, use a typical UK serving and say so in portion.",
+    label: "The image is a photo of a food label (ingredients and/or nutrition panel). Read it. Take per100 exactly from the label. For portionGrams use the pack's stated serving; if none is shown, use a typical UK serving and say so in portion. List the pack's servings and whole-pack size in servings when shown.",
     meal: "The image is a photo of a meal or food about to be eaten. Identify it, estimate the portion shown, and judge it.",
     describe: "The person described what they are eating or thinking of buying (below). Judge it, using typical UK product or portion values when they give no amount, and say what you assumed in portion."
   };
@@ -691,11 +719,23 @@ h2 { font-size: 20px; margin-top: 10px; }
   function normalise(r, source) {
     if (!r || typeof r !== "object" || r.recognised === false) return null;
     var up = function (v, ok, dflt) { v = String(v || "").toUpperCase(); return ok.indexOf(v) >= 0 ? v : dflt; };
+    var num = function (x) { var n = Number(x); return x !== null && x !== "" && isFinite(n) && n >= 0 ? n : null; };
     var lo = Math.max(0, Math.round(Number(r.caloriesLow) || 0)), hi = Math.max(0, Math.round(Number(r.caloriesHigh) || 0));
+    var baseG = num(r.portionGrams); baseG = baseG > 0 && baseG <= 5000 ? Math.round(baseG) : null;
+    var p100 = r.per100 && typeof r.per100 === "object" ? r.per100 : {};
+    var at = function (k) { var x = num(p100[k]); return x != null && baseG ? Math.round(x * baseG / 10) / 10 : null; };
+    var exact = false;
+    if (source === "label" && baseG && num(p100.kcal) != null) { lo = hi = Math.round(num(p100.kcal) * baseG / 100); exact = true; }
     if (!lo && !hi) return null;
+    var seen = {};
+    var servings = (Array.isArray(r.servings) ? r.servings : []).map(function (s) {
+      var g = num(s && s.grams); return g > 0 && g <= 5000 ? { label: String((s && s.label) || "").slice(0, 40) || Math.round(g) + " g", g: Math.round(g) } : null;
+    }).filter(function (s) { if (!s || seen[s.g]) return false; seen[s.g] = 1; return true; }).slice(0, 4);
     return {
       name: String(r.name || "Food").slice(0, 80), portion: String(r.portion || "").slice(0, 120),
       low: Math.min(lo || hi, hi || lo), high: Math.max(lo, hi),
+      baseG: baseG, unit: String(r.unit || "").toLowerCase() === "ml" ? "ml" : "g", exact: exact, servings: servings,
+      carbs: at("carbs"), sugars: at("sugars"), fat: at("fat"), protein: at("protein"), fibre: at("fibre"),
       confidence: up(r.confidence, ["HIGH", "MEDIUM", "LOW"], "MEDIUM"),
       impact: up(r.bloodSugarImpact, ["LOW", "MEDIUM", "HIGH"], "MEDIUM"),
       impactWhy: String(r.bloodSugarReason || "").slice(0, 240),
@@ -768,14 +808,59 @@ h2 { font-size: 20px; margin-top: 10px; }
     S.treatBusy = false; render();
   }
 
+  // ---------- Amounts, spike scaling and meals ----------
+  var MEALS = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["dinner", "Dinner"], ["snack", "Snacks"]];
+  function mealFor(ts) {
+    var hr = new Date(ts).getHours();
+    return hr >= 5 && hr < 11 ? "breakfast" : hr >= 11 && hr < 15 ? "lunch" : hr >= 17 && hr < 22 ? "dinner" : "snack";
+  }
+  function portionRows(v) {
+    if (!v.baseG) return [];
+    var u = v.unit, rows = [], seen = {};
+    function add(label, g) { g = Math.round(g); if (g > 0 && !seen[g]) { seen[g] = 1; rows.push({ label: label, g: g }); } }
+    if (v.source === "label") {
+      v.servings.forEach(function (s) { add(s.label, s.g); });
+      add("Serving (" + v.baseG + " " + u + ")", v.baseG);
+      add("50 " + u, 50); add("100 " + u, 100);
+    } else {
+      add((v.source === "dish" ? "Typical portion" : "Your portion") + " (" + v.baseG + " " + u + ")", v.baseG);
+      add("Half portion (" + Math.round(v.baseG / 2) + " " + u + ")", v.baseG / 2);
+      add("100 " + u, 100);
+    }
+    return rows;
+  }
+  function amountOf(v) { return v.baseG ? (S.amountG > 0 ? S.amountG : v.baseG) : null; }
+  function scaled(v, g) {
+    var f = v.baseG && g ? g / v.baseG : 1;
+    var r = function (x) { return x == null ? null : x * f; };
+    return { f: f, low: Math.round(v.low * f), high: Math.round(v.high * f), mid: Math.round((v.low + v.high) / 2 * f),
+      carbs: r(v.carbs), sugars: r(v.sugars), fat: r(v.fat), protein: r(v.protein), fibre: r(v.fibre), impact: impactAt(v, f) };
+  }
+  // Glycaemic-load style scaling, anchored so the typical portion keeps the rating it was given.
+  // Bands: under 10 low, 10-19 medium, 20+ high. Low-carb foods can't climb far however much is eaten.
+  function impactAt(v, f) {
+    if (!(f > 0) || Math.abs(f - 1) < 0.001) return v.impact;
+    var anchor = { LOW: 6, MEDIUM: 15, HIGH: 25 }[v.impact] || 15;
+    var score = anchor * f;
+    if (f > 1 && v.carbs != null) {
+      var giMax = { LOW: 0.55, MEDIUM: 0.69, HIGH: 1 }[v.impact] || 0.69;
+      score = Math.min(score, Math.max(anchor, giMax * v.carbs * f));
+    }
+    return score < 10 ? "LOW" : score < 20 ? "MEDIUM" : "HIGH";
+  }
+  function grams(x) { return x == null ? "–" : (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + " g"; }
+
   // ---------- Actions ----------
   async function logVerdict(asTreat) {
     var v = S.verdict; if (!v) return;
     var b = budget();
-    var kcal = Math.round((v.low + v.high) / 2);
+    var g = amountOf(v), sc = scaled(v, g);
+    var kcal = sc.mid;
     var before = b.level, after = levelAfter(b, kcal);
-    var row = { ts: Date.now(), day: dayKey(new Date()), name: v.name, portion: v.portion, kcal: kcal, low: v.low, high: v.high,
-      impact: v.impact, quality: v.quality, source: v.source, treat: !!asTreat };
+    var row = { ts: Date.now(), day: dayKey(new Date()), name: v.name,
+      portion: g ? (g === v.baseG ? v.portion || g + " " + v.unit : S.amountLabel || g + " " + v.unit) : v.portion,
+      kcal: kcal, low: sc.low, high: sc.high, grams: g || null, meal: S.meal || mealFor(Date.now()),
+      impact: sc.impact, quality: v.quality, source: v.source, treat: !!asTreat };
     try {
       row.id = await store.addLog(row);
       S.logs.push(row);
@@ -791,7 +876,7 @@ h2 { font-size: 20px; margin-top: 10px; }
   }
   function resetScan() {
     if (S.fileUrl) { try { URL.revokeObjectURL(S.fileUrl); } catch (e) {} }
-    S.file = null; S.fileUrl = null; S.photoErr = null; S.verdict = null; S.error = null; S.busy = null; S.note = null; S.feedback = null;
+    S.file = null; S.fileUrl = null; S.photoErr = null; S.amountG = null; S.meal = null; S.verdict = null; S.error = null; S.busy = null; S.note = null; S.feedback = null;
   }
   async function removeLog(id) {
     S.logs = S.logs.filter(function (l) { return l.id !== id; }); render();
@@ -999,7 +1084,7 @@ h2 { font-size: 20px; margin-top: 10px; }
           onclick: function () { loadTreatIdeas(b); }, text: S.treatBusy ? "Thinking…" : cached ? "Suggest again" : "Get treat ideas" }) : null);
     }
 
-    var list = todayLogs.length ? todayLogs.map(function (l) {
+    function logRow(l) {
       return h("div", { class: "log" },
         h("div", { class: "grow" },
           l.treat ? h("span", { class: "tag", text: "Treat" }) : null,
@@ -1007,6 +1092,14 @@ h2 { font-size: 20px; margin-top: 10px; }
           h("p", { class: "small muted", text: (l.portion ? l.portion + " · " : "") + fmt(l.kcal) + " kcal" }),
           h("div", { class: "row wrap", style: "gap:6px" }, impactBadge(l.impact), qualityBadge(l.quality))),
         h("button", { class: "icon-btn", "aria-label": "Delete " + l.name, onclick: function () { removeLog(l.id); } }, icon("trash")));
+    }
+    var list = todayLogs.length ? MEALS.map(function (m) {
+      var items = todayLogs.filter(function (l) { return (l.meal || mealFor(l.ts)) === m[0]; });
+      if (!items.length) return null;
+      var tot = items.reduce(function (a, l) { return a + (l.kcal || 0); }, 0);
+      return h("section", { class: "meal-group", "aria-label": m[1] },
+        h("div", { class: "meal-head" }, h("h3", { text: m[1] }), h("span", { class: "small muted", text: fmt(tot) + " kcal" })),
+        items.map(logRow));
     }) : [h("p", { class: "muted", text: "Nothing logged yet today." })];
 
     return h("main", { class: "stack" },
@@ -1164,27 +1257,89 @@ h2 { font-size: 20px; margin-top: 10px; }
     }
     var v = S.verdict; if (!v) { S.screen = "scan"; return viewScan(); }
     var b = budget();
-    var mid = Math.round((v.low + v.high) / 2), after = b.left - mid;
     var conf = v.confidence === "LOW" ? " (rough estimate)" : v.low !== v.high ? " (estimate)" : "";
+    var est = !v.exact && v.low !== v.high;
+    if (!S.meal) S.meal = mealFor(Date.now());
+
+    // Live part: everything that changes with the amount.
+    var live = h("div", { class: "stack", "aria-live": "polite" });
+    function fillLive() {
+      var g = amountOf(v), sc = scaled(v, g), after = b.left - sc.mid;
+      var moved = sc.impact !== v.impact;
+      live.textContent = "";
+      [h("div", { class: "big" }, range(sc.low, sc.high), h("small", { text: conf })),
+        g ? h("p", { class: "small muted", text: "For " + fmt(g) + " " + v.unit + (v.exact ? " · from the label" : "") }) : null,
+        S.note ? h("p", { class: "tiny muted", text: S.note }) : null,
+        h("p", { text: after >= 0 ? "Leaves you " + fmt(after) + " kcal for today" : "Takes you " + fmt(-after) + " kcal over today's target" }),
+        h("div", { class: "row wrap", style: "gap:8px" }, impactBadge(sc.impact), qualityBadge(v.quality)),
+        moved ? h("p", { class: "small", text: (sc.f > 1 ? "Higher" : "Lower") + " than a typical portion because of the amount. A typical " + fmt(v.baseG) + " " + v.unit + " portion is rated " + v.impact.toLowerCase() + "." }) : null,
+        sc.carbs != null ? h("div", { class: "macros", "aria-label": "Nutrition for this amount" },
+          [["Carbs", sc.carbs], ["Sugars", sc.sugars], ["Fibre", sc.fibre], ["Protein", sc.protein], ["Fat", sc.fat]].filter(function (m) { return m[1] != null; }).map(function (m) {
+            return h("div", null, h("strong", { text: grams(m[1]) }), h("span", { text: m[0] }));
+          })) : null
+      ].forEach(function (n) { if (n) live.appendChild(n); });
+    }
+
+    // Portion picker: Nutracheck-style rows plus a typed weight.
+    var amountCard = null;
+    var rows = portionRows(v);
+    if (rows.length) {
+      var rowBtns = [];
+      var wIn = h("input", { id: "amount", type: "number", inputmode: "decimal", min: "1", max: "5000", step: "any", placeholder: "Enter weight",
+        "aria-label": "Enter a specific " + (v.unit === "ml" ? "amount in ml" : "weight in grams"),
+        oninput: function () {
+          var n = parseFloat(this.value);
+          S.amountG = n > 0 && n <= 5000 ? Math.round(n) : null; S.amountLabel = null;
+          rowBtns.forEach(function (rb) { rb.setAttribute("aria-pressed", "false"); });
+          fillLive();
+        } });
+      var typed = S.amountG && !rows.some(function (r) { return r.g === S.amountG; });
+      if (typed) wIn.value = S.amountG;
+      var head = h("div", { class: "pt-row pt-head", "aria-hidden": "true" },
+        h("span", { class: "pt-label" }), h("span", { text: "Kcal" }), h("span", { text: "Carbs" }), h("span", { text: "Sugars" }));
+      var rowEls = rows.map(function (r) {
+        var sc = scaled(v, r.g);
+        var btn = h("button", { class: "pt-row", type: "button", "aria-pressed": String(!typed && amountOf(v) === r.g),
+          onclick: function () {
+            S.amountG = r.g; S.amountLabel = r.g === v.baseG ? null : r.label; wIn.value = "";
+            rowBtns.forEach(function (rb) { rb.setAttribute("aria-pressed", String(rb === btn)); });
+            fillLive();
+          } },
+          h("span", { class: "pt-label", text: r.label }),
+          h("span", { class: "pt-num", text: (est ? "≈" : "") + fmt(sc.mid) }),
+          h("span", { class: "pt-num", text: grams(sc.carbs) }),
+          h("span", { class: "pt-num", text: grams(sc.sugars) }));
+        rowBtns.push(btn); return btn;
+      });
+      amountCard = h("section", { class: "card portions", "aria-label": "How much are you having?" },
+        h("h3", { text: "How much are you having?" }),
+        head, rowEls,
+        h("label", { class: "pt-row pt-weigh", for: "amount" }, h("span", { class: "pt-scale" }, icon("scale")), wIn, h("span", { class: "pt-unit", text: v.unit })),
+        h("p", { class: "tiny muted", text: v.exact ? "Worked out from the label's per-100 " + v.unit + " values." : v.source === "dish" ? "Scaled from a typical home recipe. Weigh it for the best figure." : "Weigh it for the best figure. Values per 100 " + v.unit + " are estimated by Claude." }));
+    }
+    fillLive();
+
+    var mealPick = h("div", { class: "meal-pick", role: "radiogroup", "aria-label": "Add to meal" }, MEALS.map(function (m) {
+      return h("button", { type: "button", role: "radio", "aria-checked": String(S.meal === m[0]),
+        onclick: function () { S.meal = m[0]; this.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-checked", String(x === this)); }, this); },
+        text: m[1] });
+    }));
+
     return h("main", { class: "stack" },
       appbar(v.name),
       h("p", { class: "muted", text: v.portion }),
-      h("div", { class: "big" }, range(v.low, v.high), h("small", { text: conf })),
-      S.note ? h("p", { class: "tiny muted", text: S.note }) : null,
-      h("p", { text: after >= 0 ? "Leaves you " + fmt(after) + " kcal for today" : "Takes you " + fmt(-after) + " kcal over today's target" }),
-      h("div", { class: "row wrap", style: "gap:8px" }, impactBadge(v.impact), qualityBadge(v.quality)),
+      amountCard,
+      live,
       v.impactWhy ? h("p", { text: v.impactWhy }) : null,
       v.qualityWhy ? h("p", { text: v.qualityWhy }) : null,
-      v.carbs != null ? h("div", { class: "macros", "aria-label": "Per portion" },
-        [["Carbs", v.carbs], ["Fibre", v.fibre], ["Protein", v.protein], ["Fat", v.fat]].map(function (m) {
-          return h("div", null, h("strong", { text: m[1] + " g" }), h("span", { text: m[0] }));
-        })) : null,
       v.recipe ? h("details", { class: "recipe" },
         h("summary", { text: "How we worked this out" }),
         h("p", { class: "small muted", text: "Calculated from the West African Food Composition Table (FAO, 2019) using a typical home recipe for one portion: " + v.recipe.join("; ") + ". The range runs from light to generous oil, or ±15% for portion size where there's no oil. Blood-sugar ratings come from published glycaemic-index research, not the table." })) : null,
       v.watch.length ? h("section", { class: "card soft" }, h("h3", { text: "Ingredients to watch" }),
         v.watch.map(function (w) { return h("div", null, h("strong", { text: w.name }), h("p", { class: "small muted", text: w.reason })); })) : null,
       S.error ? h("div", { class: "notice", role: "alert", text: S.error }) : null,
+      h("h3", { class: "meal-pick-title", text: "Add to" }),
+      mealPick,
       h("button", { class: "btn primary block", onclick: function () { logVerdict(false); }, text: "Log it" }),
       h("button", { class: "btn block", onclick: function () { logVerdict(true); }, text: "Log as treat" }),
       v.packaged ? h("a", { class: "btn block", href: "https://www.trolley.co.uk/search/?q=" + encodeURIComponent(v.name), target: "_blank", rel: "noopener" }, icon("cart"), "Find cheaper on Trolley") : null,
