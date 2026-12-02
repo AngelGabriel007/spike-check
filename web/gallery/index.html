@@ -1,0 +1,326 @@
+<title>Spike Check Screens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
+<style>
+/* Layout: a review board. Intro and scan explainer up top, then numbered screens in sections, each with its own notes box. */
+:root {
+  --bg: #EDEDEA; --card: #FFFFFF; --soft: #F5F5F2; --ink: #121212; --ink-fg: #FFFFFF; --muted: #5A5A56; --line: #DCDCD8;
+  --accent: #1B6B4A; --accent-soft: #D7F0E1; --warn-bg: #FFEBC2; --warn-fg: #5C3B00;
+  --display: "Outfit", "Inter", system-ui, sans-serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111211; --card: #1E1F1E; --soft: #262725; --ink: #F1F1EE; --ink-fg: #121212; --muted: #A6A6A0; --line: #343533;
+  --accent: #7FD3A8; --accent-soft: #1B3B29; --warn-bg: #3B2E0F; --warn-fg: #FFD98A; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #111211; --card: #1E1F1E; --soft: #262725; --ink: #F1F1EE; --ink-fg: #121212; --muted: #A6A6A0; --line: #343533;
+  --accent: #7FD3A8; --accent-soft: #1B3B29; --warn-bg: #3B2E0F; --warn-fg: #FFD98A; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 80px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(34px, 6vw, 52px); font-weight: 700; line-height: 1.05; }
+h1 span { color: var(--accent); }
+h2 { font-size: 28px; font-weight: 600; }
+h3 { font-size: 20px; font-weight: 600; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.lede { font-size: 18px; max-width: 62ch; color: var(--muted); }
+.card { background: var(--card); border-radius: 26px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.step b { font-family: var(--display); font-size: 15px; font-weight: 600; display: inline-flex; width: 30px; height: 30px; border-radius: 15px; background: var(--ink); color: var(--ink-fg); align-items: center; justify-content: center; }
+.flowmap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.node { background: var(--soft); border-radius: 14px; padding: 8px 12px; font-size: 14px; font-weight: 600; }
+.node.ink { background: var(--ink); color: var(--ink-fg); }
+.arrow { color: var(--muted); font-weight: 600; }
+.scan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.lane { background: var(--soft); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.lane h3 { font-size: 18px; }
+.lane ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.pill { display: inline-flex; align-self: flex-start; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; }
+.pill.ai { background: var(--ink); color: var(--ink-fg); }
+.pill.local { background: var(--accent-soft); color: var(--accent); }
+.after { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.after div { background: var(--soft); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+.after strong { display: block; font-size: 15px; margin-bottom: 2px; }
+section.group { display: flex; flex-direction: column; gap: 18px; }
+.group-head { display: flex; flex-direction: column; gap: 6px; }
+.screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.screen { background: var(--card); border-radius: 26px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.screen figure { margin: 0; background: var(--bg); border-radius: 20px; padding: 14px; display: flex; justify-content: center; }
+.screen img { width: 100%; max-width: 240px; border-radius: 22px; border: 6px solid var(--ink); background: #EDEDEA; display: block; }
+.num { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+.screen ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.notes { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto; }
+.notes label { font-size: 13px; font-weight: 600; }
+.notes textarea { min-height: 76px; resize: vertical; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; background: var(--soft); width: 100%; font-size: 15px; }
+.notes .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.btn { min-height: 44px; padding: 0 18px; border-radius: 22px; border: 0; background: var(--ink); color: var(--ink-fg); font-weight: 600; cursor: pointer; }
+.btn.light { background: var(--soft); color: var(--ink); }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.status { font-size: 12px; color: var(--muted); }
+.issues { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.banner { background: var(--warn-bg); color: var(--warn-fg); border-radius: 16px; padding: 12px 14px; font-size: 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+</style>
+
+<div class="wrap">
+  <header class="card" style="gap:16px">
+    <div class="num">Spike Check · design review</div>
+    <h1>every screen, in one place<span>.</span></h1>
+    <p class="lede">33 screens from the live web app, numbered in the order you meet them. Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
+    <div class="steps">
+      <div class="card" style="background:var(--soft)"><b>1</b><h3>Look through</h3><p class="muted">Screens are grouped: opening and setup, Today, scanning, and Settings.</p></div>
+      <div class="card" style="background:var(--soft)"><b>2</b><h3>Write your changes</h3><p class="muted">Type under any screen and tap Save. Words, layout, colours, features: anything goes.</p></div>
+      <div class="card" style="background:var(--soft)"><b>3</b><h3>Tell me "go"</h3><p class="muted">Say so in chat. I'll read every note, confirm the plan with you, then update the app.</p></div>
+    </div>
+    <p id="store-note" class="banner" hidden></p>
+  </header>
+
+  <section class="card" aria-labelledby="map-h">
+    <h2 id="map-h">How the app fits together</h2>
+    <div class="flowmap" aria-label="App flow">
+      <span class="node ink">1 Splash</span><span class="arrow">→</span>
+      <span class="node">2–9 Setup (first time only)</span><span class="arrow">→</span>
+      <span class="node ink">10–13 Today</span><span class="arrow">⇄</span>
+      <span class="node ink">14–17 Scan</span><span class="arrow">→</span>
+      <span class="node">18 Checking</span><span class="arrow">→</span>
+      <span class="node ink">19–20 Verdict</span><span class="arrow">→</span>
+      <span class="node">Log it → back to Today</span>
+      <span class="node ink">24–33 Fast</span>
+    </div>
+    <p class="muted">Fast (24–33) and Settings (22–23) are always one tap away in the bottom bar. If a check fails, you see screen 21.</p>
+  </section>
+
+  <section class="card" aria-labelledby="scan-h">
+    <h2 id="scan-h">How the scan pages work</h2>
+    <p class="muted">There are four ways to check a food. Three ask Claude, and one uses a list built into the app.</p>
+    <div class="scan-grid">
+      <div class="lane">
+        <span class="pill ai">Asks Claude</span>
+        <h3>Label (screen 14)</h3>
+        <ol>
+          <li>You take or choose a photo of the ingredients or nutrition panel.</li>
+          <li>The photo is shrunk on your phone, then sent to Claude with Spike Check's nutrition instructions.</li>
+          <li>Claude reads the label and works out one typical serving.</li>
+          <li>Calories come from the label, so the number is exact or close.</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <span class="pill ai">Asks Claude</span>
+        <h3>Meal (screen 15)</h3>
+        <ol>
+          <li>You photograph your plate from above.</li>
+          <li>Claude names the food and estimates the portion it can see.</li>
+          <li>Calories come back as a range, for example 600–780 kcal, because oil and sauces are hidden.</li>
+          <li>The verdict carries a warning that photos can be 30–50% out.</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <span class="pill ai">Asks Claude</span>
+        <h3>Type it (screen 16)</h3>
+        <ol>
+          <li>You describe the food, for example "Tesco honey nut cornflakes, 40g with milk".</li>
+          <li>Claude uses typical UK product and portion values.</li>
+          <li>It says what it assumed in the portion line.</li>
+          <li>Handy for restaurants and takeaways.</li>
+        </ol>
+      </div>
+      <div class="lane">
+        <span class="pill local">Built in · free · instant</span>
+        <h3>Nigerian (screen 17)</h3>
+        <ol>
+          <li>You search 32 common dishes: swallows, soups, rice, beans, snacks.</li>
+          <li>Each has a typical home portion, a calorie range and a blood-sugar rating written into the app.</li>
+          <li>Nothing is sent anywhere, and it works offline.</li>
+          <li>The numbers are estimates to check during your 4-week trial.</li>
+        </ol>
+      </div>
+    </div>
+    <h3 style="margin-top:8px">What Claude sends back</h3>
+    <p class="muted">Every check, from any of the four, ends on the same verdict card (19–20): the food's name and portion, calories, likely blood-sugar impact (Low, Medium or High) with a reason, up to three ingredients to watch, and a quality rating (Good, OK or Limit). Claude judges blood sugar from sugars, refined starch, fibre, protein and fat, the same idea as glycaemic index and load. It can't measure insulin, so it's always "likely".</p>
+    <h3 style="margin-top:8px">What happens after the verdict</h3>
+    <div class="after">
+      <div><strong>Log it</strong>Saves the food to today using the middle of the calorie range. Today's total, alerts, score and encouragement update.</div>
+      <div><strong>Log as treat</strong>The same, tagged as a treat. The food is added to your treat list for weekend ideas.</div>
+      <div><strong>Find cheaper</strong>Packaged products only. Opens Trolley's price search for that product in a new tab.</div>
+      <div><strong>Skip</strong>Nothing is saved. Useful when you're only checking in a shop.</div>
+      <div><strong>No / Yes</strong>Your verdict feedback is saved so we can see how often the blood-sugar call is right during the trial.</div>
+      <div><strong>Privacy</strong>Photos go to Claude for that one check and aren't stored. Your log is private to your claude.ai account.</div>
+    </div>
+    <p class="muted">Each Claude check takes about 5–30 seconds (screen 18) and uses your own claude.ai allowance. The first time, claude.ai asks your permission.</p>
+  </section>
+
+  <div id="groups"></div>
+
+  <section class="card" aria-labelledby="noticed-h">
+    <h2 id="noticed-h">Things I noticed while capturing these</h2>
+    <ul class="issues">
+      <li>Screens 12 and 23: the line at the bottom says "Not saved". That's only because these were captured in a test preview. In the real app it says your log is saved to your account.</li>
+      <li>There's no barcode scanning in the web version, because claude.ai pages can't reach the product database. It comes back in the Android app.</li>
+      <li>Gym calories are typed in by hand here. The automatic Google Fit / Health Connect link only works in the Android app.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="feat-h">
+    <h2 id="feat-h">New feature ideas</h2>
+    <p class="muted">Anything not tied to one screen, for example the weekly meal plan, history, or sharing with your partner.</p>
+    <div class="notes" style="border-top:0;padding-top:0" data-id="features" data-title="New feature ideas"></div>
+    <div class="toolbar">
+      <button class="btn light" id="copy-all" type="button">Copy all my notes</button>
+      <span class="status" id="copy-status" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var GROUPS = [
+    { title: "Opening and setup", blurb: "The splash opens the app every time. Setup appears only the first time, or from Settings.", screens: [
+      ["01", "01-splash", "Splash", ["Opens the app every time.", "Already set up: moves on to Today after about 3 seconds.", "New: Begin starts setup."]],
+      ["02", "02-name", "Your name", ["Speech-bubble drawing writes \"hi\".", "Used only for your greeting."]],
+      ["03", "03-goal", "Your goal", ["Scales draw and the needle swings.", "Lose weight or Maintain my weight."]],
+      ["04", "04-weight", "Your weight and how soon", ["Today's weight, plus a goal weight if you're losing. kg or st & lb.", "How soon: Relaxed, Steady, Faster, or By a date. Shows the date you'd get there.", "A date needing more than 1 kg a week isn't accepted."]],
+      ["05", "05-calories", "Daily calorie budget", ["Number counts up while the ring fills.", "Tip changes to match your goal.", "− / + in steps of 50, or drag the slider (1,200–4,000)."]],
+      ["06", "06-nudge", "When to nudge you", ["Bell rings; tile rings fill.", "Choose 60, 70, 80 or 90% of today's budget."]],
+      ["07", "07-banking", "Save for the weekend", ["Jar fills with coins; bars move calories to Sat and Sun.", "Choose 0, 100, 200 or 300 kcal a weekday."]],
+      ["08", "08-treats", "Favourite treats", ["Tiles pop in and icons draw.", "Pick any, or add your own."]],
+      ["09", "09-all-set", "You're all set", ["Tick and dots burst.", "Summary of your choices, including your goal, then Start."]]
+    ]},
+    { title: "Today", blurb: "Your home screen. Shown here with sample entries, close to the 70% warning.", screens: [
+      ["10", "10-today", "Today: banner and calories", ["\"No food logged yet today\" banner when nothing is logged; dismiss for the day. Hidden while fasting.", "Black card: eaten vs today's target, bar turns amber then red.", "Your goal and goal date show under the card."]],
+      ["11", "11-today-week", "Today: week, gym and score", ["Week chart with today ringed.", "Gym calories typed in, shown separately.", "Daily score out of 100."]],
+      ["12", "12-today-food", "Today: food list and encouragement", ["Everything logged today with badges; bin icon deletes.", "Smaller encouragement card at the bottom (verse or quote picked using COM-B)."]],
+      ["13", "13-alert", "Warning pop-up", ["Appears when a log crosses your warning level, and again at 100%.", "Includes a fitting verse and one action."]]
+    ]},
+    { title: "Scanning and the verdict", blurb: "See \"How the scan pages work\" above for what happens behind each one.", screens: [
+      ["14", "14-scan-label", "Scan: label photo", ["Take or choose a photo of the label, then Check this label."]],
+      ["15", "15-scan-meal", "Scan: meal photo", ["Photo of your plate, then Check this meal."]],
+      ["16", "16-scan-type", "Scan: type it", ["Describe a product or dish in words."]],
+      ["17", "17-scan-nigerian", "Scan: Nigerian dishes", ["Search 32 dishes; tap one for its verdict.", "Free, instant, offline."]],
+      ["18", "18-checking", "Checking", ["Shown while Claude looks (5–30 seconds).", "Stop cancels the check."]],
+      ["19", "19-verdict", "Verdict", ["Calories, what's left today, blood-sugar and quality badges, reasons, ingredients to watch."]],
+      ["20", "20-verdict-actions", "Verdict: actions", ["Log it, Log as treat, Find cheaper, Skip.", "Was the blood-sugar call right? No / Yes."]],
+      ["21", "21-error", "Couldn't check that", ["Plain-English reason and Try again."]]
+    ]},
+    { title: "Settings", blurb: "Change anything you chose in setup, plus the encouragement setting.", screens: [
+      ["22", "22-settings", "Settings", ["Goal and weight, with a button that jumps to screens 3–4.", "Name, daily target, warning level, weekday banking, treats."]],
+      ["23", "23-settings-more", "Settings: more", ["Daily encouragement: Bible verses and quotes, quotes only, or off.", "Go through the setup screens again."]]
+    ]}
+    ,{ title: "Fasting", blurb: "The Fast tab. Shown with sample fasts: a 20-hour fast at 14 h 32 m, then reaching the goal.", screens: [
+      ["24", "24-fast-pick", "Pick your fast", ["16, 20 (your usual), 24, 36, 40, 48, 60 h or custom.", "When you stopped eating, and an optional why."]],
+      ["25", "25-fast-long", "Long-fast safety note", ["Shown for 36 hours or more.", "GP check, medication, and when to stop and eat."]],
+      ["26", "26-fast-history", "What to expect and your fasts", ["Stages for the length you picked.", "History with completed or ended early, and this week's count."]],
+      ["27", "27-fast-timer", "Fasting timer", ["Ring fills as hours pass, with a slow glowing pulse.", "Breathe and End fast buttons."]],
+      ["28", "28-fast-now", "Now, your why and motivation", ["Current stage in plain words, with a tip.", "Your why, then a verse, quote or tip with Another."]],
+      ["29", "29-fast-timeline", "Hour by hour", ["Passed stages ticked, current one highlighted, next ones faded."]],
+      ["30", "30-fast-goal", "Goal reached", ["Ring turns green, tick and dots burst.", "End now or keep going."]],
+      ["31", "31-fast-breathe", "Breathe", ["Sun rises as you breathe in (4 s), holds (4 s), sinks as you breathe out (6 s).", "Five breaths, with Psalm 46:10."]],
+      ["32", "32-fast-end", "Fast finished", ["How long you fasted.", "Break-your-fast-gently tips matched to the length; Log first meal."]],
+      ["33", "33-today-fasting", "Today while fasting", ["Fasting card under your calories; tap to open the Fast tab."]]
+    ]}
+  ];
+
+  var notes = {}, db = null, col = null;
+  var groupsEl = document.getElementById("groups");
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) { if (k === "text") e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return e;
+  }
+
+  GROUPS.forEach(function (g) {
+    var sec = el("section", { class: "group" }, [
+      el("div", { class: "group-head" }, [el("h2", { text: g.title }), el("p", { class: "muted", text: g.blurb })])
+    ]);
+    var grid = el("div", { class: "screens" });
+    g.screens.forEach(function (s) {
+      var card = el("article", { class: "screen", "aria-labelledby": "t" + s[0] }, [
+        el("figure", null, [el("img", { src: "screens/" + s[1] + ".jpg", alt: "Screen " + s[0] + ": " + s[2], loading: "lazy", width: "420", height: "908" })]),
+        el("div", { class: "num", text: "SCREEN " + s[0] }),
+        el("h3", { id: "t" + s[0], text: s[2] }),
+        el("ul", null, s[3].map(function (t) { return el("li", { text: t }); })),
+        el("div", { class: "notes", "data-id": "s" + s[0], "data-title": "Screen " + s[0] + " · " + s[2] })
+      ]);
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid);
+    groupsEl.appendChild(sec);
+  });
+
+  // Build each notes box
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".notes[data-id]"));
+  boxes.forEach(function (box) {
+    var id = box.getAttribute("data-id"), title = box.getAttribute("data-title");
+    var ta = el("textarea", { id: "n-" + id, placeholder: id === "features" ? "e.g. A weekly meal plan from my logged meals" : "What would you change on this screen?" });
+    var status = el("span", { class: "status", role: "status" });
+    var save = el("button", { class: "btn", type: "button", text: "Save" });
+    box.appendChild(el("label", { for: "n-" + id, text: id === "features" ? "Your feature ideas" : "Your changes" }));
+    box.appendChild(ta);
+    box.appendChild(el("div", { class: "row" }, [status, save]));
+    ta.addEventListener("input", function () { status.textContent = ta.value !== (notes[id] || "") ? "Not saved yet" : ""; });
+    save.addEventListener("click", async function () {
+      notes[id] = ta.value;
+      if (!col) { status.textContent = "Kept on this page only. Use Copy all my notes."; return; }
+      save.disabled = true; status.textContent = "Saving…";
+      try {
+        await col.doc(id).set({ screen: id, title: title, text: ta.value.slice(0, 4000), updatedAt: new Date().toISOString() });
+        status.textContent = "Saved";
+      } catch (e) {
+        status.textContent = e && e.code === "quota_exceeded" ? "Storage is full." : "Couldn't save. Try again.";
+      }
+      save.disabled = false;
+    });
+    box._ta = ta; box._status = status;
+  });
+
+  // Copy everything as plain text, for pasting into chat
+  var copyBtn = document.getElementById("copy-all"), copyStatus = document.getElementById("copy-status");
+  copyBtn.addEventListener("click", function () {
+    var lines = [];
+    boxes.forEach(function (b) {
+      var v = b._ta.value.trim();
+      if (v) lines.push(b.getAttribute("data-title") + ":\n" + v);
+    });
+    var text = lines.length ? lines.join("\n\n") : "";
+    if (!text) { copyStatus.textContent = "Nothing written yet."; return; }
+    var done = function () { copyStatus.textContent = "Copied. Paste it into chat."; };
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+    function fallback() {
+      var t = el("textarea", { readonly: "readonly", style: "position:fixed;left:-9999px" }); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { copyStatus.textContent = "Couldn't copy. Select the text in each box instead."; }
+      t.remove();
+    }
+  });
+
+  // Saved notes: shared store so Claude can read them back
+  (async function () {
+    var note = document.getElementById("store-note");
+    try { db = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch (e) { db = null; }
+    if (!db) {
+      note.hidden = false;
+      note.textContent = "Notes can't be saved in this view. Write them here, then use Copy all my notes and paste into chat.";
+      return;
+    }
+    col = db.collection("notes");
+    col.onSnapshot(function (snap) {
+      snap.docs.forEach(function (d) {
+        var data = d.data() || {}, id = d.id;
+        notes[id] = String(data.text || "");
+        var box = boxes.filter(function (b) { return b.getAttribute("data-id") === id; })[0];
+        if (box && document.activeElement !== box._ta && box._ta.value !== notes[id]) box._ta.value = notes[id];
+      });
+    }, function () {});
+  })();
+})();
+</script>
