@@ -407,6 +407,11 @@ h2 { font-size: 20px; margin-top: 10px; }
 .drop { border: 2px dashed var(--line); border-radius: 26px; background: var(--surface); padding: 32px 18px; }
 .drop > span > svg { color: var(--fg); }
 .drop.over { border-color: var(--ink); background: var(--surface-2); }
+.pick-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; width: 100%; }
+.pick-row .btn { flex: 1 1 140px; justify-content: center; }
+.tab-about { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: 18px; background: var(--surface); font-size: 14px; line-height: 1.4; }
+.tab-about strong { font-size: 15px; }
+.tab-about span { color: var(--muted); }
 .preview { border-radius: 18px; }
 .field input, .field textarea, .search { border-radius: 16px; border-color: var(--line); }
 .dish { border-bottom-color: var(--line); border-radius: 0; padding: 14px 6px; }
@@ -786,7 +791,7 @@ h2 { font-size: 20px; margin-top: 10px; }
   }
   function resetScan() {
     if (S.fileUrl) { try { URL.revokeObjectURL(S.fileUrl); } catch (e) {} }
-    S.file = null; S.fileUrl = null; S.verdict = null; S.error = null; S.busy = null; S.note = null; S.feedback = null;
+    S.file = null; S.fileUrl = null; S.photoErr = null; S.verdict = null; S.error = null; S.busy = null; S.note = null; S.feedback = null;
   }
   async function removeLog(id) {
     S.logs = S.logs.filter(function (l) { return l.id !== id; }); render();
@@ -1053,7 +1058,14 @@ h2 { font-size: 20px; margin-top: 10px; }
     if (S.scanTab === "label" || S.scanTab === "meal") panel = photoPanel(S.scanTab);
     else if (S.scanTab === "describe") panel = describePanel();
     else panel = dishPanel();
-    return h("main", { class: "stack" }, appbar("check your food."), tabBar, h("div", { id: "scanpanel", role: "tabpanel", "aria-labelledby": "tab-" + S.scanTab, class: "stack" }, panel));
+    var about = {
+      label: ["For packaged food", "Snap the ingredients list or nutrition panel on the pack. You'll see sugars, ingredients to watch and how likely it is to spike your blood sugar."],
+      meal: ["For food on a plate", "Snap your meal. Claude estimates the calories, the blood-sugar impact and what's in it."],
+      describe: ["No photo? Use words", "Describe a product, takeaway or home-cooked meal, with the amount if you know it."],
+      dish: ["Common Nigerian dishes", "Pick a dish for ready-worked-out calories and carbs. Free, instant and works offline."]
+    }[S.scanTab];
+    var aboutBox = h("div", { class: "tab-about", "aria-live": "polite" }, h("strong", { text: about[0] }), h("span", { text: about[1] }));
+    return h("main", { class: "stack" }, appbar("check your food."), tabBar, h("div", { id: "scanpanel", role: "tabpanel", "aria-labelledby": "tab-" + S.scanTab, class: "stack" }, aboutBox, panel));
   }
 
   function photoPanel(kind) {
@@ -1062,25 +1074,48 @@ h2 { font-size: 20px; margin-top: 10px; }
     if (!S.sample || !S.imagesOK) {
       return [h("div", { class: "notice", text: S.sample ? "Photos can't be sent to Claude in this view. Use Type it or Nigerian instead." : "Asking Claude isn't available in this view. Nigerian dishes still work." })];
     }
-    var input = h("input", { id: "photo", type: "file", accept: "image/jpeg,image/png,image/webp,image/gif", capture: "environment", style: "position:absolute;width:1px;height:1px;opacity:0;pointer-events:none",
-      onchange: function () { if (this.files && this.files[0]) setFile(this.files[0]); } });
+    var hiddenCss = "position:absolute;width:1px;height:1px;opacity:0;pointer-events:none";
+    function pick() { if (this.files && this.files[0]) setFile(this.files[0]); this.value = ""; }
+    var camIn = h("input", { id: "photo-cam", type: "file", accept: "image/*", capture: "environment", tabindex: "-1", "aria-hidden": "true", style: hiddenCss, onchange: pick });
+    var libIn = h("input", { id: "photo-lib", type: "file", accept: "image/*", tabindex: "-1", "aria-hidden": "true", style: hiddenCss, onchange: pick });
+    function pickBtn(inp, ic, text, primary) {
+      return h("label", { for: inp.id, class: "btn" + (primary ? " primary" : ""), role: "button", tabindex: "0",
+        onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } } }, icon(ic), text);
+    }
     var drop = h("div", { class: "drop",
       ondragover: function (e) { e.preventDefault(); this.classList.add("over"); },
       ondragleave: function () { this.classList.remove("over"); },
       ondrop: function (e) { e.preventDefault(); this.classList.remove("over"); var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) setFile(f); } },
       S.fileUrl ? h("img", { class: "preview", src: S.fileUrl, alt: kind === "label" ? "Your label photo" : "Your meal photo" }) : icon("image"),
       h("p", { class: "small", text: S.file ? S.file.name : hint }),
-      input,
-      h("label", { for: "photo", class: "btn" + (S.file ? "" : " primary"), role: "button", tabindex: "0",
-        onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } } },
-        icon("camera"), S.file ? "Choose another photo" : "Take or choose a photo"));
+      camIn, libIn,
+      S.photoErr ? h("p", { class: "small", role: "alert", style: "color:var(--danger, #B3261E)", text: S.photoErr }) : null,
+      h("div", { class: "pick-row" },
+        pickBtn(camIn, "camera", S.file ? "Retake" : "Take photo", !S.file),
+        pickBtn(libIn, "image", S.file ? "Choose another" : "Choose from gallery", false)));
     return [drop,
       h("button", { class: "btn primary block", disabled: !S.file || null, onclick: function () { analyse(kind); }, text: kind === "label" ? "Check this label" : "Check this meal" }),
-      h("p", { class: "tiny muted", text: "On a phone this opens the camera. On a laptop, choose or drag in a photo. The photo goes to Claude for this one check and isn't stored." })];
+      h("p", { class: "tiny muted", text: "Take photo opens your camera. Choose from gallery uses a photo you've already taken. On a laptop you can also drag a photo in. The photo goes to Claude for this one check and isn't stored." })];
   }
+  // Re-encode any picked photo (including HEIF from some Android cameras) as a resized JPEG Claude can read.
   function setFile(f) {
-    if (S.fileUrl) { try { URL.revokeObjectURL(S.fileUrl); } catch (e) {} }
-    S.file = f; S.fileUrl = URL.createObjectURL(f); render();
+    S.photoErr = null;
+    var url = URL.createObjectURL(f);
+    var img = new Image();
+    img.onload = function () {
+      var max = 1600, w = img.naturalWidth, hgt = img.naturalHeight, k = Math.min(1, max / Math.max(w, hgt));
+      var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(hgt * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (blob) {
+        if (!blob) { S.photoErr = "That photo couldn't be read. Try taking a new one."; render(); return; }
+        var jf; try { jf = new File([blob], (f.name || "photo").replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" }); } catch (e) { jf = blob; jf.name = "photo.jpg"; }
+        if (S.fileUrl) { try { URL.revokeObjectURL(S.fileUrl); } catch (e) {} }
+        S.file = jf; S.fileUrl = URL.createObjectURL(jf); render();
+      }, "image/jpeg", 0.85);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); S.photoErr = "That photo format isn't supported here. Try taking a new photo, or a screenshot of it."; render(); };
+    img.src = url;
   }
 
   function describePanel() {
