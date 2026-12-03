@@ -79,7 +79,7 @@ p { margin: 0; }
 .log { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 4px 12px 14px; }
 .log .grow { display: flex; flex-direction: column; gap: 6px; }
 .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
-.tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
 .tabs button { min-height: 48px; border: 0; border-right: 1px solid var(--line); background: transparent; font-size: 14px; font-weight: 600; cursor: pointer; padding: 0 4px; }
 .tabs button:last-child { border-right: 0; }
 .tabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-ink); }
@@ -811,6 +811,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
     up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.3a2 2 0 0 0 2-1.7l1.4-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
     thumbdown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.7a2 2 0 0 0-2 1.7l-1.4 9a2 2 0 0 0 2 2.3z"/><path d="M17 2h2.7A2.3 2.3 0 0 1 22 4v7a2.3 2.3 0 0 1-2.3 2H17"/></svg>',
+    barcode: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>',
     cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
     image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.8"/><polyline points="21 15 16 10 5 21"/></svg>',
     scale: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M12 10l1.5-2"/></svg>',
@@ -841,7 +842,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
   // ---------- State ----------
   var S = {
     loading: true, splash: true, splashBtn: null, splashTimer: null, leaving: false, mode: "memory", profile: null, logs: [], screen: "today",
-    scanTab: "label", file: null, fileUrl: null, describeText: "", dishQuery: "",
+    scanTab: "label", file: null, fileUrl: null, describeText: "", dishQuery: "", productQuery: "",
     busy: null, error: null, verdict: null, note: null, feedback: null,
     alert: null, treatBusy: false, treatError: null, defaultName: "",
     sample: null, imagesOK: false, ctl: null, editing: false
@@ -1038,6 +1039,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
   var TASKS = {
     label: "The image is a photo of a food label (ingredients and/or nutrition panel). Read it. Take per100 exactly from the label. For portionGrams use the pack's stated serving; if none is shown, use a typical UK serving and say so in portion. List the pack's servings and whole-pack size in servings when shown.",
     meal: "The image is a photo of a meal or food about to be eaten. Identify it, estimate the portion shown, and judge it.",
+    product: "The person picked a packaged UK supermarket product from the Open Food Facts database. Its pack figures are below. Copy per100 exactly from them. For portionGrams use the stated serving if there is one; otherwise use a typical UK serving and say so in portion. List the stated serving and the whole pack (if its size is given) in servings. Judge the blood-sugar impact, quality and ingredient X-ray from the figures and what you know of this product; where you are unsure of its ingredients, base the X-ray on what the figures show and say so.",
     describe: "The person described what they are eating or thinking of buying (below). Judge it, using typical UK product or portion values when they give no amount, and say what you assumed in portion."
   };
 
@@ -1124,7 +1126,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
   // A compact copy of the verdict, saved with each log and favourite so the ingredients can be seen again later.
   function compactV(v) {
     var o = {};
-    ["name", "portion", "low", "high", "baseG", "unit", "exact", "carbs", "sugars", "fat", "protein", "fibre", "confidence", "impact", "impactWhy", "quality", "qualityWhy", "triggers", "steady", "watch", "steadier", "packaged", "source", "servings"].forEach(function (k) {
+    ["name", "portion", "low", "high", "baseG", "unit", "exact", "off", "carbs", "sugars", "fat", "protein", "fibre", "confidence", "impact", "impactWhy", "quality", "qualityWhy", "triggers", "steady", "watch", "steadier", "packaged", "source", "servings"].forEach(function (k) {
       if (v[k] != null) o[k] = v[k];
     });
     return clone(o);
@@ -1152,16 +1154,17 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
     var prompt = ENGINE + "\n\n" + TASKS[source];
     var opts = { modelTier: "default" };
     if (source === "describe") prompt += "\n\nWhat they wrote: " + S.describeText.trim().slice(0, 600);
+    else if (source === "product") prompt += "\n\n" + productText(S.product);
     else opts.images = [S.file];
     S.ctl = new AbortController(); opts.signal = S.ctl.signal;
     S.screen = "verdict"; S.verdict = null; S.error = null; S.feedback = null; S.steadyPick = null; S.xray = null; S.more = false;
     S.lastSource = source; S.verdictFrom = source; S.factIdx = Math.floor(Math.random() * FACTS.length);
     S.note = source === "meal" ? "Photo estimates can be off by 30–50% because of hidden oil and sauces." : null;
-    S.busy = source === "label" ? "Reading the label…" : source === "meal" ? "Looking at your meal…" : "Working it out…";
+    S.busy = source === "label" ? "Reading the label…" : source === "meal" ? "Looking at your meal…" : source === "product" ? "Checking the product…" : "Working it out…";
     render();
     try {
       var raw = await S.sample.json(prompt, opts);
-      var v = normalise(raw, source);
+      var v = source === "product" ? productVerdict(raw, S.product) : normalise(raw, source);
       if (!v) throw { code: "not_food" };
       S.verdict = v;
     } catch (e) {
@@ -1319,7 +1322,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
   function resetScan() {
     if (S.fileUrl) { try { URL.revokeObjectURL(S.fileUrl); } catch (e) {} }
     S.file = null; S.fileUrl = null; S.photoErr = null; S.amountG = null; S.amountLabel = null; S.verdict = null; S.error = null; S.busy = null; S.note = null; S.feedback = null;
-    S.steadyPick = null; S.xray = null; S.more = false;
+    S.steadyPick = null; S.xray = null; S.more = false; S.barcodeErr = null;
   }
   // A short message at the top of Plate, optionally with Undo. Stays for 6 seconds.
   function toast(text, undo) {
@@ -1628,7 +1631,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
   }
 
   function viewScan() {
-    var tabs = [["label", "Label"], ["meal", "Meal"], ["describe", "Type it"], ["dish", "Nigerian"]];
+    var tabs = [["label", "Label"], ["product", "Product"], ["meal", "Meal"], ["describe", "Type it"], ["dish", "Nigerian"]];
     var tabBar = h("div", { class: "tabs", role: "tablist", "aria-label": "How to check food" }, tabs.map(function (t) {
       return h("button", { role: "tab", id: "tab-" + t[0], "aria-selected": String(S.scanTab === t[0]), "aria-controls": "scanpanel",
         onclick: function () { S.scanTab = t[0]; resetScan(); render(); }, text: t[1] });
@@ -1636,9 +1639,11 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
     var panel;
     if (S.scanTab === "label" || S.scanTab === "meal") panel = photoPanel(S.scanTab);
     else if (S.scanTab === "describe") panel = describePanel();
+    else if (S.scanTab === "product") panel = productPanel();
     else panel = dishPanel();
     var about = {
       label: ["For packaged food", "Snap the ingredients list or nutrition panel on the pack. You'll see sugars, ingredients to watch and how likely it is to spike your blood sugar."],
+      product: ["UK supermarket products", "Search by name or barcode for the exact figures from the pack. Claude then judges how likely it is to spike your blood sugar."],
       meal: ["For food on a plate", "Snap your meal. Claude estimates the calories, the blood-sugar impact and what's in it."],
       describe: ["No photo? Use words", "Describe a product, takeaway or home-cooked meal, with the amount if you know it."],
       dish: ["Common Nigerian dishes", "Pick a dish for ready-worked-out calories and carbs. Free, instant and works offline."]
@@ -1710,6 +1715,186 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
       h("label", { class: "field", for: "describe" }, "What are you eating or thinking of buying?",
         h("span", { class: "hint", text: "A product name, a restaurant dish or a home-cooked meal. Add the amount if you know it." })),
       ta, btn];
+  }
+
+  // ---------- UK products from Open Food Facts ----------
+  // foods-uk.json ships beside this page: a filtered copy of the free Open Food Facts database (ODbL).
+  // Row: [barcode, name, brand, pack size, serving grams, kcal, carbs, sugars, fibre, protein, fat, sat fat, salt] per 100 g.
+  var OFF = { rows: null, keys: null, codes: null, busy: false, err: null, got: 0, date: "" };
+  function offLoad() {
+    if (OFF.rows || OFF.busy) return;
+    OFF.busy = true; OFF.err = null; OFF.got = 0;
+    (async function () {
+      try {
+        var res = await fetch("foods-uk.json");
+        if (!res.ok) throw new Error("http " + res.status);
+        var text;
+        if (res.body && res.body.getReader) {
+          var rd = res.body.getReader(), parts = [], dec = new TextDecoder(), last = 0;
+          for (;;) {
+            var c = await rd.read(); if (c.done) break;
+            parts.push(dec.decode(c.value, { stream: true })); OFF.got += c.value.length;
+            if (OFF.got - last > 400000) { last = OFF.got; offStatus(); }
+          }
+          parts.push(dec.decode()); text = parts.join("");
+        } else text = await res.text();
+        var d = JSON.parse(text);
+        OFF.date = String(d.date || ""); OFF.rows = d.rows;
+        OFF.keys = new Array(OFF.rows.length); OFF.codes = {};
+        OFF.rows.forEach(function (r, i) {
+          OFF.keys[i] = offKey(r[2] + " " + r[1]);
+          OFF.codes[String(r[0]).replace(/^0+/, "")] = i;
+        });
+      } catch (e) { OFF.err = "Couldn't load the product list. Check your connection and try again."; }
+      OFF.busy = false;
+      if (S.screen === "scan" && S.scanTab === "product") render();
+    })();
+  }
+  // Search text: lower case, no apostrophes, and the common shop-name spellings joined up.
+  function offKey(t) {
+    return t.toLowerCase().replace(/[’']/g, "").replace(/marks (&|and) spencers?|\bm ?& ?s\b/g, "m&s marks spencer").replace(/\bco[- ]?op\b/g, "coop co-op");
+  }
+  function offStatus() {
+    var el = document.getElementById("off-status");
+    if (el) el.textContent = "Loading UK products… " + (OFF.got / 1048576).toFixed(1) + " MB";
+  }
+  function offByCode(code) {
+    if (!OFF.rows) return null;
+    var i = OFF.codes[String(code).replace(/\D/g, "").replace(/^0+/, "")];
+    return i == null ? null : OFF.rows[i];
+  }
+  function offSearch(q) {
+    q = q.trim(); if (!/^\d+$/.test(q)) q = offKey(q).replace(/m&s marks spencer/g, "m&s").replace(/coop co-op/g, "coop");
+    if (!q || !OFF.rows) return [];
+    if (/^\d{6,14}$/.test(q)) { var r = offByCode(q); return r ? [r] : []; }
+    var words = q.split(/\s+/).filter(Boolean), out = [];
+    for (var i = 0; i < OFF.keys.length && out.length < 40; i++) {
+      var k = OFF.keys[i], ok = true;
+      for (var j = 0; j < words.length; j++) if (k.indexOf(words[j]) < 0) { ok = false; break; }
+      if (ok) out.push(OFF.rows[i]);
+    }
+    return out;
+  }
+  function productName(r) { return (r[2] && r[1].toLowerCase().indexOf(r[2].toLowerCase()) < 0 ? r[2] + " " : "") + r[1]; }
+  function productText(r) {
+    var n = function (x, u) { return x == null ? "not given" : x + (u || " g"); };
+    return ["Product: " + productName(r) + " (barcode " + r[0] + ")",
+      "Pack size: " + (r[3] || "not given"),
+      "Serving: " + (r[4] ? r[4] + " g" : "not given"),
+      "Per 100 g: energy " + n(r[5], " kcal") + ", carbohydrate " + n(r[6]) + ", of which sugars " + n(r[7]) + ", fibre " + n(r[8]) +
+        ", protein " + n(r[9]) + ", fat " + n(r[10]) + ", of which saturates " + n(r[11]) + ", salt " + n(r[12])].join("\n");
+  }
+  // Claude's judgement, with the numbers taken from the database rather than its own reading.
+  function productVerdict(raw, r) {
+    if (!r) return null;
+    var v = normalise(Object.assign({}, raw || {}, { recognised: true, portionGrams: r[4] || (raw && raw.portionGrams) || 100,
+      per100: { kcal: r[5], carbs: r[6], sugars: r[7], fibre: r[8], protein: r[9], fat: r[10] } }), "label");
+    if (!v) return null;
+    var g = r[4] > 0 && r[4] <= 2000 ? Math.round(r[4]) : v.baseG || 100;
+    var at = function (x) { return x == null ? null : Math.round(x * g / 10) / 10; };
+    v.baseG = g; v.name = productName(r).slice(0, 80);
+    if (!r[4] && !v.portion) v.portion = "100 g";
+    if (r[4]) v.portion = "1 serving, " + g + " g";
+    v.low = v.high = Math.round(r[5] * g / 100); v.exact = true; v.off = String(r[0]);
+    v.carbs = at(r[6]); v.sugars = at(r[7]); v.fibre = at(r[8]); v.protein = at(r[9]); v.fat = at(r[10]);
+    v.packaged = true;
+    var m = /([\d.]+)\s*(g|ml|kg|l)\b/i.exec(r[3] || ""), seen = {};
+    var sv = (v.servings || []).slice();
+    if (m) { var pk = Number(m[1]) * (/^k|^l$/i.test(m[2]) ? 1000 : 1); if (pk > 0 && pk <= 5000) sv.push({ label: "Whole pack (" + r[3] + ")", g: Math.round(pk) }); }
+    v.servings = sv.filter(function (s) { if (!s || seen[s.g]) return false; seen[s.g] = 1; return true; }).slice(0, 4);
+    if (/\bml\b|\bl\b|drink|juice|cola|milk/i.test((r[3] || "") + " " + r[1]) && /ml|\bl\b/i.test(r[3] || "")) v.unit = "ml";
+    return v;
+  }
+  function pickProduct(r) {
+    if (!S.sample) { S.barcodeErr = "Asking Claude isn't available in this view, so products can't be judged here."; render(); return; }
+    resetScan(); S.product = r; analyse("product");
+  }
+  // Read a barcode from a photo: the browser's own detector where it has one, otherwise ZXing from a CDN.
+  async function readBarcode(file) {
+    var url = URL.createObjectURL(file);
+    try {
+      if ("BarcodeDetector" in window) {
+        try {
+          var bmp = await createImageBitmap(file);
+          var det = new window.BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
+          var found = await det.detect(bmp);
+          if (found && found[0]) return found[0].rawValue;
+        } catch (e) {}
+      }
+      if (!window.ZXing) {
+        await new Promise(function (ok, bad) {
+          var sc = document.createElement("script");
+          sc.src = "https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js";
+          sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc);
+        });
+      }
+      var hints = new Map(); hints.set(window.ZXing.DecodeHintType.TRY_HARDER, true);
+      var reader = new window.ZXing.BrowserMultiFormatReader(hints);
+      var res = await reader.decodeFromImageUrl(url);
+      return res && res.getText ? res.getText() : null;
+    } catch (e) { return null; }
+    finally { URL.revokeObjectURL(url); }
+  }
+  async function barcodePhoto(file) {
+    S.barcodeErr = null; S.barcodeBusy = true; render();
+    var code = await readBarcode(file);
+    S.barcodeBusy = false;
+    if (!code) { S.barcodeErr = "Couldn't read a barcode in that photo. Get closer so the bars fill most of the frame, or type the numbers under it."; render(); return; }
+    S.productQuery = code;
+    if (!OFF.rows) { S.barcodeErr = "Read barcode " + code + ". The product list is still loading, so tap a result once it appears."; render(); return; }
+    var r = offByCode(code);
+    if (r) { pickProduct(r); return; }
+    S.barcodeErr = "Barcode " + code + " isn't in the Open Food Facts list yet. Snap the label instead.";
+    render();
+  }
+  function productPanel() {
+    offLoad();
+    var hiddenCss = "position:absolute;width:1px;height:1px;opacity:0;pointer-events:none";
+    function pick() { var f = this.files && this.files[0]; this.value = ""; if (f) barcodePhoto(f); }
+    var camIn = h("input", { id: "bc-cam", type: "file", accept: "image/*", capture: "environment", tabindex: "-1", "aria-hidden": "true", style: hiddenCss, onchange: pick });
+    var libIn = h("input", { id: "bc-lib", type: "file", accept: "image/*", tabindex: "-1", "aria-hidden": "true", style: hiddenCss, onchange: pick });
+    function pickBtn(inp, ic, text, primary) {
+      return h("label", { for: inp.id, class: "btn" + (primary ? " primary" : ""), role: "button", tabindex: "0",
+        onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } } }, icon(ic), text);
+    }
+    var listBox = h("div", { role: "list", class: "dish-list", "aria-live": "polite" });
+    function fill(q) {
+      listBox.textContent = "";
+      if (!OFF.rows) return;
+      var qq = q.trim();
+      if (qq.length < 2) { listBox.style.display = "none"; return; }
+      listBox.style.display = "";
+      var hits = offSearch(qq);
+      if (!hits.length) {
+        listBox.appendChild(h("div", { style: "padding:12px 4px", class: "stack" },
+          h("p", { class: "muted", text: /^\d+$/.test(qq) ? "No product with that barcode yet." : "No product matches that. Try fewer words, or the brand." }),
+          h("button", { class: "btn", onclick: function () { S.scanTab = "label"; resetScan(); render(); } }, icon("camera"), "Snap the label instead")));
+        return;
+      }
+      hits.forEach(function (r) {
+        var bits = [r[3], Math.round(r[5]) + " kcal", r[6] != null ? r[6] + " g carbs" : null, r[7] != null ? r[7] + " g sugars" : null].filter(Boolean).join(" · ");
+        listBox.appendChild(h("div", { role: "listitem" }, h("button", { class: "dish", onclick: function () { pickProduct(r); } },
+          h("h3", { text: productName(r) }), h("span", { class: "small muted", text: bits + " per 100 g" }))));
+      });
+    }
+    var search = h("input", { id: "offq", class: "search", type: "search", placeholder: "e.g. Warburtons toastie or 5010029000016", autocomplete: "off",
+      disabled: !OFF.rows || null, oninput: function () { S.productQuery = this.value; fill(this.value); } });
+    search.value = S.productQuery;
+    fill(S.productQuery);
+    var status = OFF.err ? h("div", { class: "notice", role: "alert" }, h("span", { text: OFF.err + " " }),
+        h("button", { class: "btn", style: "margin-top:8px", onclick: function () { offLoad(); render(); }, text: "Try again" }))
+      : !OFF.rows ? h("p", { id: "off-status", class: "small muted", role: "status", text: "Loading UK products…" + (OFF.got ? " " + (OFF.got / 1048576).toFixed(1) + " MB" : "") })
+      : null;
+    return [
+      h("label", { class: "field", for: "offq" }, "Search UK products", h("span", { class: "hint", text: "Name, brand or the barcode number." })),
+      search, status, listBox,
+      h("div", { class: "drop", style: "padding:16px" },
+        icon("barcode"),
+        h("p", { class: "small", text: S.barcodeBusy ? "Reading the barcode…" : "Or take a photo of the barcode on the pack." }),
+        camIn, libIn,
+        S.barcodeErr ? h("p", { class: "small", role: "alert", style: "color:var(--danger, #B3261E)", text: S.barcodeErr }) : null,
+        h("div", { class: "pick-row" }, pickBtn(camIn, "camera", "Photo of barcode", false), pickBtn(libIn, "image", "From gallery", false))),
+      h("p", { class: "tiny muted", text: "Product figures from Open Food Facts, the free database built by volunteers, under the Open Database Licence" + (OFF.date ? " (copy taken " + OFF.date + ")" : "") + ". Recipes change, so check the pack if something looks off." })];
   }
 
   function dishPanel() {
@@ -2259,8 +2444,9 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
       var src = S.lastSource;
       var tips = src === "label" ? ["Fill the frame with the ingredients or nutrition panel.", "Hold steady in good light so the text is sharp.", "Flat labels read best: smooth out crinkled packets."]
         : src === "meal" ? ["Shoot from above with the whole plate in view.", "Use daylight or a bright room.", "One plate per photo works best."]
+        : src === "product" ? ["Check your connection, then try again.", "Or snap the label instead."]
         : src === "describe" ? ["Name the food the way you'd say it, e.g. 'Tesco chicken wrap'.", "Add the amount if you know it."] : [];
-      var canRetry = (src === "describe" && S.describeText.trim()) || ((src === "label" || src === "meal") && S.file);
+      var canRetry = (src === "describe" && S.describeText.trim()) || (src === "product" && S.product) || ((src === "label" || src === "meal") && S.file);
       return h("main", { class: "stack" }, appbar("couldn't check that."),
         h("div", { class: "notice", role: "alert", text: S.error }),
         tips.length ? h("section", { class: "card soft" }, h("h3", { text: "Tips for next time" }), h("ul", { class: "tips" }, tips.map(function (t) { return h("li", { text: t }); }))) : null,
@@ -2293,7 +2479,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
       var moved = !opt && sc.impact !== v.impact;
       live.textContent = "";
       [h("div", { class: "big" }, range(sc.low, sc.high), h("small", { text: conf })),
-        g ? h("p", { class: "small muted", text: "For " + fmt(g) + " " + v.unit + (v.exact ? " · from the label" : "") + (opt ? " · with your change" : "") }) : null,
+        g ? h("p", { class: "small muted", text: "For " + fmt(g) + " " + v.unit + (v.exact ? (v.off ? " · from Open Food Facts" : " · from the label") : "") + (opt ? " · with your change" : "") }) : null,
         S.note ? h("p", { class: "tiny muted", text: S.note }) : null,
         editing ? null : h("p", { text: after >= 0 ? "Leaves you " + fmt(after) + " kcal for today" : "Takes you " + fmt(-after) + " kcal over today's target" }),
         h("div", { class: "row wrap", style: "gap:8px" }, impactBadge(sc.impact), qualityBadge(v.quality)),
@@ -2353,7 +2539,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
         h("h3", { text: "How much are you having?" }),
         head, rowEls,
         h("label", { class: "pt-row pt-weigh", for: "amount" }, h("span", { class: "pt-scale" }, icon("scale")), wIn, h("span", { class: "pt-unit", text: v.unit })),
-        h("p", { class: "tiny muted", text: v.exact ? "Worked out from the label's per-100 " + v.unit + " values." : v.source === "dish" ? "Scaled from a typical home recipe. Weigh it for the best figure." : "Weigh it for the best figure. Values per 100 " + v.unit + " are estimated by Claude." }));
+        h("p", { class: "tiny muted", text: v.off ? "Worked out from the pack's per-100 " + v.unit + " values on Open Food Facts. Check the pack if the recipe has changed." : v.exact ? "Worked out from the label's per-100 " + v.unit + " values." : v.source === "dish" ? "Scaled from a typical home recipe. Weigh it for the best figure." : "Weigh it for the best figure. Values per 100 " + v.unit + " are estimated by Claude." }));
     }
     fillLive();
 
