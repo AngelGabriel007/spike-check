@@ -680,8 +680,8 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
 .vw-bubble { position: absolute; top: 196px; width: 44%; box-sizing: border-box; background: rgba(255, 255, 255, 0.93); color: #121212; border-radius: 16px; padding: 8px 11px; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; line-height: 1.35; font-weight: 500; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); animation: vwPop 700ms cubic-bezier(.2, .8, .2, 1) both; }
 .vw-bubble.l { left: 16px; border-bottom-left-radius: 4px; }
 .vw-bubble.r { right: 16px; top: 214px; border-bottom-right-radius: 4px; }
-.vw-scene.night .vw-bubble { background: rgba(28, 26, 44, 0.86); color: #F4EBD8; border: 1px solid rgba(255, 210, 122, 0.35); top: 150px; }
-.vw-scene.night .vw-bubble.r { top: 236px; }
+.vw-scene.night .vw-bubble { background: rgba(28, 26, 44, 0.86); color: #F4EBD8; border: 1px solid rgba(255, 210, 122, 0.35); top: 172px; }
+.vw-scene.night .vw-bubble.r { top: 252px; }
 .vw-who { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
 .vw-walker-btn { position: absolute; left: 50%; bottom: 0; width: 120px; height: 120px; margin-left: -78px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; }
 .vw-walker-btn:focus-visible { outline: 3px solid #FFD27A; }
@@ -2757,8 +2757,8 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
       h("span", { class: "vw-me", style: "left:" + (pct * 100).toFixed(1) + "%", text: String(Math.floor(hours)) }));
     return h("section", { class: "card vw-card vw-route", "aria-label": "Your route" },
       h("div", { class: "row", style: "justify-content:space-between" },
-        h("span", { class: "small", style: "font-weight:600", text: "Your route · hour " + Math.floor(hours) + " of " + a.goalH }),
-        h("span", { class: "small vw-mute", text: left > 0 ? fmtDur(left * 3600000) + " to the table" : "At the table" })),
+        h("span", { class: "small", style: "font-weight:600", text: "Hour " + Math.floor(hours) + " of " + a.goalH }),
+        h("span", { class: "small vw-mute", text: left > 0 ? fmtDur(left * 3600000) + " to go" : "At the table" })),
       bar,
       h("div", { class: "vw-labels" }, stops.map(function (s) { return h("span", { style: "left:" + (s.f * 100) + "%", text: String(s.h) }); })));
   }
@@ -2774,7 +2774,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
       vv ? h("blockquote", { class: "vw-verse" }, h("p", { text: VALLEY_VERSE[0] }), h("cite", { text: VALLEY_VERSE[1] })) : null,
       h("span", { class: "vw-kick", text: vv ? "Your rod and staff" : "Help for this stretch" }),
       h("div", { class: "vw-tools" },
-        h("button", { class: "btn vw-gold", onclick: openBreathe, text: "Breathe 2 min" }),
+        h("button", { class: "btn vw-gold", onclick: openBreathe, text: "Breathe" }),
         h("button", { class: "btn", "aria-pressed": String(S.vwShow === "why"), onclick: tog("why"), text: "Read my why" }),
         h("button", { class: "btn", "aria-pressed": String(S.vwShow === "water"), onclick: tog("water"), text: "Water + salt" })),
       extra);

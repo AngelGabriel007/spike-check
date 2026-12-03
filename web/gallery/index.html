@@ -73,7 +73,7 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
   <header class="card" style="gap:16px">
     <div class="num">Spike Check · design review</div>
     <h1>every screen, in one place<span>.</span></h1>
-    <p class="lede">48 screens from the live web app. Screens keep their numbers so your notes stay attached; new ones are 41–48 (Plate X3, favourites, the coaching result and the weekend bank breakdown). Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
+    <p class="lede">56 screens from the live web app. Screens keep their numbers so your notes stay attached; the newest are 49–56: the Valley walk fasting page (Psalm 23), the "How are you holding up?" check-in and the Classic switch. Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
     <div class="steps">
       <div class="card" style="background:var(--soft)"><b>1</b><h3>Look through</h3><p class="muted">Screens are grouped: setup, Today, Plate, adding food, Settings and Fasting.</p></div>
       <div class="card" style="background:var(--soft)"><b>2</b><h3>Write your changes</h3><p class="muted">Type under any screen and tap Save. Words, layout, colours, features: anything goes.</p></div>
@@ -169,6 +169,8 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       <li>Updated screens use sample food for Thursday 3 December, with "bank what's left" switched on. Your own profile is still on the set-amount mode until you change it.</li>
       <li>Foods logged before this update don't have their ingredients saved. On Plate they show "Check ingredients for this food", which asks Claude once and saves the answer.</li>
       <li>Screens 27–29 now show the same view: the whole fasting screen fits on one phone screen. Screen 31 (Breathe) is unchanged.</li>
+      <li>Screens 27–30 were captured before the Valley walk switch was added. Screen 56 shows Classic as it looks now.</li>
+      <li>The Valley walk screens use a 60-hour fast with sample times, so the clock times won't match yours.</li>
       <li>There's no barcode scanning in the web version, because claude.ai pages can't reach the product database. It comes back in the Android app.</li>
       <li>Gym calories are typed in by hand here. The automatic Google Fit / Health Connect link only works in the Android app.</li>
     </ul>
@@ -237,7 +239,17 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       ["22", "22-settings", "Settings (updated)", ["Goal and weight, with a button that jumps to screens 3–4.", "Weekend bank: Bank what I don't eat, with the most to bank in one day.", "Name, daily target, warning level, treats, encouragement."]],
       ["23", "23-settings-more", "Settings: set amount (updated)", ["Weekend bank set to Bank a set amount each weekday shows the amount instead.", "Go through the setup screens again."]]
     ]}
-    ,{ title: "Fasting", blurb: "The Fast tab. Shown with sample fasts: a 20-hour fast at 14 h 32 m, then reaching the goal.", screens: [
+    ,{ title: "Fasting: Valley walk (new)", blurb: "The Fast page now opens as a walk through Psalm 23, shown here on a 60-hour fast. Stops are spread across your goal, so a 20-hour fast makes the same journey. Switch to Classic at the top any time; the app remembers your choice.", screens: [
+      ["49", "49-fast-valley", "Hour 22: green pastures (new)", ["Valley walk | Classic switch at the top.", "Timer over the scene, with the Psalm 23 line for this stretch.", "Voices left and right: a milestone (past your usual 20 hours) and your why.", "Route strip from 0 to 60 h with every stop; below it, the benefit for this hour."]],
+      ["50", "50-fast-checkin", "How are you holding up? (new)", ["Pops up three-quarters of the way through (hour 45 of 60), in both views.", "Tap the walker (or the link under the buttons) to be asked any time.", "I'm struggling, I'm okay, or I feel unwell (opens \"Let's end it safely\")."]],
+      ["51", "51-fast-valley-help", "The valley: your rod and staff (new)", ["From hour 36 the page goes dark; the lamp and a small light ahead are the only light.", "Psalm 23:4 in full, then Breathe, Read my why (or write one) and Water + salt.", "Also shown in Classic after you answer I'm struggling."]],
+      ["52", "52-fast-away", "While you were away (new)", ["If 2 hours or more have passed since you last looked, lists the benefits and stops you passed.", "Classic shows the same, without the stops."]],
+      ["53", "53-fast-first-light", "Hour 52: first light (new)", ["Dawn shows at the end of the valley, with \"Thou preparest a table before me\".", "Milestone voice: past your longest fast."]],
+      ["54", "54-fast-table", "Hour 60: the table (new)", ["Sunrise and a table prepared, with Psalm 23:6.", "Route fully walked."]],
+      ["55", "55-fast-table-done", "You made it (new)", ["Through the valley and out, against your longest fast before.", "Break it gently tips, Check my first meal, and End fast and log it."]],
+      ["56", "56-fast-classic", "Classic view (new)", ["The ring timer page as before, with the switch at the top.", "How are you holding up? link under Breathe and End fast."]]
+    ]}
+    ,{ title: "Fasting: Classic and setup", blurb: "The rest of the Fast tab. Screens 27–30 are the Classic view, captured before the switch was added (see 56). Shown with sample fasts: a 20-hour fast at 14 h 32 m, then reaching the goal.", screens: [
       ["24", "24-fast-pick", "Pick your fast", ["16, 20 (your usual), 24, 36, 40, 48, 60 h or custom.", "When you stopped eating, and an optional why."]],
       ["25", "25-fast-long", "Long-fast safety note", ["Shown for 36 hours or more.", "GP check, medication, and when to stop and eat."]],
       ["26", "26-fast-history", "What to expect and your fasts", ["Stages for the length you picked.", "History with completed or ended early, and this week's count."]],
