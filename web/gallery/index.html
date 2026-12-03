@@ -73,7 +73,7 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
   <header class="card" style="gap:16px">
     <div class="num">Spike Check · design review</div>
     <h1>every screen, in one place<span>.</span></h1>
-    <p class="lede">40 screens from the live web app. Screens keep their numbers so your notes stay attached; new ones are 34–40. Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
+    <p class="lede">48 screens from the live web app. Screens keep their numbers so your notes stay attached; new ones are 41–48 (Plate X3, favourites, the coaching result and the weekend bank breakdown). Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
     <div class="steps">
       <div class="card" style="background:var(--soft)"><b>1</b><h3>Look through</h3><p class="muted">Screens are grouped: setup, Today, Plate, adding food, Settings and Fasting.</p></div>
       <div class="card" style="background:var(--soft)"><b>2</b><h3>Write your changes</h3><p class="muted">Type under any screen and tap Save. Words, layout, colours, features: anything goes.</p></div>
@@ -87,16 +87,18 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
     <div class="flowmap" aria-label="App flow">
       <span class="node ink">1 Splash</span><span class="arrow">→</span>
       <span class="node">2–9 Setup (first time only)</span><span class="arrow">→</span>
-      <span class="node ink">10–13 Today</span><span class="arrow">⇄</span>
-      <span class="node ink">34–38 Plate</span><span class="arrow">→</span>
+      <span class="node ink">10–13 Today</span><span class="arrow">→</span>
+      <span class="node">47 Bank breakdown · 48 Close the day</span><span class="arrow">⇄</span>
+      <span class="node ink">34–38 Plate · 35 food opened · 41 Move/Copy</span><span class="arrow">→</span>
+      <span class="node">42–43 Favourites</span><span class="arrow">·</span>
       <span class="node">36 Add to a meal</span><span class="arrow">→</span>
       <span class="node ink">14–17 Label · Meal · Type it · Nigerian</span><span class="arrow">→</span>
       <span class="node">18 Checking</span><span class="arrow">→</span>
-      <span class="node ink">19, 20, 40 Verdict</span><span class="arrow">→</span>
+      <span class="node ink">19, 20, 40, 44–46 Result</span><span class="arrow">→</span>
       <span class="node">Log it → back to Plate</span>
       <span class="node ink">24–33 Fast</span>
     </div>
-    <p class="muted">The bottom bar is Today · Plate · Fast · Settings. Favourites and recent foods add in one tap from screen 36, skipping the check. If a check fails, you see screen 21.</p>
+    <p class="muted">The bottom bar is Today · Plate · Fast · Settings. Favourites (heart on Plate, screens 42–43) and recent foods add without a new check, and keep their ingredients. If a check fails, you see screen 21.</p>
   </section>
 
   <section class="card" aria-labelledby="scan-h">
@@ -145,11 +147,12 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       </div>
     </div>
     <h3 style="margin-top:8px">What Claude sends back</h3>
-    <p class="muted">Every check, from any of the four, ends on the same verdict card (19, 20, 40): a "How much are you having?" table with kcal, carbs and sugars, then the food's name and portion, calories, likely blood-sugar impact (Low, Medium or High) with a reason, up to three ingredients to watch, and a quality rating (Good, OK or Limit). Claude judges blood sugar from sugars, refined starch, fibre, protein and fat, the same idea as glycaemic index and load. It can't measure insulin, so it's always "likely". The rating moves with the amount: a small portion of rice can be Medium where a full plate is High (screen 40).</p>
+    <p class="muted">Every check, from any of the four, ends on the same verdict card (19, 20, 40): a "How much are you having?" table with kcal, carbs and sugars, then the food's name and portion, calories, likely blood-sugar impact (Low, Medium or High) with a reason, an ingredient X-ray (spike drivers, steady and protective, worth knowing), up to three "make it steadier" changes, and a quality rating (Good, OK or Limit). The "What this plate does" timeline is written by the app from those answers, so it adds no extra wait. Claude judges blood sugar from sugars, refined starch, fibre, protein and fat, the same idea as glycaemic index and load. It can't measure insulin, so it's always "likely". The rating moves with the amount: a small portion of rice can be Medium where a full plate is High (screen 40).</p>
     <h3 style="margin-top:8px">What happens after the verdict</h3>
     <div class="after">
-      <div><strong>Log it</strong>Saves the amount you chose to the meal you picked (Breakfast, Lunch, Dinner, Snacks or Drinks). Plate, Today, alerts and the score update.</div>
-      <div><strong>Log as treat</strong>The same, tagged as a treat. The food is added to your treat list for weekend ideas.</div>
+      <div><strong>Log it</strong>Saves the amount you chose (and any steadier change you picked) to the meal you picked, with the ingredient details. Plate opens with the food already open, and you can Undo.</div>
+      <div><strong>Save</strong>Keeps it as a favourite without logging it. While fasting, "Save for my eating window" does the same.</div>
+      <div><strong>More → Log as treat</strong>The same, tagged as a treat. The food is added to your treat list for weekend ideas.</div>
       <div><strong>Find cheaper</strong>Packaged products only. Opens Trolley's price search for that product in a new tab.</div>
       <div><strong>Skip</strong>Nothing is saved. Useful when you're only checking in a shop.</div>
       <div><strong>No / Yes</strong>Your verdict feedback is saved so we can see how often the blood-sugar call is right during the trial.</div>
@@ -163,7 +166,9 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
   <section class="card" aria-labelledby="noticed-h">
     <h2 id="noticed-h">Things I noticed while capturing these</h2>
     <ul class="issues">
-      <li>All screens use sample food for Wednesday 2 December. Foods logged before the Plate update show "–" for carbs and sugars because those weren't stored then.</li>
+      <li>Updated screens use sample food for Thursday 3 December, with "bank what's left" switched on. Your own profile is still on the set-amount mode until you change it.</li>
+      <li>Foods logged before this update don't have their ingredients saved. On Plate they show "Check ingredients for this food", which asks Claude once and saves the answer.</li>
+      <li>Screens 27–29 now show the same view: the whole fasting screen fits on one phone screen. Screen 31 (Breathe) is unchanged.</li>
       <li>There's no barcode scanning in the web version, because claude.ai pages can't reach the product database. It comes back in the Android app.</li>
       <li>Gym calories are typed in by hand here. The automatic Google Fit / Health Connect link only works in the Android app.</li>
     </ul>
@@ -191,38 +196,46 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       ["04", "04-weight", "Your weight and how soon", ["Today's weight, plus a goal weight if you're losing. kg or st & lb.", "How soon: Relaxed, Steady, Faster, or By a date. Shows the date you'd get there.", "A date needing more than 1 kg a week isn't accepted."]],
       ["05", "05-calories", "Daily calorie budget", ["Number counts up while the ring fills.", "Tip changes to match your goal.", "− / + in steps of 50, or drag the slider (1,200–4,000)."]],
       ["06", "06-nudge", "When to nudge you", ["Bell rings; tile rings fill.", "Choose 60, 70, 80 or 90% of today's budget."]],
-      ["07", "07-banking", "Save for the weekend", ["Jar fills with coins; bars move calories to Sat and Sun.", "Choose 0, 100, 200 or 300 kcal a weekday."]],
+      ["07", "07-banking", "Save for the weekend (updated)", ["Three ways: What's left (bank what you don't eat), Set amount, or No banking.", "What's left: choose the most to bank in one day: 400, 600 or 800.", "Set amount: 100, 200 or 300 kcal a weekday.", "Bars show an example week."]],
       ["08", "08-treats", "Favourite treats", ["Tiles pop in and icons draw.", "Pick any, or add your own."]],
-      ["09", "09-all-set", "You're all set", ["Tick and dots burst.", "Summary of your choices, including your goal, then Start."]]
+      ["09", "09-all-set", "You're all set (updated)", ["Tick and dots burst.", "Summary of your choices, including how you bank, then Start."]]
     ]},
-    { title: "Today", blurb: "Your home screen, shown with sample food close to the 70% warning.", screens: [
-      ["10", "10-today", "Today: calories and weekend bank", ["Ring with calories eaten inside; % used, kcal left and gym burned on the right.", "Weekend bank jar. When a weekday banks calories, a coin drops in and a \"+200 kcal banked\" tag pops up.", "\"No food logged yet\" banner appears at the top on days with nothing logged."]],
+    { title: "Today and the weekend bank", blurb: "Your home screen, shown on a Thursday with \"bank what's left\" on.", screens: [
+      ["10", "10-today", "Today (updated)", ["Ring with calories eaten inside; % used, kcal left and gym burned on the right.", "Weekend bank card: a coin for each weekday that banked (M T W gold, Thursday still open). Tap it for the breakdown (47).", "Week chart, gym, weigh-in, score, plate summary and encouragement below."]],
+      ["47", "47-bank", "Weekend bank breakdown (new)", ["Monday to Friday: what you ate against your target and what each day added (+600) or took back.", "Today: Close today. A day with nothing logged gets an Add food button.", "Your weekend: share it Even, More Sat or More Sun, with each day's target.", "What it buys: your treat ideas marked Fits or Too much. Coach note flags light days under 1,500 kcal.", "How banking works, with Change."]],
+      ["48", "48-close-day", "Done eating for today? (new)", ["Weekdays from 8pm, once you've logged food: close the day to bank what's left.", "Gentle check on a light day: eat if you're hungry.", "Not yet keeps it open; it counts at midnight anyway."]],
       ["11", "11-today-week", "Today: week, gym and weigh-in", ["Week chart with today ringed.", "Gym calories typed in, shown separately.", "Compact weight row under the gym card. Shows \"Due this week\" when a weigh-in is due; tap to open."]],
       ["12", "12-today-food", "Today: score, plate summary and encouragement", ["Daily score out of 100.", "Today's plate: each meal with its spike dot, items and kcal. Tap to open Plate.", "Encouragement card at the bottom (verse or quote picked using COM-B)."]],
       ["39", "39-weight", "Today: weight opened", ["Tap the weight row to open it: trend chart against your planned pace, goal and goal date.", "Update logs this week's weight; tap the header to fold it away."]],
       ["13", "13-alert", "Warning pop-up", ["Appears when a log crosses your warning level, and again at 100%.", "Includes a fitting verse and one action."]]
     ]},
-    { title: "Plate", blurb: "The food diary tab (design P3). Breakfast, Lunch, Dinner, Snacks and Drinks, with a likely-spike colour on everything.", screens: [
-      ["34", "34-plate", "Plate", ["‹ Today › arrows to move between days.", "Ring split by meal, each coloured green, amber or red by its likely spike, with kcal eaten and left.", "Type, photo and label buttons, then meals that fold open with kcal, carbs and sugars per food."]],
-      ["35", "35-plate-food", "Plate: tap a food", ["Add to favourites, Have again (adds another one now) or Delete.", "+ Add to lunch opens the add sheet for that meal."]],
+    { title: "Plate", blurb: "The food diary tab, now design X3: tap a food and it opens in place, showing what's in it.", screens: [
+      ["34", "34-plate", "Plate (updated)", ["‹ Today › arrows to move between days.", "Each meal: spike tag (Low, Medium, High), number of foods and spike triggers, and kcal.", "Each food: portion and ▲ triggers or ✓ No triggers.", "Heart button with a count opens Favourites (42)."]],
+      ["35", "35-plate-food", "Plate: a food opened (updated)", ["Carbs up front, sugars and kcal, spike rating and why.", "Ingredient pills: ▲ spike drivers and ✓ steady ones; tap one for the reason.", "Change the amount (300 g, 150 g, 100 g or weigh it); the entry updates at once.", "Move, Copy, Favourite, Delete (with Undo). Full details and ingredients opens it in full to edit."]],
+      ["41", "41-plate-move", "Move or copy a food (new)", ["Move takes it off this meal; Copy keeps it and adds it again.", "Pick the meal and the day: Yesterday, Today or Pick a date.", "A message with Undo confirms it."]],
+      ["42", "42-favourites", "Favourites (new)", ["Search, and filter: All, Low spike, Labels, Nigerian.", "Each shows its portion, kcal and triggers. + adds it."]],
+      ["43", "43-favourite-add", "Add a favourite (new)", ["Choose how much; kcal, carbs and sugars update as you change it.", "Pick the meal and day, then Add.", "See ingredients opens the full result; Remove takes it off your favourites."]],
       ["36", "36-plate-add", "Add to a meal", ["Switch meal at the top.", "Scan a label, Photo of meal, Type it or Nigerian dish.", "Favourites and Recent: tap + to add in one tap, heart to keep at the top."]],
       ["37", "37-plate-search", "Add: search", ["Searches your own foods and the Nigerian dishes as you type.", "Anything else: Check \"…\" with Claude."]],
-      ["38", "38-plate-yesterday", "Plate: another day", ["Go back to see or fill in an earlier day. New food is added to that day."]]
+      ["38", "38-plate-yesterday", "Plate: another day (updated)", ["Go back to see or fill in an earlier day. New food is added to that day."]]
     ]},
-    { title: "Adding food and the verdict", blurb: "See \"How adding food works\" above for what happens behind each one.", screens: [
+    { title: "Adding food and the coaching result", blurb: "See \"How adding food works\" above for what happens behind each one.", screens: [
       ["14", "14-scan-label", "Label photo", ["Shows which meal and day you're adding to, with a back button to Plate.", "Note under the tabs says what each one is for.", "Take photo (camera) or Choose from gallery."]],
       ["15", "15-scan-meal", "Meal photo", ["Photo of your plate from above, then Check this meal."]],
       ["16", "16-scan-type", "Type it", ["Describe a product or dish in words."]],
-      ["17", "17-scan-nigerian", "Nigerian dishes", ["Search 33 dishes; tap one for its verdict.", "Free, instant, offline."]],
-      ["18", "18-checking", "Checking", ["Shown while Claude looks (5–30 seconds).", "Stop cancels the check."]],
-      ["19", "19-verdict", "Verdict: how much?", ["Portion rows like Nutracheck: servings, whole pack, 50 g, 100 g, with kcal, carbs and sugars.", "Enter weight for the exact amount; everything below updates as you type."]],
-      ["40", "40-verdict-weight", "Verdict: your own weight", ["120 g of jollof instead of a 300 g plate.", "The blood-sugar rating drops to Medium, with a line explaining why."]],
-      ["20", "20-verdict-actions", "Verdict: add to a meal", ["Nutrition for the amount, reasons and ingredients to watch.", "Add to: Breakfast, Lunch, Dinner, Snacks or Drinks. Then Log it, Log as treat, Find cheaper or Skip.", "Was the blood-sugar call right? No / Yes."]],
-      ["21", "21-error", "Couldn't check that", ["Plain-English reason and Try again."]]
+      ["17", "17-scan-nigerian", "Nigerian dishes", ["Search 33 dishes; tap one for its result.", "Free, instant, offline."]],
+      ["18", "18-checking", "Checking (updated)", ["Shown while Claude looks (5–30 seconds).", "A \"Did you know?\" fact about what drives blood sugar.", "Stop cancels the check."]],
+      ["19", "19-verdict", "Result: the top (updated)", ["Calories, what's left today, blood-sugar and quality ratings, carbs, fibre, protein, fat.", "How much are you having? Portion rows or your own weight."]],
+      ["44", "44-verdict-coach", "Result: what this plate does (new)", ["Likely blood-sugar curve (an illustration, not a measurement).", "Timeline: 0–15 min, 30–60 min, 1–3 h, then what it means for your day.", "Make it steadier and the Ingredient X-ray follow."]],
+      ["45", "45-verdict-steadier", "Result: make it steadier and X-ray (new)", ["Pick a change (here, a smaller portion): the dashed curve shows the steadier rise and Log uses the new numbers.", "Tips such as eating vegetables first or a walk after.", "X-ray: Spike drivers, Steady and protective, Worth knowing. Tap a pill for why."]],
+      ["40", "40-verdict-weight", "Result: your own weight (updated)", ["120 g of jollof instead of a 300 g plate.", "The blood-sugar rating drops to Medium, the curve flattens and the timeline changes with it."]],
+      ["46", "46-verdict-fasting", "Result while fasting (new)", ["Banner: Will break your fast (or Safe during your fast for near-zero foods), with how far in you are.", "Save for my eating window keeps it as a favourite for later."]],
+      ["20", "20-verdict-actions", "Result: log it (updated)", ["Add to: Breakfast, Lunch, Dinner, Snacks or Drinks.", "One main button: Log 300 g to lunch. Then Save (favourite) and More.", "More: Log as treat, Find cheaper (packaged), Skip, and Was the blood-sugar call right?"]],
+      ["21", "21-error", "Couldn't check that (updated)", ["Plain-English reason and tips for next time.", "Try again, or switch to Type it or a Nigerian dish. Back to Plate."]]
     ]},
     { title: "Settings", blurb: "Change anything you chose in setup, plus the encouragement setting.", screens: [
-      ["22", "22-settings", "Settings", ["Goal and weight, with a button that jumps to screens 3–4.", "Name, daily target, warning level, weekday banking, treats."]],
-      ["23", "23-settings-more", "Settings: more", ["Daily encouragement: Bible verses and quotes, quotes only, or off.", "Go through the setup screens again."]]
+      ["22", "22-settings", "Settings (updated)", ["Goal and weight, with a button that jumps to screens 3–4.", "Weekend bank: Bank what I don't eat, with the most to bank in one day.", "Name, daily target, warning level, treats, encouragement."]],
+      ["23", "23-settings-more", "Settings: set amount (updated)", ["Weekend bank set to Bank a set amount each weekday shows the amount instead.", "Go through the setup screens again."]]
     ]}
     ,{ title: "Fasting", blurb: "The Fast tab. Shown with sample fasts: a 20-hour fast at 14 h 32 m, then reaching the goal.", screens: [
       ["24", "24-fast-pick", "Pick your fast", ["16, 20 (your usual), 24, 36, 40, 48, 60 h or custom.", "When you stopped eating, and an optional why."]],

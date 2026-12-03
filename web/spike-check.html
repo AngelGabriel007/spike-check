@@ -3041,7 +3041,7 @@ body.sheet-open { overflow: hidden; }
           h("span", { class: "chip", text: "Nudge at " + o.alertPct + "%" }),
           h("span", { class: "chip", text: o.bankMode === "leftover" ? "Bank what's left, up to " + o.bankCap + " a day" : o.bankMode === "fixed" ? "Bank " + o.bank + " on weekdays" : "No banking" }),
           h("span", { class: "chip", text: o.treats.length + (o.treats.length === 1 ? " treat" : " treats") })),
-        h("p", { class: "ob-sub", style: "text-align:center", text: "Tap Scan any time to check a label, a meal or a Nigerian dish." }));
+        h("p", { class: "ob-sub", style: "text-align:center", text: "Open Plate any time to check a label, a meal or a Nigerian dish." }));
       var startBtn = h("button", { class: "pill-btn", text: replay ? "Save changes" : "Start checking food",
         onclick: async function () {
           startBtn.disabled = true;
