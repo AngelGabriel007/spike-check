@@ -654,6 +654,113 @@ body.sheet-open { overflow: hidden; }
 .bk-amt.minus { color: var(--bad-fg); }
 .bk-day .chip-btn { min-height: 36px; }
 @media (prefers-reduced-motion: reduce) { .fx.anim { animation: none; } }
+/* Fast page: Valley walk view (Psalm 23) */
+body.vw-night, body.vw-night::before { background: #15172B; }
+body.vw-night .tabbar nav { background: #24223A; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4); }
+body.vw-night .tabbar button { color: #A59FB8; }
+body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: #34304A; }
+.vw-toggle { margin-top: 14px; }
+.vw-toggle.night { background: #24223A; }
+.vw-toggle.night button { color: #A59FB8; }
+.vw-toggle.night button[aria-checked="true"] { background: #FFD27A; color: #1C1A2C; }
+.vw.night { color: #F4EBD8; }
+.vw-scene { position: relative; margin: 0 -16px; height: 420px; overflow: hidden; border-radius: 0 0 30px 30px; color: #121212; }
+.vw-scene.night { color: #F4EBD8; }
+.vw-artwrap, .vw-artwrap svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vw-top { position: absolute; left: 20px; right: 20px; top: 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.vw-clock { display: flex; flex-direction: column; }
+.vw-kicker { font-size: 12px; font-weight: 600; opacity: 0.8; }
+.vw-time { font-family: var(--display); font-size: 42px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.vw-time small { font-size: 22px; opacity: 0.7; }
+.vw-goal { padding: 6px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.72); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.vw-scene.night .vw-goal { background: rgba(255, 255, 255, 0.14); }
+.vw-scene-verse { position: absolute; left: 20px; right: 40px; top: 92px; margin: 0; }
+.vw-scene-verse p, .vw-verse p { margin: 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 15px; line-height: 1.4; }
+.vw-scene-verse cite, .vw-verse cite { display: block; margin-top: 4px; font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+.vw-bubble { position: absolute; top: 196px; width: 44%; box-sizing: border-box; background: rgba(255, 255, 255, 0.93); color: #121212; border-radius: 16px; padding: 8px 11px; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; line-height: 1.35; font-weight: 500; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); animation: vwPop 700ms cubic-bezier(.2, .8, .2, 1) both; }
+.vw-bubble.l { left: 16px; border-bottom-left-radius: 4px; }
+.vw-bubble.r { right: 16px; top: 214px; border-bottom-right-radius: 4px; }
+.vw-scene.night .vw-bubble { background: rgba(28, 26, 44, 0.86); color: #F4EBD8; border: 1px solid rgba(255, 210, 122, 0.35); top: 150px; }
+.vw-scene.night .vw-bubble.r { top: 236px; }
+.vw-who { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+.vw-walker-btn { position: absolute; left: 50%; bottom: 0; width: 120px; height: 120px; margin-left: -78px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; }
+.vw-walker-btn:focus-visible { outline: 3px solid #FFD27A; }
+.vw-card.night, .vw.night .vw-card { background: #1C1A2C; color: #F4EBD8; }
+.vw-mute { color: var(--muted); }
+.vw.night .vw-mute { color: #A59FB8; }
+.vw-route { gap: 12px; display: flex; flex-direction: column; }
+.vw-bar { position: relative; height: 6px; border-radius: 3px; background: var(--surface-2); margin: 8px 6px 0; }
+.vw.night .vw-bar { background: #2C2944; }
+.vw-bar .vw-dark { position: absolute; top: 0; bottom: 0; background: #3B3552; opacity: 0.2; border-radius: 3px; }
+.vw.night .vw-bar .vw-dark { background: #000; opacity: 0.45; }
+.vw-bar .vw-done { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #9FD3B2, #E0A100); }
+.vw-stop { position: absolute; top: -3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 6px; background: var(--surface); box-shadow: inset 0 0 0 2px var(--line); }
+.vw.night .vw-stop { background: #1C1A2C; box-shadow: inset 0 0 0 2px #4A4560; }
+.vw-stop.on, .vw.night .vw-stop.on { background: #E0A100; box-shadow: inset 0 0 0 2px #E0A100; }
+.vw-me { position: absolute; top: -9px; margin-left: -12px; width: 24px; height: 24px; border-radius: 12px; background: var(--ink); color: var(--ink-fg); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.vw.night .vw-me { background: #FFD27A; color: #1C1A2C; }
+.vw-labels { position: relative; height: 12px; margin: 0 6px; }
+.vw-labels span { position: absolute; transform: translateX(-50%); font-size: 10px; color: var(--muted); }
+.vw.night .vw-labels span { color: #A59FB8; }
+.vw-rod { display: flex; flex-direction: column; gap: 12px; }
+.vw-rod.night { border: 1px solid rgba(255, 210, 122, 0.25); }
+.vw-verse { margin: 0; }
+.vw-kick { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #B07D00; }
+.vw-rod.night .vw-kick { color: #FFD27A; }
+.vw-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.vw-tools .btn { min-height: 44px; padding: 0 6px; font-size: 13px; }
+.vw-rod.night .vw-tools .btn { background: #FFFFFF; color: #1C1A2C; border-color: transparent; }
+.vw-rod .vw-tools .btn.vw-gold { background: #FFD27A; color: #1C1A2C; border-color: transparent; }
+.vw-tools .btn[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #E0A100; }
+.vw-extra { margin: 0; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 8px; }
+.vw-extra input { flex: 1; min-width: 0; }
+.vw-benefit { display: flex; gap: 12px; align-items: flex-start; }
+.vw-hr { width: 40px; height: 40px; border-radius: 20px; background: #FFF1CC; color: #7A5A00; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex: none; }
+.vw-new { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #B07D00; }
+.vw.night .vw-new { color: #FFD27A; }
+.vw-benefit h3 { margin: 2px 0 2px; }
+.vw-tag { align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 8px; background: #E0A100; color: #3D2700; }
+.vw-big { font-family: var(--display); font-size: 22px; margin: 8px 0 4px; }
+.vw .btn.vw-dbtn { background: #24223A; color: #F4EBD8; border-color: transparent; }
+.vw .btn.vw-light { background: #F4EBD8; color: #1C1A2C; border-color: transparent; }
+.vw-checkin-link { align-self: center; min-height: 44px; }
+.vw-checkin-link.night { color: #FFD27A; }
+.vw-safe { margin: 0; text-align: center; color: var(--muted); }
+.vw-safe.night { color: #A59FB8; }
+.linkish { border: 0; background: none; padding: 0; font: inherit; color: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.vw-safe.night .linkish { color: #FFD27A; }
+.ci-sheet h2 { margin: 0; font-family: var(--display); }
+.ci-sheet p { margin: 0; }
+.ci-mute { color: var(--muted); }
+.ci-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 18px; border: 0; background: var(--surface); color: var(--fg); font: inherit; cursor: pointer; min-height: 60px; }
+.ci-opt strong { display: block; font-size: 15px; }
+.ci-opt .small { opacity: 0.75; }
+.ci-opt.hi { background: #FFD27A; color: #1C1A2C; }
+.ci-opt .grow { flex: 1; min-width: 0; }
+.ci-ic { width: 26px; text-align: center; font-size: 17px; }
+.ci-chev { font-size: 22px; opacity: 0.6; }
+.ci-sheet.night { background: #1C1A2C; color: #F4EBD8; border-top: 1px solid rgba(255, 210, 122, 0.3); }
+.ci-sheet.night .ci-mute { color: #A59FB8; }
+.ci-sheet.night .ci-opt:not(.hi) { background: rgba(255, 255, 255, 0.06); color: #F4EBD8; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.ci-sheet.night .sheet-grip { background: rgba(255, 255, 255, 0.25); }
+.aw-row { display: flex; gap: 12px; padding: 10px 0; }
+.aw-row.line { border-top: 1px solid var(--line); }
+.aw-row p { margin: 2px 0 0; }
+.fast-help-row { display: flex; justify-content: center; }
+@keyframes vwPop { 0% { opacity: 0; transform: translateY(14px) scale(.96); } 100% { opacity: 1; transform: none; } }
+@keyframes vwBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes vwGlow { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+@keyframes vwDrift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+@keyframes vwTw { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes vwLead { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, -5px); } }
+@keyframes vwShim { 0%, 100% { opacity: .3; } 50% { opacity: .8; } }
+.vw-bob { animation: vwBob .9s ease-in-out infinite; }
+.vw-glow { animation: vwGlow 3s ease-in-out infinite; }
+.vw-drift { animation: vwDrift 18s ease-in-out infinite alternate; }
+.vw-tw { animation: vwTw 2.6s ease-in-out infinite; }
+.vw-lead { animation: vwLead 2.4s ease-in-out infinite; }
+.vw-shim { animation: vwShim 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .vw-bob, .vw-glow, .vw-drift, .vw-tw, .vw-lead, .vw-shim, .vw-bubble { animation: none; } }
 </style>
 
 <div id="app" aria-live="polite"></div>
@@ -2493,15 +2600,20 @@ body.sheet-open { overflow: hidden; }
           h("span", { class: "fe-sub", id: "fe-left", text: hit ? "Goal reached " + fmtDur(ms - a.goalH * 3600000) + " ago" : fmtDur(a.goalH * 3600000 - ms) + " to go" }))),
       h("p", { class: "small muted", style: "text-align:center", text: "Started " + fmtWhen(a.start) + " · ends " + fmtWhen(a.start + a.goalH * 3600000) }));
 
-    var confirmBox = S.fastConfirm ? h("div", { class: "card", role: "alertdialog", "aria-label": "End fast?" },
-      h("h3", { text: hit ? "End your fast and log it?" : "End your fast now at " + fmtDur(ms) + "?" }),
-      hit ? null : h("p", { class: "small muted", text: "That's fine if you need to. Listening to your body is part of doing this well." }),
+    var confirmBox = S.fastConfirm ? h("div", { id: "fast-confirm", class: "card", role: "alertdialog", "aria-label": "End fast?" },
+      h("h3", { text: hit ? "End your fast and log it?" : S.fastUnwell ? "Let's end it safely." : "End your fast now at " + fmtDur(ms) + "?" }),
+      hit ? null : h("p", { class: "small muted", text: S.fastUnwell ? "Feeling unwell is a good reason to stop. End now, sit down, and start with water and something small and gentle. If it doesn't pass, get medical help." : "That's fine if you need to. Listening to your body is part of doing this well." }),
       h("div", { class: "row" },
         h("button", { class: "btn primary grow", onclick: endFast, text: "End fast" }),
-        h("button", { class: "btn grow", onclick: function () { S.fastConfirm = false; render(); }, text: "Keep going" }))) : null;
+        h("button", { class: "btn grow", onclick: function () { S.fastConfirm = false; S.fastUnwell = false; render(); }, text: "Keep going" }))) : null;
+
+    fastVisit(a, hours);
+    if (fastView() === "valley") return viewFastValley(a, ms, hours, idx, st, hit, confirmBox);
+    S.vwNight = false;
 
     return h("main", { class: "stack" },
       appbar(hit ? "you did it." : "you're fasting.", null, "Fasting"),
+      fastViewToggle(false),
       hero,
       hit ? h("section", { class: "card celebrate" },
         h("div", { class: "draw ob-art sm", html: DONE_ART }),
@@ -2511,6 +2623,8 @@ body.sheet-open { overflow: hidden; }
         h("button", { class: "btn grow", onclick: openBreathe, "aria-label": "Breathe: a one-minute calm breathing exercise" }, icon("wind"), "Breathe"),
         h("button", { class: "btn " + (hit ? "primary " : "") + "grow", onclick: function () { S.fastConfirm = true; render(); }, text: "End fast" })),
       confirmBox,
+      S.fastStruggle && !hit ? rodStaffCard(a, false) : null,
+      hit ? null : h("div", { id: "fast-help", class: "fast-help-row" }, checkinLink(false)),
       h("section", { class: "card stage-now" },
         h("div", { class: "row" }, stageIcon(st.icon), h("div", { class: "grow" }, h("span", { class: "com", text: "Now · " + st.from + " h+" }), h("h3", { text: st.title }))),
         h("p", { text: st.body }),
@@ -2537,6 +2651,272 @@ body.sheet-open { overflow: hidden; }
         h("strong", { text: "Look after yourself" }),
         h("p", { text: "Drink plenty and keep up your salt and potassium. Stop and eat if you feel faint, dizzy, confused, or have a racing heart or chest pain." })) : null,
       h("p", { class: "tiny muted", text: "Fasting information is general and not medical advice. Keep the app open to see each stage as you reach it." }));
+  }
+
+  // ---------- Fast page: Valley walk view (Psalm 23), switch, check-in, away ----------
+  // The fast is a walk through Psalm 23. Stops sit at fixed fractions of your goal, so a 60 h fast reaches the valley at 36 h.
+  var ROUTE = [[0, "Start"], [0.2, "Pastures"], [0.27, "Still waters"], [0.4, "Paths"], [0.6, "Valley"], [0.83, "First light"], [1, "Table"]];
+  function routeStops(goal) { return ROUTE.map(function (r) { return { h: Math.round(r[0] * goal), f: r[0], name: r[1] }; }); }
+  function valleyPhase(f) { return f >= 1 ? "table" : f >= 0.83 ? "light" : f >= 0.6 ? "valley" : "pasture"; }
+  function valleyVerse(f) {
+    if (f >= 1) return ["Surely goodness and mercy shall follow me all the days of my life.", "Psalm 23:6"];
+    if (f >= 0.83) return ["Thou preparest a table before me… my cup runneth over.", "Psalm 23:5"];
+    if (f >= 0.6) return null;
+    if (f >= 0.4) return ["He restoreth my soul: he leadeth me in the paths of righteousness.", "Psalm 23:3"];
+    if (f >= 0.2) return ["He maketh me to lie down in green pastures: he leadeth me beside the still waters.", "Psalm 23:2"];
+    return ["The Lord is my shepherd; I shall not want.", "Psalm 23:1"];
+  }
+  var VALLEY_VERSE = ["Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me.", "Psalm 23:4"];
+  function fastView() { return (S.profile && S.profile.fastView) || "valley"; }
+  function setFastView(v) { S.profile.fastView = v; render(); window.scrollTo(0, 0); try { store.saveProfile(S.profile); } catch (e) {} }
+  function showVerses() { return ((S.profile && S.profile.encourage) || "both") === "both"; }
+  function checkpointH(a) { return a.goalH >= 16 ? Math.round(a.goalH * 0.75) : null; }
+  function longestBefore(a) { return (S.fasts || []).reduce(function (m, f) { return f.start === a.start ? m : Math.max(m, f.hours || 0); }, 0); }
+  function sleepHoursLeft(a) {
+    var end = a.start + a.goalH * 3600000, t = Date.now(), n = 0;
+    for (; t < end; t += 900000) { var hr = new Date(t).getHours(); if (hr >= 23 || hr < 7) n += 0.25; }
+    return n;
+  }
+  function saveFastSoon() { try { store.saveProfile(S.profile); } catch (e) {} }
+
+  function fastViewToggle(night) {
+    var v = fastView();
+    return h("div", { class: "seg2 vw-toggle" + (night ? " night" : ""), role: "radiogroup", "aria-label": "Fast page style" },
+      [["valley", "Valley walk"], ["classic", "Classic"]].map(function (o) {
+        return h("button", { role: "radio", "aria-checked": String(v === o[0]), onclick: function () { if (v !== o[0]) setFastView(o[0]); }, text: o[1] });
+      }));
+  }
+
+  // Walker, lamp and the light that walks ahead ("thou art with me").
+  function vwWalker(x, y, s, dark, lamp) {
+    var b = dark ? "#0E0D16" : "#2B2B33";
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="vw-bob">' +
+      '<ellipse cx="0" cy="1" rx="11" ry="2.5" fill="#000" opacity=".18"/>' +
+      '<path d="M-4 0 L-2 -14 M4 0 L2 -14" stroke="' + b + '" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path d="M-6 -14 Q0 -34 6 -14 Z" fill="' + b + '"/><circle cx="0" cy="-32" r="5" fill="' + b + '"/>' +
+      '<line x1="-9" y1="-30" x2="-7" y2="1" stroke="#6B4A2B" stroke-width="2" stroke-linecap="round"/><path d="M-9 -30 q-4 -5 1 -7" fill="none" stroke="#6B4A2B" stroke-width="2" stroke-linecap="round"/>' +
+      (lamp ? '<circle cx="13" cy="-20" r="16" fill="#FFD27A" opacity=".45" class="vw-glow"/><circle cx="13" cy="-20" r="4" fill="#FFE7A8"/><line x1="9" y1="-27" x2="13" y2="-24" stroke="' + b + '" stroke-width="1.6"/>' : "") +
+      '</g></g>';
+  }
+  function vwOrb(x, y, r, c) { return '<g class="vw-lead"><circle cx="' + x + '" cy="' + y + '" r="' + (r * 3.2) + '" fill="' + c + '" opacity=".25" class="vw-glow"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/></g>'; }
+  function vwSvg(inner, H) { return '<svg class="vw-art" viewBox="0 0 390 ' + H + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + inner + '</svg>'; }
+  function pastureArt() {
+    var H = 440;
+    return vwSvg('<defs><linearGradient id="vw-sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0EC"/><stop offset="1" stop-color="#F6EFD6"/></linearGradient></defs>' +
+      '<rect width="390" height="' + H + '" fill="url(#vw-sk)"/><circle cx="318" cy="150" r="26" fill="#FFF3C4"/><circle cx="318" cy="150" r="46" fill="#FFF3C4" opacity=".35" class="vw-glow"/>' +
+      '<g class="vw-drift"><ellipse cx="90" cy="150" rx="34" ry="9" fill="#FFF" opacity=".8"/><ellipse cx="230" cy="125" rx="26" ry="7" fill="#FFF" opacity=".7"/></g>' +
+      '<path d="M0 255 C 80 215, 160 240, 230 218 S 350 200, 390 225 V440 H0Z" fill="#B7D6A5"/>' +
+      '<path d="M0 300 C 90 262, 200 300, 280 272 S 360 262, 390 282 V440 H0Z" fill="#91C186"/>' +
+      '<ellipse cx="300" cy="318" rx="74" ry="12" fill="#9ACFE0"/><path d="M262 318h20M300 314h26M318 322h14" stroke="#FFF" stroke-width="1.6" stroke-linecap="round" class="vw-shim"/>' +
+      '<path d="M0 352 C 120 334, 260 364, 390 344 V440 H0Z" fill="#6DA668"/>' +
+      '<path d="M95 440 C 125 410, 172 392, 200 356 S 250 306, 262 292 L 270 292 C 262 312, 232 348, 222 368 S 192 420, 178 440 Z" fill="#EBDFBD"/>' +
+      [[40, 400, "#FFF6D8"], [70, 420, "#F7C6D0"], [300, 410, "#FFF6D8"], [340, 395, "#F7C6D0"], [355, 430, "#FFF6D8"], [25, 430, "#FFF6D8"], [260, 425, "#F7C6D0"]].map(function (f) { return '<circle cx="' + f[0] + '" cy="' + f[1] + '" r="2.2" fill="' + f[2] + '"/>'; }).join("") +
+      '<g transform="translate(60 330)"><rect x="-1.5" y="-28" width="3" height="30" fill="#6B4A2B"/><rect x="-18" y="-36" width="36" height="12" rx="3" fill="#F3E6C4" stroke="#6B4A2B" stroke-width="1.2"/></g>' +
+      vwOrb(222, 340, 5, "#FFE3A0") + vwWalker(178, 398, 1.35, false, true), H);
+  }
+  function valleyArt(light) {
+    var H = 500, top = light ? "#2A3157" : "#11152A", mid = light ? "#5A4F78" : "#2E2A48", dawnR = light ? 110 : 60;
+    var stars = [[170, 40, 1.2, 0], [205, 70, 1, 1], [232, 30, 1.4, .5], [190, 110, .9, 1.6], [215, 140, 1.1, .8], [180, 175, .8, 2]].map(function (s) {
+      return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + s[2] + '" fill="#FFF" class="vw-tw" style="animation-delay:' + s[3] + 's"/>'; }).join("");
+    return vwSvg('<defs><linearGradient id="vw-vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + top + '"/><stop offset=".75" stop-color="' + mid + '"/><stop offset="1" stop-color="#5A3F4E"/></linearGradient>' +
+      '<radialGradient id="vw-lamp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD27A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="vw-dawn" cx=".5" cy="1" r=".6"><stop offset="0" stop-color="#F6B98A" stop-opacity=".9"/><stop offset="1" stop-color="#F6B98A" stop-opacity="0"/></radialGradient></defs>' +
+      '<rect width="390" height="500" fill="url(#vw-vs)"/>' + stars +
+      '<ellipse cx="196" cy="262" rx="' + dawnR + '" ry="' + (dawnR * 0.66) + '" fill="url(#vw-dawn)"/>' +
+      '<path d="M0 0 H150 C 160 110, 128 190, 170 262 C 150 330, 120 380, 100 500 H0Z" fill="#34304A"/>' +
+      '<path d="M390 0 H240 C 228 120, 262 200, 222 262 C 250 330, 290 390, 300 500 H390Z" fill="#34304A"/>' +
+      '<path d="M0 0 H105 C 118 140, 70 250, 120 330 C 95 400, 60 450, 40 500 H0Z" fill="#221F33"/>' +
+      '<path d="M390 0 H285 C 272 150, 320 250, 270 330 C 300 400, 340 450, 360 500 H390Z" fill="#221F33"/>' +
+      '<path d="M150 500 C 170 420, 200 330, 194 262 L 200 262 C 212 330, 236 420, 250 500 Z" fill="#4A4256"/>' +
+      '<circle cx="200" cy="408" r="120" fill="url(#vw-lamp)" class="vw-glow"/>' +
+      vwOrb(197, 330, 6, "#FFE9B8") + vwWalker(200, 438, 1.45, true, true), H);
+  }
+  function tableArt() {
+    var H = 440;
+    return vwSvg('<defs><linearGradient id="vw-ds" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4C9A0"/><stop offset=".6" stop-color="#FBE6C3"/><stop offset="1" stop-color="#FFF6E2"/></linearGradient></defs>' +
+      '<rect width="390" height="440" fill="url(#vw-ds)"/><circle cx="195" cy="250" r="70" fill="#FFE2A6" opacity=".5" class="vw-glow"/><circle cx="195" cy="250" r="42" fill="#FFD27A"/>' +
+      '<path d="M0 270 C 80 240, 150 262, 195 250 S 320 238, 390 262 V440 H0Z" fill="#E7B98E"/>' +
+      '<path d="M0 320 C 100 290, 200 312, 280 296 S 370 300, 390 310 V440 H0Z" fill="#C99B74"/>' +
+      '<path d="M0 370 C 120 352, 270 372, 390 356 V440 H0Z" fill="#A9805E"/>' +
+      '<path d="M30 440 C 70 410, 120 388, 150 372 L 160 374 C 132 392, 96 418, 70 440 Z" fill="#E9D5B0"/>' +
+      '<g transform="translate(222 360)"><rect x="-38" y="-16" width="76" height="6" rx="2" fill="#7A4F2E"/><rect x="-32" y="-10" width="4" height="22" fill="#7A4F2E"/><rect x="28" y="-10" width="4" height="22" fill="#7A4F2E"/>' +
+      '<path d="M-6 -16 h12 l-2 -12 h-8z" fill="#FFF" stroke="#7A4F2E" stroke-width="1.2"/><path d="M-5 -27 q5 -5 10 0" fill="none" stroke="#9ACFE0" stroke-width="2" class="vw-shim"/>' +
+      '<ellipse cx="-22" cy="-18" rx="10" ry="3" fill="#FFF"/><ellipse cx="20" cy="-18" rx="10" ry="3" fill="#FFF"/><circle cx="20" cy="-20" r="3" fill="#E57B5A"/><circle cx="-22" cy="-20" r="3" fill="#9FD3B2"/></g>' +
+      vwWalker(170, 378, 1.35, false, false), H);
+  }
+
+  function vwBubble(b, side, delay) {
+    return h("div", { class: "vw-bubble " + side, style: "animation-delay:" + delay + "s" }, h("span", { class: "vw-who", text: b.who }), h("span", { text: b.text }));
+  }
+  function vwRoute(a, hours, night) {
+    var stops = routeStops(a.goalH), pct = Math.min(1, hours / a.goalH), left = Math.max(0, a.goalH - hours);
+    var bar = h("div", { class: "vw-bar" },
+      h("div", { class: "vw-dark", style: "left:" + (ROUTE[4][0] * 100) + "%;width:" + ((ROUTE[5][0] - ROUTE[4][0]) * 100) + "%" }),
+      h("div", { class: "vw-done", style: "width:" + (pct * 100).toFixed(1) + "%" }),
+      stops.map(function (s) { return h("span", { class: "vw-stop" + (s.h <= hours ? " on" : ""), style: "left:" + (s.f * 100) + "%", title: s.name }); }),
+      h("span", { class: "vw-me", style: "left:" + (pct * 100).toFixed(1) + "%", text: String(Math.floor(hours)) }));
+    return h("section", { class: "card vw-card vw-route", "aria-label": "Your route" },
+      h("div", { class: "row", style: "justify-content:space-between" },
+        h("span", { class: "small", style: "font-weight:600", text: "Your route · hour " + Math.floor(hours) + " of " + a.goalH }),
+        h("span", { class: "small vw-mute", text: left > 0 ? fmtDur(left * 3600000) + " to the table" : "At the table" })),
+      bar,
+      h("div", { class: "vw-labels" }, stops.map(function (s) { return h("span", { style: "left:" + (s.f * 100) + "%", text: String(s.h) }); })));
+  }
+  function rodStaffCard(a, night) {
+    var vv = showVerses();
+    var extra = S.vwShow === "why" ? (a.why ? h("p", { class: "vw-extra", text: "“" + a.why + "”" }) : h("div", { class: "vw-extra" },
+        h("p", { class: "small", text: "You haven't written a why for this fast. What's it for?" }),
+        h("div", { class: "row" }, h("input", { id: "vw-why", type: "text", maxlength: "140", placeholder: "e.g. To feel lighter and closer to God" }),
+          h("button", { class: "btn", onclick: function () { var v = (document.getElementById("vw-why").value || "").trim().slice(0, 140); if (!v) return; a.why = v; render(); saveFastSoon(); }, text: "Save" }))))
+      : S.vwShow === "water" ? h("p", { class: "vw-extra", text: "Drink a big glass of water with a pinch of salt. Headaches and wobbles at this stage are often low salt and fluid, not low food." }) : null;
+    var tog = function (k) { return function () { S.vwShow = S.vwShow === k ? null : k; render(); }; };
+    return h("section", { id: "vw-rod", class: "card vw-card vw-rod" + (night ? " night" : "") },
+      vv ? h("blockquote", { class: "vw-verse" }, h("p", { text: VALLEY_VERSE[0] }), h("cite", { text: VALLEY_VERSE[1] })) : null,
+      h("span", { class: "vw-kick", text: vv ? "Your rod and staff" : "Help for this stretch" }),
+      h("div", { class: "vw-tools" },
+        h("button", { class: "btn vw-gold", onclick: openBreathe, text: "Breathe 2 min" }),
+        h("button", { class: "btn", "aria-pressed": String(S.vwShow === "why"), onclick: tog("why"), text: "Read my why" }),
+        h("button", { class: "btn", "aria-pressed": String(S.vwShow === "water"), onclick: tog("water"), text: "Water + salt" })),
+      extra);
+  }
+  function checkinLink(night) {
+    return h("button", { class: "btn ghost vw-checkin-link" + (night ? " night" : ""), onclick: function () { S.checkinOpen = true; render(); }, text: "How are you holding up?" });
+  }
+
+  function viewFastValley(a, ms, hours, idx, st, hit, confirmBox) {
+    var f = hours / a.goalH, phase = valleyPhase(f), night = phase === "valley" || phase === "light";
+    S.vwNight = night;
+    var c = fmtClock(ms), stops = routeStops(a.goalH);
+    var next = stops.filter(function (s) { return s.h > hours; })[0];
+    // Voices left and right
+    var longest = longestBefore(a), bubbles = [];
+    var prev = (S.fasts || []).filter(function (x) { return x.start !== a.start && x.completed; })[0], usual = prev ? prev.goalH : null;
+    if (longest && hours > longest && !hit) bubbles.push({ who: "Milestone", text: "Past your longest fast (" + Math.round(longest) + " h). This is new ground." });
+    else if (usual && hours > usual && usual < a.goalH && !hit) bubbles.push({ who: "Milestone", text: "Past your usual " + usual + " hours. Every hour from here is new ground." });
+    else if (night && !hit) bubbles.push({ who: "Coach", text: "Hunger comes in waves of about 20 minutes. This one will pass." });
+    else if (!hit) bubbles.push({ who: "Coach", text: hours < 4 ? "Drink a glass of water now. It makes the first few hours easier." : "Every hour you finish is a small win. Notice it." });
+    var sleep = hit ? 0 : sleepHoursLeft(a), left = a.goalH - hours;
+    if (!hit && sleep >= 3 && sleep >= left * 0.4) bubbles.push({ who: "Ahead", text: "About " + Math.round(sleep) + " of the last " + Math.round(left) + " hours is sleep." });
+    else if (a.why && !hit) bubbles.push({ who: "Your why", text: "“" + a.why + "”" });
+    else if (next && !hit) bubbles.push({ who: "Ahead", text: "Next stop: " + next.name + " in " + fmtDur((next.h - hours) * 3600000) + "." });
+    var verse = showVerses() ? valleyVerse(f) : null;
+    var art = phase === "table" ? tableArt() : phase === "pasture" ? pastureArt() : valleyArt(phase === "light");
+    var scene = h("section", { class: "vw-scene " + phase + (night ? " night" : ""), "aria-label": "Valley walk, hour " + Math.floor(hours) + " of " + a.goalH },
+      h("div", { class: "vw-artwrap", html: art }),
+      h("div", { class: "vw-top" },
+        h("div", { class: "vw-clock", role: "timer", "aria-label": "Time fasted" },
+          h("span", { class: "vw-kicker", text: "Fasting since " + fmtWhen(a.start) }),
+          h("span", { class: "vw-time" }, h("span", { id: "fe-main", text: c.main }), h("small", { id: "fe-sec", text: ":" + c.sec }))),
+        h("span", { class: "vw-goal", text: hit ? "Goal reached" : "Goal " + a.goalH + " h" })),
+      verse ? h("blockquote", { class: "vw-scene-verse" }, h("p", { text: verse[0] }), h("cite", { text: verse[1] })) : null,
+      bubbles[0] ? vwBubble(bubbles[0], "l", 0.3) : null,
+      bubbles[1] ? vwBubble(bubbles[1], "r", 0.9) : null,
+      h("button", { class: "vw-walker-btn", "aria-label": "How are you holding up?", onclick: function () { S.checkinOpen = true; render(); } }));
+
+    var benefit = h("section", { class: "card vw-card vw-benefit" + (night ? " night" : "") },
+      h("span", { class: "vw-hr", text: st.from + " h" }),
+      h("div", { class: "grow" },
+        h("span", { class: "vw-new", text: hours - st.from < 2 ? "New at this hour" : "Now · " + st.from + " h+" }),
+        h("h3", { text: st.title }), h("p", { class: "small vw-mute", text: st.body }),
+        st.from === 20 && a.goalH > 24 ? null : h("p", { class: "small", style: "margin-top:6px" }, h("strong", { text: "Try this: " }), st.tip)));
+
+    var done = hit ? [
+      h("section", { class: "card vw-card" },
+        h("span", { class: "vw-tag", text: "You made it" }),
+        h("h3", { class: "vw-big", text: a.goalH + " hours. Through the valley and out." }),
+        h("p", { class: "small vw-mute", text: longest && hours > longest ? "Your longest fast before this was " + Math.round(longest) + " h." : "Every stop on the route, walked." })),
+      h("section", { class: "card vw-card" },
+        h("h3", { text: "Break it gently" }),
+        h("ul", { class: "small", style: "margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px" }, breakTips(hours).slice(0, 2).map(function (t) { return h("li", { text: t }); })),
+        h("button", { class: "btn", onclick: function () { S.scanTab = "dish"; go("scan"); }, text: "Check my first meal" }))] : null;
+
+    return h("main", { class: "stack vw" + (night ? " night" : "") },
+      fastViewToggle(night),
+      scene,
+      vwRoute(a, hours, night),
+      (phase === "valley" || S.fastStruggle) && !hit ? rodStaffCard(a, night) : null,
+      done,
+      hit ? null : benefit,
+      h("div", { class: "row" },
+        h("button", { class: "btn grow" + (night ? " vw-dbtn" : ""), onclick: openBreathe, "aria-label": "Breathe: a calm breathing exercise" }, icon("wind"), hit ? "Breathe" : "Rest by still waters"),
+        h("button", { class: "btn grow " + (hit ? "primary" : night ? "vw-light" : "primary"), onclick: function () { S.fastConfirm = true; render(); }, text: hit ? "End fast and log it" : "End fast" })),
+      confirmBox,
+      hit ? null : checkinLink(night),
+      a.goalH >= 36 || hours >= 24 ? h("p", { class: "small vw-safe" + (night ? " night" : "") },
+        "Dizzy, shaky, confused or a racing heart? That's not the valley, that's your body. ",
+        h("button", { class: "linkish", onclick: function () { S.fastConfirm = true; S.fastUnwell = true; render(); }, text: "End the fast safely" })) : null,
+      h("p", { class: "tiny vw-mute", text: "Fasting information is general and not medical advice." }));
+  }
+
+  // "How are you holding up?" (asked at 75% of the goal, e.g. hour 45 of 60, or any time you tap the walker)
+  function checkinSheet() {
+    var a = S.profile && S.profile.activeFast; if (!a || !S.checkinOpen) return null;
+    var hours = (Date.now() - a.start) / 3600000, night = fastView() === "valley" && S.vwNight;
+    var answer = function (ans) {
+      a.checkin = { h: Math.round(hours * 10) / 10, ans: ans }; S.checkinOpen = false;
+      if (ans === "struggling") { S.fastStruggle = true; }
+      if (ans === "unwell") { S.fastConfirm = true; S.fastUnwell = true; }
+      render(); saveFastSoon();
+      if (ans === "okay") toast("Keep walking. You're doing well.");
+      var el = document.getElementById(ans === "unwell" ? "fast-confirm" : "vw-rod") || document.getElementById("fast-help");
+      if (el && ans !== "okay") el.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    var opt = function (t, s, ic, ans, hi) {
+      return h("button", { class: "ci-opt" + (hi ? " hi" : ""), onclick: function () { answer(ans); } },
+        h("span", { class: "ci-ic", text: ic }), h("span", { class: "grow" }, h("strong", { text: t }), h("span", { class: "small", text: s })), h("span", { class: "ci-chev", "aria-hidden": "true", text: "›" }));
+    };
+    var when = new Date().toLocaleDateString("en-GB", { weekday: "long" }) + " " + new Date().toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" }).replace(" ", "");
+    var close = function () { S.checkinOpen = false; S.checkinLater = a.start; render(); };
+    return h("div", { class: "scrim sheet-scrim", onclick: function (e) { if (e.target === this) close(); } },
+      h("div", { class: "sheet ci-sheet" + (night ? " night" : ""), role: "dialog", "aria-modal": "true", "aria-labelledby": "ci-t" },
+        h("span", { class: "sheet-grip" }),
+        h("span", { class: "small ci-mute", text: "Hour " + Math.floor(hours) + " · " + when }),
+        h("h2", { id: "ci-t", text: "How are you holding up?" }),
+        h("p", { text: hours >= (checkpointH(a) || 99) ? "This is where it's been hardest before. You don't have to push through alone." : "Be honest. There's help for every answer." }),
+        opt("I'm struggling", "Breathe, read your why, water and salt", "⚑", "struggling", true),
+        opt("I'm okay, keep going", "Show me what's ahead", "✓", "okay"),
+        opt("I feel unwell", "Dizzy, shaky, heart racing: let's end it safely", "⚠", "unwell"),
+        h("p", { class: "tiny ci-mute", style: "text-align:center", text: fastView() === "valley" ? "Tap the walker any time to be asked again." : "Ask again any time from the Fast page." })));
+  }
+
+  // "While you were away": the stages you passed since you last looked at the Fast page.
+  function awaySheet() {
+    var w = S.away; if (!w) return null;
+    var valley = fastView() === "valley";
+    var close = function () { S.away = null; render(); };
+    var walked = Math.round(w.to - w.from);
+    return h("div", { class: "scrim sheet-scrim", onclick: function (e) { if (e.target === this) close(); } },
+      h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "aw-t" },
+        h("span", { class: "sheet-grip" }),
+        h("span", { class: "small muted", text: "Last looked at hour " + Math.floor(w.from) + " · " + fmtWhen(w.seenAt) }),
+        h("h2", { id: "aw-t", text: valley ? "While you were away, you walked " + walked + (walked === 1 ? " hour." : " hours.") : "While you were away, you fasted " + walked + " more " + (walked === 1 ? "hour." : "hours.") }),
+        h("section", { class: "card", style: "padding:4px 14px" }, w.list.filter(function (s) { return valley || !s.stop; }).map(function (s, k) {
+          return h("div", { class: "aw-row" + (k ? " line" : "") }, h("span", { class: "vw-hr", text: s.from + " h" }),
+            h("div", { class: "grow" }, h("strong", { text: s.title }), h("p", { class: "small muted", text: s.body })));
+        })),
+        h("p", { class: "tiny muted", text: "Typical for most people. Yours may differ." }),
+        h("button", { class: "btn primary block", onclick: close, text: valley ? "Keep walking" : "Keep going" })));
+  }
+  var STOP_LINES = { "Pastures": "Green pastures. The first stretch is behind you.", "Still waters": "A good place to rest. Try Breathe for two minutes.", "Paths": "Over a third of the way there.", "Valley": "This is where most people find it hardest. You're 60% of the way.", "First light": "The hardest part is behind you. Keep walking towards the light." };
+  function fastSheet() {
+    if (S.screen !== "fast") return null;
+    return awaySheet() || checkinSheet();
+  }
+  // Called each time the active fast page renders: works out the away list once per visit, and whether to ask the check-in.
+  function fastVisit(a, hours) {
+    if (S.awayFor !== a.start) {
+      S.awayFor = a.start;
+      var last = a.lastSeenH;
+      if (last != null && hours - last >= 2) {
+        var list = STAGES.filter(function (s) { return s.from > last && s.from <= hours; }).map(function (s) { return { from: s.from, title: s.title, body: s.body }; });
+        routeStops(a.goalH).forEach(function (r) { if (r.h > last && r.h <= hours && STOP_LINES[r.name]) list.push({ from: r.h, title: "You reached " + (r.name === "Valley" ? "the valley" : r.name.toLowerCase()), body: STOP_LINES[r.name], stop: true }); });
+        list.sort(function (x, y) { return x.from - y.from; });
+        if (list.length) S.away = { from: last, to: hours, seenAt: a.lastSeenAt || (a.start + last * 3600000), list: list };
+      }
+      a.lastSeenH = hours; a.lastSeenAt = Date.now(); S.lastSeenSave = Date.now(); saveFastSoon();
+    }
+    var cp = checkpointH(a);
+    if (cp && hours >= cp && hours < a.goalH && !a.checkin && S.checkinLater !== a.start && !S.away) S.checkinOpen = true;
   }
 
   function fastEndDialog() {
@@ -3486,6 +3866,7 @@ body.sheet-open { overflow: hidden; }
     S.profile.activeFast = { start: start, goalH: p.hours, why: (p.why || "").trim().slice(0, 140) };
     S.profile.lastFastH = p.hours;
     S.fastStageIdx = null; S.fastGoalHit = null; S.fastConfirm = false;
+    S.fastStruggle = false; S.fastUnwell = false; S.checkinOpen = false; S.vwShow = null; S.away = null;
     render(); window.scrollTo(0, 0);
     try { await store.saveProfile(S.profile); } catch (e) {}
   }
@@ -3494,6 +3875,7 @@ body.sheet-open { overflow: hidden; }
     var end = Date.now(), hours = (end - a.start) / 3600000;
     var rec = { start: a.start, end: end, goalH: a.goalH, hours: Math.round(hours * 10) / 10, completed: hours >= a.goalH };
     S.profile.activeFast = null; S.fastConfirm = false;
+    S.fastStruggle = false; S.fastUnwell = false; S.checkinOpen = false; S.vwShow = null; S.away = null; S.vwNight = false;
     S.fastEnd = rec;
     try { rec.id = await store.addFast(rec); } catch (e) {}
     S.fasts = [rec].concat(S.fasts || []).slice(0, 30);
@@ -3507,6 +3889,14 @@ body.sheet-open { overflow: hidden; }
     if (!a || S.splash || S.ob) return;
     var ms = Date.now() - a.start, hours = ms / 3600000;
     var idx = stageIndex(hours), hit = hours >= a.goalH;
+    if (S.screen !== "fast") S.awayFor = null;
+    else if (!document.hidden) {
+      a.lastSeenH = hours; a.lastSeenAt = Date.now();
+      if (!S.lastSeenSave || Date.now() - S.lastSeenSave > 600000) { S.lastSeenSave = Date.now(); saveFastSoon(); }
+      var cp = checkpointH(a), hr = Math.floor(hours), ph = valleyPhase(hours / a.goalH);
+      if (cp && hours >= cp && hours < a.goalH && !a.checkin && !S.checkinOpen && S.checkinLater !== a.start && !S.away) { render(); return; }
+      if (fastView() === "valley" && (S.vwHourShown !== hr || S.vwPhaseShown !== ph)) { S.vwHourShown = hr; S.vwPhaseShown = ph; render(); return; }
+    }
     if ((S.fastStageIdx != null && idx !== S.fastStageIdx) || (S.fastGoalHit != null && hit !== S.fastGoalHit)) {
       S.fastStageIdx = idx; S.fastGoalHit = hit;
       if (S.screen === "fast" || S.screen === "today") { render(); return; }
@@ -3616,7 +4006,8 @@ body.sheet-open { overflow: hidden; }
     app.appendChild(tabBar());
     var dlg = alertDialog(); if (dlg) app.appendChild(dlg);
     var fd = fastEndDialog(); if (fd) app.appendChild(fd);
-    var sh = S.screen === "plate" ? (moveSheet() || addSheet()) : S.screen === "favs" ? favSheet() : S.screen === "today" ? closeDaySheet() : null;
+    document.body.classList.toggle("vw-night", S.screen === "fast" && !!S.profile.activeFast && fastView() === "valley" && !!S.vwNight);
+    var sh = S.screen === "plate" ? (moveSheet() || addSheet()) : S.screen === "favs" ? favSheet() : S.screen === "today" ? closeDaySheet() : S.screen === "fast" ? fastSheet() : null;
     if (sh) { app.appendChild(sh); document.body.classList.add("sheet-open"); var f = sh.querySelector("input"); if (f && S.sheet && S.sheet.q) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }
     else document.body.classList.remove("sheet-open");
   }
@@ -3640,6 +4031,11 @@ body.sheet-open { overflow: hidden; }
     try { S.fasts = await store.loadFasts(); } catch (e) { S.fasts = []; }
     try { S.weights = await store.loadWeights(); } catch (e) { S.weights = []; }
     setInterval(tickFast, 1000);
+    document.addEventListener("visibilitychange", function () {
+      var a = S.profile && S.profile.activeFast; if (!a) return;
+      if (document.hidden) { S.hiddenAt = Date.now(); if (S.screen === "fast") saveFastSoon(); }
+      else if (S.hiddenAt && Date.now() - S.hiddenAt >= 2 * 3600000 && S.screen === "fast") { S.awayFor = null; S.hiddenAt = null; render(); }
+    });
     S.loading = false;
     if (S.splash) splashReady(); else render();
   })();
