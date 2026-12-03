@@ -1048,7 +1048,7 @@ body.sheet-open { overflow: hidden; }
     else opts.images = [S.file];
     S.ctl = new AbortController(); opts.signal = S.ctl.signal;
     S.screen = "verdict"; S.verdict = null; S.error = null; S.feedback = null; S.steadyPick = null; S.xray = null; S.more = false;
-    S.lastSource = source; S.factIdx = Math.floor(Math.random() * FACTS.length);
+    S.lastSource = source; S.verdictFrom = source; S.factIdx = Math.floor(Math.random() * FACTS.length);
     S.note = source === "meal" ? "Photo estimates can be off by 30–50% because of hidden oil and sauces." : null;
     S.busy = source === "label" ? "Reading the label…" : source === "meal" ? "Looking at your meal…" : "Working it out…";
     render();
@@ -1197,7 +1197,7 @@ body.sheet-open { overflow: hidden; }
   function openDetails(l, editId) {
     var v = verdictOf(l); if (!v) return;
     resetScan();
-    S.verdict = v; S.editing = editId || false; S.meal = l.meal || null; S.addDay = l.day || S.plateDay || null;
+    S.verdict = v; S.verdictFrom = editId ? "plate" : "favs"; S.editing = editId || false; S.meal = l.meal || null; S.addDay = l.day || S.plateDay || null;
     if (l.grams && v.baseG && l.grams !== v.baseG) S.amountG = l.grams;
     if (l.change) (v.steadier || []).forEach(function (x, i) { if (x.text === l.change) S.steadyPick = i; });
     S.screen = "verdict"; render(); window.scrollTo(0, 0);
@@ -1613,7 +1613,7 @@ body.sheet-open { overflow: hidden; }
       var hits = DISHES.filter(function (x) { return !qq || x.name.toLowerCase().indexOf(qq) >= 0; });
       if (!hits.length) listBox.appendChild(h("p", { class: "muted", style: "padding:12px 4px", text: "No dish matches that. Try Type it instead." }));
       hits.forEach(function (x) {
-        listBox.appendChild(h("div", { role: "listitem" }, h("button", { class: "dish", onclick: function () { resetScan(); S.verdict = clone(x); S.screen = "verdict"; render(); window.scrollTo(0, 0); } },
+        listBox.appendChild(h("div", { role: "listitem" }, h("button", { class: "dish", onclick: function () { resetScan(); S.verdict = clone(x); S.verdictFrom = "dish"; S.screen = "verdict"; render(); window.scrollTo(0, 0); } },
           h("h3", { text: x.name }), h("span", { class: "small muted", text: x.portion + " · " + range(x.low, x.high) + (x.carbs != null ? " · " + x.carbs + " g carbs" : "") }), h("span", null, impactBadge(x.impact)))));
       });
     }
@@ -1929,7 +1929,7 @@ body.sheet-open { overflow: hidden; }
         if (dishes.length) list.appendChild(h("h3", { class: "sh-h", text: "Nigerian dishes" }));
         if (dishes.length) list.appendChild(h("div", { class: "sh-list" }, dishes.map(function (d) {
           return foodRow(Object.assign({}, d, { kcal: Math.round((d.low + d.high) / 2) }), function () {
-            startAdd(meal, "dish"); S.verdict = clone(d); S.screen = "verdict"; render(); window.scrollTo(0, 0);
+            startAdd(meal, "dish"); S.verdict = clone(d); S.verdictFrom = "dish"; S.screen = "verdict"; render(); window.scrollTo(0, 0);
           });
         })));
         if (S.sample) list.appendChild(h("button", { class: "btn block", onclick: function () {
@@ -2056,6 +2056,23 @@ body.sheet-open { overflow: hidden; }
         h("div", { class: "grid2" },
           v ? h("button", { class: "btn", onclick: function () { S.favSheet = null; openDetails(Object.assign({}, f, { meal: fs.meal, day: fs.day, grams: fs.g || f.grams }), null); } }, "See ingredients") : null,
           h("button", { class: "btn danger-btn", onclick: function () { S.favSheet = null; toggleFav(f, true); render(); } }, "Remove"))));
+  }
+
+  // Back from the result screen to wherever it was opened from. Nothing is saved.
+  function backLabel() {
+    var f = S.editing ? "plate" : S.verdictFrom;
+    return { plate: "Plate", favs: "Favourites", dish: "Nigerian dishes", label: "Label photo", meal: "Meal photo", describe: "Type it" }[f] || "Plate";
+  }
+  function backFromVerdict() {
+    var f = S.editing ? "plate" : S.verdictFrom;
+    if (f === "plate") { var id = S.editing; go("plate"); if (id) { S.plateRow = id; render(); } return; }
+    if (f === "favs") { go("favs"); return; }
+    if (S.ctl) { S.ctl.abort(); S.ctl = null; }
+    // Keep the photo or typed words, so you can retake or change them.
+    S.verdict = null; S.error = null; S.busy = null; S.amountG = null; S.amountLabel = null; S.note = null; S.feedback = null;
+    S.steadyPick = null; S.xray = null; S.more = false;
+    S.scanTab = ["label", "meal", "describe", "dish"].indexOf(f) >= 0 ? f : S.scanTab;
+    S.screen = "scan"; render(); window.scrollTo(0, 0);
   }
 
   // ---------- Coach pieces shared by the result screen and Plate ----------
@@ -2281,10 +2298,12 @@ body.sheet-open { overflow: hidden; }
     var favMsg = S.favMsg ? h("p", { class: "small muted", role: "status", style: "text-align:center", text: S.favMsg }) : null; S.favMsg = null;
 
     return h("main", { class: "stack" },
-      editing ? h("div", { class: "add-ctx" },
-        h("button", { class: "round-btn", "aria-label": "Back to Plate", onclick: function () { go("plate"); },
-          html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' }),
-        h("span", { text: "Logged food" })) : null,
+      (function () {
+        var where = backLabel();
+        return h("div", { class: "add-ctx" },
+          h("button", { class: "round-btn", "aria-label": "Back to " + where + ", without saving", onclick: backFromVerdict, html: ICON.back }),
+          h("span", { text: where }), editing ? h("span", { class: "small muted", text: "· logged food" }) : null);
+      })(),
       fastBanner,
       appbar(v.name),
       h("p", { class: "muted", text: v.portion }),
