@@ -561,6 +561,99 @@ body.sheet-open { overflow: hidden; }
 .dlg-verse { font-family: var(--display); font-size: 16px; line-height: 1.4; border-top: 1px solid var(--line); padding-top: 12px; }
 .dlg-verse cite { display: block; margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--muted); }
 .field select { min-height: 48px; border: 1px solid var(--line); border-radius: 16px; padding: 0 12px; background: var(--surface); font-size: 16px; width: 100%; }
+
+/* ---------- Coach result, X3 plate, favourites, bank breakdown ---------- */
+.com { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.fact { display: flex; flex-direction: column; gap: 6px; text-align: left; max-width: 420px; width: 100%; }
+.fact p { font-size: 15px; line-height: 1.4; }
+.tips { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.coach { display: flex; flex-direction: column; gap: 10px; }
+.spike-wrap svg { width: 100%; height: auto; display: block; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+.steps li { position: relative; padding: 0 0 12px 16px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.4; }
+.steps li::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 6px; background: var(--surface); border: 2px solid var(--fg); box-sizing: border-box; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:last-child::before { background: var(--fg); }
+.st-t { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.xray { display: flex; flex-direction: column; gap: 12px; }
+.xr-group { display: flex; flex-direction: column; gap: 6px; }
+.xr-h { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.xr-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.xr-pill { min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--surface); color: var(--fg); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.xr-pill.s-high { border-color: color-mix(in srgb, var(--s-high) 55%, transparent); }
+.xr-pill.s-low { border-color: color-mix(in srgb, var(--s-low) 55%, transparent); }
+.xr-pill.s-medium { border-color: color-mix(in srgb, var(--s-medium) 60%, transparent); }
+.xr-pill[aria-expanded="true"] { background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
+.xr-why { background: var(--surface); border-radius: 12px; padding: 8px 12px; }
+.card.soft .xr-why { background: var(--surface); }
+.sd-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--fg); font: inherit; text-align: left; cursor: pointer; box-sizing: border-box; }
+.sd-opt.tip { cursor: default; border-style: dashed; }
+.sd-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sd-t strong { font-size: 14px; font-weight: 600; }
+.sd-tick { display: inline-flex; width: 24px; height: 24px; border-radius: 12px; border: 1.5px solid var(--line); align-items: center; justify-content: center; flex: none; color: transparent; }
+.sd-tick svg { width: 14px; height: 14px; }
+.sd-opt[aria-pressed="true"] { border-color: var(--ink); }
+.sd-opt[aria-pressed="true"] .sd-tick { background: var(--ink); border-color: var(--ink); color: var(--ink-fg); }
+.fast-warn { background: var(--bad-bg); color: var(--bad-fg); border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.fast-warn.safe { background: var(--good-bg); color: var(--good-fg); }
+.fast-warn .row svg { width: 22px; height: 22px; }
+.fast-warn .grow { display: flex; flex-direction: column; gap: 2px; }
+.fast-warn .btn { color: inherit; border-color: currentColor; background: transparent; min-height: 44px; }
+.danger-btn { color: var(--bad-fg); }
+.btn[aria-pressed="true"] .hfill { fill: currentColor; }
+.pm-ht { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pm-ht .pm-name { flex: none; }
+.pm-sub { font-size: 12px; color: var(--muted); }
+.spike-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px; color: #fff; }
+.spike-tag.s-low { background: var(--s-low); } .spike-tag.s-medium { background: var(--s-medium); color: #2B1E00; } .spike-tag.s-high { background: var(--s-high); }
+.fx-row { width: 100%; min-height: 56px; padding: 8px 0; border: 0; background: transparent; color: var(--fg); font: inherit; text-align: left; cursor: pointer; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 18px; gap: 10px; align-items: center; }
+.pm-chev.sm svg { width: 16px; height: 16px; }
+.fx-row[aria-expanded="true"] .pm-chev { transform: rotate(180deg); }
+.pm-item.picked { background: var(--surface-2); margin: 0 -10px; padding: 0 10px; border-radius: 16px; border-top-color: transparent; }
+.pm-item.picked + .pm-item { border-top-color: transparent; }
+.fx { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 14px 20px; }
+.fx.anim { animation: rise 260ms ease both; }
+.fx-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.fx-hero > div { display: flex; flex-direction: column; gap: 2px; }
+.fx-carbs { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.1; }
+.fx-amt, .fx-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fx-weigh { width: 96px; min-height: 40px; border: 1px solid var(--line); border-radius: 20px; padding: 0 12px; background: var(--surface); font-size: 15px; color: var(--fg); }
+.chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--ink-fg); border-color: var(--ink); }
+.text-link { align-self: flex-start; border: 0; background: transparent; padding: 0; min-height: 40px; color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.fav-btn { position: relative; background: var(--surface); }
+.fav-count { position: absolute; top: -2px; right: -2px; min-width: 18px; height: 18px; border-radius: 9px; padding: 0 4px; background: var(--s-high); color: #fff; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
+.plate-toast { display: flex; align-items: center; gap: 10px; }
+.toast-undo { border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 36px; padding: 0 4px; cursor: pointer; }
+.seg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 26px; background: var(--surface); }
+.seg2.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg2 button { min-height: 44px; border: 0; border-radius: 22px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.seg2 button[aria-checked="true"] { background: var(--ink); color: var(--ink-fg); }
+.fav-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+.fav-filters .chip-btn { flex: none; }
+.fs-live { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fs-live div { background: var(--surface); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.fs-live strong { font-family: var(--display); font-size: 20px; font-variant-numeric: tabular-nums; }
+.fs-live span { font-size: 12px; color: var(--muted); }
+.bank { width: 100%; border: 0; text-align: left; font: inherit; cursor: pointer; }
+.bank-coins { display: flex; gap: 6px; margin-top: 2px; }
+.bank-coins span { width: 22px; height: 22px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; border: 1.5px dashed currentColor; opacity: 0.55; }
+.bank-coins span.on { background: #F5B942; color: #3D2700; border: 0; opacity: 1; }
+.bank-coins span.over { background: var(--bad-bg); color: var(--bad-fg); border: 0; opacity: 1; }
+.bk-hero { background: var(--bank-bg); color: var(--bank-ink); border-radius: 26px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.bk-hero .bank-big { color: var(--bank-ink); font-size: 40px; }
+.bk-days { display: flex; flex-direction: column; }
+.bk-day { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 58px; border-top: 1px solid var(--line); }
+.bk-day:first-child { border-top: 0; }
+.bk-d { font-weight: 700; }
+.bk-mid { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bk-bar { height: 8px; border-radius: 4px; background: var(--surface-2); position: relative; overflow: hidden; }
+.bk-bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--ink); }
+.bk-bar span.over { background: var(--s-high); }
+.bk-amt { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.bk-amt.plus { color: var(--good-fg); }
+.bk-amt.minus { color: var(--bad-fg); }
+.bk-day .chip-btn { min-height: 36px; }
+@media (prefers-reduced-motion: reduce) { .fx.anim { animation: none; } }
 </style>
 
 <div id="app" aria-live="polite"></div>
@@ -622,6 +715,10 @@ body.sheet-open { overflow: hidden; }
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     label: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    move: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3"/><path d="M19 9l3 3-3 3"/><path d="M2 12h20"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.5 1.5 0 0 1 0 3h-3a1.5 1.5 0 0 0 0 3h4"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="hfill" d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.5-9.3 9-9.3 9z"/></svg>'
   };
   function icon(name, cls) { return h("span", { html: ICON[name], class: cls || null, style: "display:inline-flex" }); }
@@ -699,6 +796,12 @@ body.sheet-open { overflow: hidden; }
       else this.mem.logs.push(row);
       return id;
     },
+    updateLog: async function (id, patch) {
+      if (S.mode === "db") return this.logsCol().doc(id).update(clone(patch));
+      var fix = function (all) { return all.map(function (l) { return l.id === id ? Object.assign({}, l, clone(patch)) : l; }); };
+      if (S.mode === "local") { this.local("logs", fix(this.local("logs") || [])); return; }
+      this.mem.logs = fix(this.mem.logs);
+    },
     deleteLog: async function (id) {
       if (S.mode === "db") return this.logsCol().doc(id).delete();
       if (S.mode === "local") { this.local("logs", (this.local("logs") || []).filter(function (l) { return l.id !== id; })); return; }
@@ -738,30 +841,48 @@ body.sheet-open { overflow: hidden; }
     }
   };
 
-  // ---------- Budget and treat-day maths (same rules as the Android app) ----------
+  // ---------- Budget and treat-day maths (same rules as the Android app, plus "bank what's left") ----------
+  // Bank modes: "leftover" banks whatever you don't eat on a finished weekday (up to a daily cap; going over takes it back),
+  // "fixed" lowers the weekday target by a set amount, "off" means the same target every day.
+  function bankMode(p) { return p.bankMode || (p.bank > 0 ? "fixed" : "off"); }
+  function bankPerDay(p) { var m = bankMode(p); return m === "fixed" ? p.bank : m === "leftover" ? (p.bankCap || 600) : 0; }
+  function weekdayTarget(p) { return bankMode(p) === "fixed" ? p.target - p.bank : p.target; }
+  function dayBank(p, eaten) {
+    var m = bankMode(p);
+    if (m === "fixed") return Math.min(p.target - eaten, p.bank);
+    if (m === "leftover") return eaten <= p.target ? Math.min(p.bankCap || 600, p.target - eaten) : -(eaten - p.target);
+    return 0;
+  }
+  function weekendShares(p, pos) {
+    var sp = p.bankSplit || "even";
+    return sp === "sat" ? [pos, 0] : sp === "sun" ? [0, pos] : [Math.floor(pos / 2), pos - Math.floor(pos / 2)];
+  }
   function budget() {
     var p = S.profile, now = new Date(), today = dayKey(now), mon = weekStart(now);
+    var mode = bankMode(p), closed = p.closedDays || {};
     var byDay = {};
     S.logs.forEach(function (l) { byDay[l.day] = (byDay[l.day] || 0) + (l.kcal || 0); });
     var banked = 0, days = [];
     for (var i = 0; i < 7; i++) {
       var k = dayKey(addDays(mon, i));
-      var planned = i < 5 ? p.target - p.bank : p.target;
-      days.push({ key: k, label: "MTWTFSS"[i], eaten: byDay[k] || 0, planned: planned, isToday: k === today });
-      if (k >= today) continue;
-      if (byDay[k] == null) continue; // nothing logged: we don't know, so it banks nothing
-      if (i < 5) banked += Math.min(p.target - byDay[k], p.bank);
-      else banked -= byDay[k] - p.target;
+      var planned = i < 5 ? weekdayTarget(p) : p.target;
+      var counts = k < today || (k === today && i < 5 && mode === "leftover" && !!closed[k]);
+      var d = { key: k, label: "MTWTFSS"[i], eaten: byDay[k] || 0, planned: planned, isToday: k === today, logged: byDay[k] != null, done: counts, add: null };
+      days.push(d);
+      if (!counts || byDay[k] == null || mode === "off") continue; // nothing logged: we don't know, so it banks nothing
+      d.add = i < 5 ? dayBank(p, byDay[k]) : p.target - byDay[k];
+      banked += d.add;
     }
-    var dow = (now.getDay() + 6) % 7;
-    var todayTarget = dow === 5 ? p.target + Math.floor(Math.max(0, banked) / 2)
-      : dow === 6 ? p.target + Math.max(0, banked) : p.target - p.bank;
+    var dow = (now.getDay() + 6) % 7, pos = Math.max(0, banked);
+    var todayTarget = mode === "off" ? p.target : dow === 5 ? p.target + weekendShares(p, pos)[0]
+      : dow === 6 ? p.target + pos : weekdayTarget(p);
     var eaten = byDay[today] || 0;
     var pct = todayTarget > 0 ? Math.round(eaten * 100 / todayTarget) : 0;
     var level = pct >= 100 ? "over" : pct >= p.alertPct ? "near" : "none";
     return { today: today, todayTarget: todayTarget, eaten: eaten, left: todayTarget - eaten, pct: pct, level: level,
-      banked: banked, isWeekend: dow >= 5, showTreats: dow >= 4, days: days, dow: dow };
+      banked: banked, isWeekend: dow >= 5, showTreats: dow >= 4, days: days, dow: dow, mode: mode, closedToday: !!closed[today] };
   }
+  function weekendHeadroom(b) { return Math.max(0, b.banked) + (b.isWeekend || b.mode !== "fixed" ? 0 : S.profile.bank); }
   function levelAfter(b, extra) {
     var pct = b.todayTarget > 0 ? Math.round((b.eaten + extra) * 100 / b.todayTarget) : 0;
     return pct >= 100 ? "over" : pct >= S.profile.alertPct ? "near" : "none";
@@ -793,15 +914,17 @@ body.sheet-open { overflow: hidden; }
     "For the food, judge:",
     "- Calories for the portion shown or stated, as a low-high range. Use a narrow range (or equal values) when a label gives the numbers; for meal photos, allow for hidden oil, butter and sauces and be honest about uncertainty.",
     "- Likely blood-sugar impact (LOW, MEDIUM or HIGH), based on glycaemic index and glycaemic load: fast sugars and refined starches raise it; fibre, protein and fat slow it. Nobody can measure insulin from a photo, so describe this as the likely blood-sugar effect, never as a medical certainty.",
-    "- Up to 3 ingredients worth watching (hidden sugars such as glucose syrup or maltodextrin, refined flour, lots of oil, trans fats), each with a short reason. Use an empty list if nothing stands out.",
+    "- Which ingredients cause that effect and which soften it (see ingredients below). Look out for hidden sugars such as glucose syrup or maltodextrin, refined flour, lots of oil and trans fats.",
     "- Overall quality: GOOD (eat freely), OK (fine in sensible portions) or LIMIT (occasional food), with a one-sentence reason.",
     "You know Nigerian dishes well (swallows such as eba, pounded yam, amala and fufu; soups such as egusi, efo riro, okra and ogbono; jollof and fried rice; beans, moi moi, akara, plantain, puff-puff, chin chin, suya) and their typical portions and oil use.",
     "- portionGrams: the weight in grams of the portion you judged (or its volume in ml for drinks), with unit \"g\" or \"ml\". Calories and blood-sugar impact are for this portion.",
     "- per100: nutrition per 100 g (or 100 ml): kcal, carbs (UK-style carbohydrate, excluding fibre), sugars, fat, protein and fibre, in grams except kcal. For a label, copy these exactly from the per-100 g column, or convert from per-serving values if that is all it shows. For a meal or description, give your best estimate for the whole dish as eaten.",
     "- servings: portion sizes printed on the pack, plus the whole pack if its size is shown, as [{\"label\": \"1/3 of a pack\", \"grams\": 83}]. Use an empty list for meals and when none are shown.",
+    "- ingredients: an ingredient X-ray in three lists, each item {name, reason} with a one-sentence reason a person can learn from. triggers: up to 3 ingredients that drive the blood-sugar rise (refined starch, sugars, syrups). steady: up to 3 that slow it or protect (fibre, protein, fat, vegetables, beans). watch: up to 3 worth knowing that aren't about blood sugar (lots of oil, salt, additives, sweeteners, trans fats). Use empty lists where nothing fits.",
+    "- steadier: up to 3 realistic ways to make this food steadier on blood sugar, each {kind, text, kcal, carbs, impact}. kind is swap, portion, add or order. text is one short instruction (e.g. \"Have half the rice and add a side salad\"). For swap and portion, give kcal and carbs for the whole portion after the change and its likely impact; for add and order (eat the vegetables first, a walk after), set kcal and carbs to null and impact to the likely impact after the change.",
     "Write in plain British English for a non-expert. Keep each reason to one short sentence. Name the food the way a person would say it. Set isPackaged to true only for a packaged supermarket product.",
     "Reply with only one JSON object in exactly this shape:",
-    '{"recognised": true, "name": "Jollof rice", "portion": "1 plate, about 300g", "portionGrams": 300, "unit": "g", "caloriesLow": 450, "caloriesHigh": 600, "per100": {"kcal": 175, "carbs": 24, "sugars": 2, "fat": 7, "protein": 3, "fibre": 1}, "servings": [], "confidence": "MEDIUM", "bloodSugarImpact": "HIGH", "bloodSugarReason": "...", "watchIngredients": [{"name": "White rice", "reason": "..."}], "quality": "OK", "qualityReason": "...", "isPackaged": false}',
+    '{"recognised": true, "name": "Jollof rice", "portion": "1 plate, about 300g", "portionGrams": 300, "unit": "g", "caloriesLow": 450, "caloriesHigh": 600, "per100": {"kcal": 175, "carbs": 24, "sugars": 2, "fat": 7, "protein": 3, "fibre": 1}, "servings": [], "confidence": "MEDIUM", "bloodSugarImpact": "HIGH", "bloodSugarReason": "...", "ingredients": {"triggers": [{"name": "White rice", "reason": "..."}], "steady": [{"name": "Tomato and pepper base", "reason": "..."}], "watch": [{"name": "Vegetable oil", "reason": "..."}]}, "steadier": [{"kind": "portion", "text": "Have half the rice with a side of coleslaw", "kcal": 300, "carbs": 36, "impact": "MEDIUM"}, {"kind": "order", "text": "Eat the salad and chicken before the rice", "kcal": null, "carbs": null, "impact": "MEDIUM"}], "quality": "OK", "qualityReason": "...", "isPackaged": false}',
     "confidence is HIGH, MEDIUM or LOW. If there is no food or food label to judge, reply with recognised set to false and placeholder values elsewhere."
   ].join("\n");
 
@@ -819,7 +942,7 @@ body.sheet-open { overflow: hidden; }
     var baseG = num(r.portionGrams); baseG = baseG > 0 && baseG <= 5000 ? Math.round(baseG) : null;
     var p100 = r.per100 && typeof r.per100 === "object" ? r.per100 : {};
     var at = function (k) { var x = num(p100[k]); return x != null && baseG ? Math.round(x * baseG / 10) / 10 : null; };
-    var exact = false;
+    var exact = false, ing = r.ingredients && typeof r.ingredients === "object" ? r.ingredients : {};
     if (source === "label" && baseG && num(p100.kcal) != null) { lo = hi = Math.round(num(p100.kcal) * baseG / 100); exact = true; }
     if (!lo && !hi) return null;
     var seen = {};
@@ -836,12 +959,72 @@ body.sheet-open { overflow: hidden; }
       impactWhy: String(r.bloodSugarReason || "").slice(0, 240),
       quality: up(r.quality, ["GOOD", "OK", "LIMIT"], "OK"),
       qualityWhy: String(r.qualityReason || "").slice(0, 240),
-      watch: (Array.isArray(r.watchIngredients) ? r.watchIngredients : []).slice(0, 3).map(function (w) {
-        return { name: String((w && w.name) || "").slice(0, 60), reason: String((w && w.reason) || "").slice(0, 160) };
-      }).filter(function (w) { return w.name; }),
+      triggers: items(ing.triggers), steady: items(ing.steady),
+      watch: items(Array.isArray(ing.watch) ? ing.watch : r.watchIngredients),
+      steadier: (Array.isArray(r.steadier) ? r.steadier : []).slice(0, 3).map(function (s) {
+        if (!s || !s.text) return null;
+        var k = num(s.kcal), c = num(s.carbs);
+        return { kind: up(s.kind, ["SWAP", "PORTION", "ADD", "ORDER"], "ADD").toLowerCase(), text: String(s.text).slice(0, 120),
+          kcal: k != null && k > 0 ? Math.round(k) : null, carbs: c != null ? Math.round(c * 10) / 10 : null,
+          impact: up(s.impact, ["LOW", "MEDIUM", "HIGH"], null) };
+      }).filter(Boolean),
       packaged: !!r.isPackaged || source === "label",
       source: source
     };
+    function items(a) {
+      return (Array.isArray(a) ? a : []).slice(0, 3).map(function (w) {
+        return { name: String((w && w.name) || "").slice(0, 60), reason: String((w && w.reason) || "").slice(0, 160) };
+      }).filter(function (w) { return w.name; });
+    }
+  }
+
+  // Nigerian dishes: build the same ingredient X-ray and "make it steadier" ideas from the recipe, no Claude needed.
+  var STEADY_HINTS = [
+    [/cowpea|beans/i, "Beans", "Fibre and protein slow how fast the starch is absorbed."],
+    [/okra/i, "Okra", "Soluble fibre thickens the soup and slows digestion."],
+    [/leaves|waterleaf|amaranth/i, "Leafy greens", "Fibre and bulk with almost no starch."],
+    [/egusi|melon seed|ogbono|dika/i, "Seeds", "Fat and protein from the seeds slow the meal down."],
+    [/beef|goat|fish|egg|crayfish/i, "Meat, fish or egg", "Protein slows digestion and keeps you full."],
+    [/oats/i, "Oats", "Soluble fibre releases sugar slowly."],
+    [/groundnut/i, "Groundnuts", "Fat and protein soften the rise."],
+    [/plantain, unripe/i, "Unripe plantain", "Resistant starch acts more like fibre."]
+  ];
+  var TRIGGER_HINT = /white rice|rice, white|flour|sugar|syrup|gari|cassava|semolina|wheat|bread|yam|ogi|maize|plantain, ripe/i;
+  function dishXray(d) {
+    var triggers = [], steady = [], watch = [], seen = {};
+    (d.watch || []).forEach(function (w) {
+      (/sugar|starch|glycaemic|spike|refined|rice|garri|cassava/i.test(w.name + " " + w.reason) ? triggers : watch).push(w);
+    });
+    if (!triggers.length && d.impact !== "LOW") {
+      var main = (d.recipe || []).filter(function (x) { return TRIGGER_HINT.test(x); })[0];
+      if (main) triggers.push({ name: main.replace(/^[\d–.\s]+(g|ml)\s+/, "").replace(/,.*$/, "").replace(/^./, function (c) { return c.toUpperCase(); }), reason: d.impactWhy });
+    }
+    (d.recipe || []).forEach(function (x) {
+      STEADY_HINTS.forEach(function (s) { if (!seen[s[1]] && s[0].test(x)) { seen[s[1]] = 1; steady.push({ name: s[1], reason: s[2] }); } });
+    });
+    var mid = Math.round((d.low + d.high) / 2), st = [];
+    if (d.impact !== "LOW") {
+      st.push({ kind: "portion", text: "Have a smaller portion (about two-thirds)", kcal: Math.round(mid * 0.66), carbs: d.carbs != null ? Math.round(d.carbs * 0.66) : null, impact: impactAt(d, 0.66) });
+      st.push({ kind: "order", text: "Eat the soup, vegetables or protein first", kcal: null, carbs: null, impact: d.impact === "HIGH" ? "MEDIUM" : "LOW" });
+      st.push({ kind: "add", text: "Take a 10-minute walk after eating", kcal: null, carbs: null, impact: d.impact === "HIGH" ? "MEDIUM" : "LOW" });
+    } else if (watch.length) {
+      st.push({ kind: "swap", text: "Ask for less oil", kcal: Math.round(d.low), carbs: d.carbs, impact: d.impact });
+    }
+    return { triggers: triggers.slice(0, 3), steady: steady.slice(0, 3), watch: watch.slice(0, 3), steadier: st };
+  }
+  DISHES.forEach(function (d) { Object.assign(d, dishXray(d)); });
+
+  // A compact copy of the verdict, saved with each log and favourite so the ingredients can be seen again later.
+  function compactV(v) {
+    var o = {};
+    ["name", "portion", "low", "high", "baseG", "unit", "exact", "carbs", "sugars", "fat", "protein", "fibre", "confidence", "impact", "impactWhy", "quality", "qualityWhy", "triggers", "steady", "watch", "steadier", "packaged", "source", "servings"].forEach(function (k) {
+      if (v[k] != null) o[k] = v[k];
+    });
+    return clone(o);
+  }
+  function verdictOf(l) {
+    if (!l || !l.v) return null;
+    return Object.assign({ servings: [], triggers: [], steady: [], watch: [], steadier: [], unit: "g", exact: false, confidence: "MEDIUM" }, clone(l.v));
   }
 
   function errorCopy(e) {
@@ -864,7 +1047,8 @@ body.sheet-open { overflow: hidden; }
     if (source === "describe") prompt += "\n\nWhat they wrote: " + S.describeText.trim().slice(0, 600);
     else opts.images = [S.file];
     S.ctl = new AbortController(); opts.signal = S.ctl.signal;
-    S.screen = "verdict"; S.verdict = null; S.error = null; S.feedback = null;
+    S.screen = "verdict"; S.verdict = null; S.error = null; S.feedback = null; S.steadyPick = null; S.xray = null; S.more = false;
+    S.lastSource = source; S.factIdx = Math.floor(Math.random() * FACTS.length);
     S.note = source === "meal" ? "Photo estimates can be off by 30–50% because of hidden oil and sauces." : null;
     S.busy = source === "label" ? "Reading the label…" : source === "meal" ? "Looking at your meal…" : "Working it out…";
     render();
@@ -883,7 +1067,7 @@ body.sheet-open { overflow: hidden; }
   async function loadTreatIdeas(b) {
     if (!S.sample || !S.profile.treats.length) return;
     S.treatBusy = true; S.treatError = null; render();
-    var headroom = Math.max(0, b.banked) + (b.isWeekend ? 0 : S.profile.bank);
+    var headroom = weekendHeadroom(b);
     var prompt = [
       "Suggest 3 weekend treat options for someone in the UK managing their weight.",
       "Their favourite treats: " + S.profile.treats.join(", ") + ".",
@@ -946,19 +1130,40 @@ body.sheet-open { overflow: hidden; }
   function grams(x) { return x == null ? "–" : (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + " g"; }
 
   // ---------- Actions ----------
+  function r1(x) { return x == null ? null : Math.round(x * 10) / 10; }
+  // A log row for this verdict at this amount, with an optional "make it steadier" change applied.
+  function rowFromVerdict(v, g, opt, label) {
+    var sc = scaled(v, g);
+    var row = { name: v.name, portion: g ? (g === v.baseG ? v.portion || g + " " + v.unit : label || g + " " + v.unit) : v.portion,
+      kcal: sc.mid, low: sc.low, high: sc.high, grams: g || null, carbs: r1(sc.carbs), sugars: r1(sc.sugars),
+      impact: sc.impact, quality: v.quality, source: v.source, change: null, v: compactV(v) };
+    if (opt) {
+      var mid0 = Math.max(1, (v.low + v.high) / 2);
+      if (opt.kcal != null) {
+        var k = opt.kcal / mid0;
+        row.kcal = Math.round(opt.kcal * sc.f); row.low = Math.round(sc.low * k); row.high = Math.round(sc.high * k);
+      }
+      if (opt.carbs != null && v.carbs) {
+        var cr = opt.carbs / v.carbs;
+        row.carbs = r1(opt.carbs * sc.f); row.sugars = sc.sugars != null ? r1(sc.sugars * cr) : null;
+      }
+      if (opt.impact) row.impact = opt.impact;
+      row.change = opt.text;
+    }
+    return row;
+  }
+  function saveErr(e) { return e && e.code === "quota_exceeded" ? "Storage is full. Delete some old entries, then try again." : "Couldn't save that. Check your connection and try again."; }
+  function steadyOpt(v) { var o = S.steadyPick != null && v.steadier ? v.steadier[S.steadyPick] : null; return o && o.kcal != null ? o : null; }
+
   async function logVerdict(asTreat) {
     var v = S.verdict; if (!v) return;
     var b = budget();
-    var g = amountOf(v), sc = scaled(v, g);
-    var kcal = sc.mid;
-    var before = b.level, after = levelAfter(b, kcal);
+    var g = amountOf(v), row = rowFromVerdict(v, g, steadyOpt(v), S.amountLabel);
+    if (S.editing) return saveEdit(row);
+    var before = b.level, after = levelAfter(b, row.kcal);
     var day = S.addDay || dayKey(new Date()), isToday = day === dayKey(new Date());
     if (!isToday) after = before;
-    var row = { ts: isToday ? Date.now() : new Date(day + "T12:00:00").getTime(), day: day, name: v.name,
-      portion: g ? (g === v.baseG ? v.portion || g + " " + v.unit : S.amountLabel || g + " " + v.unit) : v.portion,
-      kcal: kcal, low: sc.low, high: sc.high, grams: g || null, meal: S.meal || mealFor(Date.now()),
-      carbs: sc.carbs != null ? Math.round(sc.carbs * 10) / 10 : null, sugars: sc.sugars != null ? Math.round(sc.sugars * 10) / 10 : null,
-      impact: sc.impact, quality: v.quality, source: v.source, treat: !!asTreat };
+    Object.assign(row, { ts: isToday ? Date.now() : new Date(day + "T12:00:00").getTime(), day: day, meal: S.meal || mealFor(Date.now()), treat: !!asTreat });
     try {
       row.id = await store.addLog(row);
       S.logs.push(row);
@@ -967,23 +1172,101 @@ body.sheet-open { overflow: hidden; }
       }
       if (RANK[after] > RANK[before]) S.alert = after;
       var m = row.meal; resetScan(); S.meal = null; S.addDay = null;
-      S.plateDay = day; S.plateOpen = {}; S.plateOpen[m] = true; S.plateRow = null;
-      S.toast = "Added " + row.name + " to " + mealName(m).toLowerCase();
+      S.plateDay = day; S.plateOpen = {}; S.plateOpen[m] = true; S.plateRow = row.id; S.plateAnim = "row";
+      toast("Added " + row.name + " to " + mealName(m).toLowerCase(), function () { removeLog(row.id, true); });
       S.screen = "plate"; window.scrollTo(0, 0);
-    } catch (e) {
-      S.error = e && e.code === "quota_exceeded" ? "Storage is full. Delete some old entries, then try again." : "Couldn't save that. Check your connection and try again.";
-    }
+    } catch (e) { S.error = saveErr(e); }
     render();
+  }
+  // Full details of a logged food: save a new amount or meal back onto the same entry.
+  async function saveEdit(row) {
+    var id = S.editing, old = S.logs.filter(function (l) { return l.id === id; })[0];
+    if (!old) { go("plate"); return; }
+    var patch = Object.assign(row, { meal: S.meal || mealOf(old) });
+    try {
+      await store.updateLog(id, patch);
+      Object.assign(old, clone(patch));
+      var m = old.meal; resetScan(); S.meal = null; S.addDay = null; S.editing = false;
+      S.plateDay = old.day; S.plateOpen = {}; S.plateOpen[m] = true; S.plateRow = id;
+      toast("Saved " + old.name);
+      S.screen = "plate"; window.scrollTo(0, 0);
+    } catch (e) { S.error = saveErr(e); }
+    render();
+  }
+  // Open a logged food or favourite on the full result screen.
+  function openDetails(l, editId) {
+    var v = verdictOf(l); if (!v) return;
+    resetScan();
+    S.verdict = v; S.editing = editId || false; S.meal = l.meal || null; S.addDay = l.day || S.plateDay || null;
+    if (l.grams && v.baseG && l.grams !== v.baseG) S.amountG = l.grams;
+    if (l.change) (v.steadier || []).forEach(function (x, i) { if (x.text === l.change) S.steadyPick = i; });
+    S.screen = "verdict"; render(); window.scrollTo(0, 0);
+  }
+  // Old entries saved before ingredients were kept: ask Claude about them, then save onto the same entry.
+  function checkIngredients(l) {
+    startAdd(mealOf(l), "describe");
+    S.describeText = l.name + (l.portion ? ", " + l.portion : "");
+    S.editing = l.id; S.addDay = l.day;
+    analyse("describe");
   }
   function resetScan() {
     if (S.fileUrl) { try { URL.revokeObjectURL(S.fileUrl); } catch (e) {} }
     S.file = null; S.fileUrl = null; S.photoErr = null; S.amountG = null; S.amountLabel = null; S.verdict = null; S.error = null; S.busy = null; S.note = null; S.feedback = null;
+    S.steadyPick = null; S.xray = null; S.more = false;
   }
-  async function removeLog(id) {
-    S.logs = S.logs.filter(function (l) { return l.id !== id; }); render();
+  // A short message at the top of Plate, optionally with Undo. Stays for 6 seconds.
+  function toast(text, undo) {
+    S.toast = { text: text, undo: undo || null, until: Date.now() + 6000 };
+    clearTimeout(S.toastTimer);
+    S.toastTimer = setTimeout(function () { if (S.toast && Date.now() >= S.toast.until) { S.toast = null; if (S.screen === "plate") render(); } }, 6100);
+  }
+  async function removeLog(id, quiet) {
+    var old = S.logs.filter(function (l) { return l.id === id; })[0];
+    S.logs = S.logs.filter(function (l) { return l.id !== id; });
+    if (S.plateRow === id) S.plateRow = null;
+    if (old && !quiet) toast("Deleted " + old.name, function () { restoreLog(old); });
+    else if (quiet) S.toast = null;
+    render();
     try { await store.deleteLog(id); } catch (e) {}
   }
-  function go(screen) { if (S.ctl) { S.ctl.abort(); S.ctl = null; } if (screen !== "verdict") resetScan(); if (screen !== "scan" && screen !== "verdict") { S.meal = null; S.addDay = null; } S.sheet = null; S.screen = screen; S.editing = false; render(); window.scrollTo(0, 0); }
+  async function restoreLog(old) {
+    var row = clone(old); delete row.id;
+    try { row.id = await store.addLog(row); S.logs.push(row); S.plateRow = row.id; S.toast = null; }
+    catch (e) { toast("Couldn't restore that. Check your connection."); }
+    render();
+  }
+  // Move or copy a logged food to another meal or day.
+  async function moveOrCopy(l, mode, meal, day) {
+    var isToday = day === dayKey(new Date());
+    var ts = day === l.day ? l.ts : isToday ? Date.now() : new Date(day + "T12:00:00").getTime();
+    var where = mealName(meal).toLowerCase() + (day === S.plateDay ? "" : ", " + dayLabel(day).title.toLowerCase());
+    try {
+      if (mode === "move") {
+        var prev = { meal: mealOf(l), day: l.day, ts: l.ts };
+        await store.updateLog(l.id, { meal: meal, day: day, ts: ts });
+        Object.assign(l, { meal: meal, day: day, ts: ts });
+        toast("Moved " + l.name + " to " + where, async function () {
+          await store.updateLog(l.id, prev).catch(function () {}); Object.assign(l, prev); S.toast = null; render();
+        });
+      } else {
+        var row = clone(l); delete row.id; Object.assign(row, { meal: meal, day: day, ts: ts });
+        row.id = await store.addLog(row); S.logs.push(row);
+        toast("Copied " + l.name + " to " + where, function () { removeLog(row.id, true); });
+      }
+      S.moveSheet = null; S.plateRow = mode === "move" && day !== S.plateDay ? null : S.plateRow;
+      S.plateOpen = S.plateOpen || {}; if (day === S.plateDay) S.plateOpen[meal] = true;
+    } catch (e) { toast("Couldn't save that. Check your connection."); S.moveSheet = null; }
+    render();
+  }
+  // Change the amount of a logged food straight from Plate.
+  async function setLogAmount(l, g, label) {
+    var v = verdictOf(l); if (!v || !(g > 0)) return;
+    var row = rowFromVerdict(v, g, null, label);
+    var patch = { portion: row.portion, kcal: row.kcal, low: row.low, high: row.high, grams: row.grams, carbs: row.carbs, sugars: row.sugars, impact: row.impact, change: null };
+    Object.assign(l, patch); render();
+    try { await store.updateLog(l.id, patch); } catch (e) { toast("Couldn't save the new amount. Check your connection."); render(); }
+  }
+  function go(screen) { if (S.ctl) { S.ctl.abort(); S.ctl = null; } if (screen !== "verdict") resetScan(); if (screen !== "scan" && screen !== "verdict") { S.meal = null; S.addDay = null; } S.sheet = null; S.favSheet = null; S.moveSheet = null; S.screen = screen; S.editing = false; render(); window.scrollTo(0, 0); }
 
   // ---------- Encouragement: COM-B (Capability, Opportunity, Motivation -> Behaviour) ----------
   // Bible text: World English Bible (public domain). Quotes: public-domain sources and translations.
@@ -1174,7 +1457,7 @@ body.sheet-open { overflow: hidden; }
       var cached = p.treatIdeas && p.treatIdeas.week === dayKey(weekStart(new Date())) ? p.treatIdeas.ideas : null;
       treatCard = h("section", { class: "card" },
         h("h3", { text: "Weekend treat ideas" }),
-        h("p", { class: "small muted", text: "About " + fmt(Math.max(0, b.banked) + (b.isWeekend ? 0 : p.bank)) + " kcal of headroom, built from your treat list." }),
+        h("p", { class: "small muted", text: "About " + fmt(weekendHeadroom(b)) + " kcal of headroom, built from your treat list." }),
         cached ? h("div", null, cached.map(function (x) {
           return h("div", { class: "idea" },
             h("div", { class: "row wrap" }, h("strong", { text: x.treat }), h("span", { class: "small muted", text: x.portion + (x.calories ? " · " + fmt(x.calories) + " kcal" : "") })),
@@ -1357,7 +1640,7 @@ body.sheet-open { overflow: hidden; }
     if (k === b.today) return b.todayTarget;
     if (d) return d.planned;
     var dow = (new Date(k + "T12:00:00").getDay() + 6) % 7, p = S.profile;
-    return dow < 5 ? p.target - p.bank : p.target;
+    return dow < 5 ? weekdayTarget(p) : p.target;
   }
   function dayLabel(k) {
     var today = dayKey(new Date()), yest = dayKey(addDays(new Date(), -1));
@@ -1384,24 +1667,34 @@ body.sheet-open { overflow: hidden; }
   function startAdd(meal, tab) {
     if (S.ctl) { S.ctl.abort(); S.ctl = null; }
     resetScan();
-    S.sheet = null; S.meal = meal; S.addDay = S.plateDay || dayKey(new Date()); S.scanTab = tab;
+    S.sheet = null; S.favSheet = null; S.editing = false; S.meal = meal; S.addDay = S.plateDay || dayKey(new Date()); S.scanTab = tab;
     S.screen = "scan"; render(); window.scrollTo(0, 0);
   }
   function foodSnap(l) {
-    return { name: l.name, portion: l.portion || "", kcal: l.kcal, low: l.low != null ? l.low : l.kcal, high: l.high != null ? l.high : l.kcal,
+    var o = { name: l.name, portion: l.portion || "", kcal: l.kcal, low: l.low != null ? l.low : l.kcal, high: l.high != null ? l.high : l.kcal,
       grams: l.grams || null, carbs: l.carbs != null ? l.carbs : null, sugars: l.sugars != null ? l.sugars : null,
       impact: l.impact, quality: l.quality, source: l.source };
+    if (l.change) o.change = l.change;
+    if (l.v) o.v = clone(l.v);
+    return o;
   }
   function favKey(f) { return (f.name + "|" + (f.portion || "")).toLowerCase(); }
+  function nameFav(f) { var n = f.name.toLowerCase(); return (S.profile.favs || []).filter(function (x) { return x.name.toLowerCase() === n; })[0] || null; }
   function isFav(f) { var k = favKey(f); return (S.profile.favs || []).some(function (x) { return favKey(x) === k; }); }
-  function toggleFav(f) {
-    var p = S.profile, k = favKey(f);
+  function toggleFav(f, quiet) {
+    var p = S.profile, k = favKey(f), was = isFav(f);
     p.favs = Array.isArray(p.favs) ? p.favs : [];
-    if (isFav(f)) p.favs = p.favs.filter(function (x) { return favKey(x) !== k; });
+    if (was) p.favs = p.favs.filter(function (x) { return favKey(x) !== k; });
     else p.favs.unshift(foodSnap(f));
     p.favs = p.favs.slice(0, 30);
     store.saveProfile(p).catch(function () {});
-    render();
+    if (!quiet) render();
+    return !was;
+  }
+  // Save the food on the result screen as a favourite, at the amount chosen, without logging it.
+  function favFromVerdict() {
+    var v = S.verdict; if (!v) return null;
+    return rowFromVerdict(v, amountOf(v), steadyOpt(v), S.amountLabel);
   }
   function recentFoods() {
     var seen = {}, out = [];
@@ -1410,18 +1703,29 @@ body.sheet-open { overflow: hidden; }
     });
     return out.slice(0, 8);
   }
-  async function quickAdd(f, meal) {
-    var day = (S.sheet && S.sheet.day) || S.plateDay || dayKey(new Date());
+  async function quickAdd(f, meal, day, g) {
+    day = day || (S.sheet && S.sheet.day) || S.plateDay || dayKey(new Date());
     var isToday = day === dayKey(new Date());
-    var b = budget(), before = b.level, after = isToday ? levelAfter(b, f.kcal) : before;
-    var row = Object.assign(foodSnap(f), { ts: isToday ? Date.now() : new Date(day + "T12:00:00").getTime(), day: day, meal: meal, treat: false });
+    var snap = foodSnap(f), v = verdictOf(f);
+    if (g && v && v.baseG && g !== f.grams) {
+      var r = rowFromVerdict(v, g, null, null);
+      Object.assign(snap, { portion: r.portion, kcal: r.kcal, low: r.low, high: r.high, grams: r.grams, carbs: r.carbs, sugars: r.sugars, impact: r.impact });
+      delete snap.change;
+    } else if (g && !v && f.grams && g !== f.grams) {
+      var k = g / f.grams, sc = function (x) { return x == null ? null : r1(x * k); };
+      Object.assign(snap, { portion: g + " g", kcal: Math.round(f.kcal * k), low: Math.round(snap.low * k), high: Math.round(snap.high * k), grams: g, carbs: sc(f.carbs), sugars: sc(f.sugars) });
+    }
+    var b = budget(), before = b.level, after = isToday ? levelAfter(b, snap.kcal) : before;
+    var row = Object.assign(snap, { ts: isToday ? Date.now() : new Date(day + "T12:00:00").getTime(), day: day, meal: meal, treat: false });
     try {
       row.id = await store.addLog(row);
       S.logs.push(row);
-      S.sheet = null; S.plateOpen = S.plateOpen || {}; S.plateOpen[meal] = true;
-      S.toast = "Added " + f.name + " to " + mealName(meal).toLowerCase();
+      S.sheet = null; S.favSheet = null;
+      S.plateDay = day; S.plateOpen = S.plateOpen || {}; S.plateOpen[meal] = true; S.plateRow = row.id; S.plateAnim = "row";
+      toast("Added " + f.name + " to " + mealName(meal).toLowerCase(), function () { removeLog(row.id, true); });
       if (isToday && RANK[after] > RANK[before]) S.alert = after;
-    } catch (e) { S.toast = "Couldn't save that. Check your connection."; }
+      if (S.screen !== "plate") { S.screen = "plate"; window.scrollTo(0, 0); }
+    } catch (e) { toast("Couldn't save that. Check your connection."); }
     render();
   }
 
@@ -1468,49 +1772,135 @@ body.sheet-open { overflow: hidden; }
 
     // Quick add bar
     var curMeal = day === today ? mealFor(Date.now()) : (defaultOpen || "lunch");
+    var favN = (p.favs || []).length;
     var bar = h("div", { class: "plate-bar" },
       h("button", { class: "plate-search", onclick: function () { S.sheet = { meal: curMeal, day: day, q: "" }; render(); } }, icon("search"), "Type a food or dish"),
       h("button", { class: "round-btn dark", "aria-label": "Photo of a meal", onclick: function () { startAdd(curMeal, "meal"); } }, icon("camera")),
-      h("button", { class: "round-btn dark", "aria-label": "Scan a label", onclick: function () { startAdd(curMeal, "label"); } }, icon("label")));
+      h("button", { class: "round-btn dark", "aria-label": "Scan a label", onclick: function () { startAdd(curMeal, "label"); } }, icon("label")),
+      h("button", { class: "round-btn fav-btn", "aria-label": "Favourites" + (favN ? ", " + favN + " saved" : ""), onclick: function () { S.favFilter = "all"; S.favQ = ""; go("favs"); } },
+        icon("heart"), favN ? h("span", { class: "fav-count", "aria-hidden": "true", text: String(favN) }) : null));
+
+    function trigCount(l) { var v = l.v; return v && v.triggers ? v.triggers.length : null; }
+    function rowSub(l) {
+      var t = trigCount(l), bits = [l.portion || ""];
+      if (t != null) bits.push(t ? "▲ " + t + (t === 1 ? " trigger" : " triggers") : "✓ No triggers");
+      return bits.filter(Boolean).join(" · ");
+    }
+
+    // The open food: carbs, why, ingredients, amount and actions, right where it sits in the list.
+    function openFood(l, m) {
+      var v = verdictOf(l);
+      var pr = v ? portionRows(v) : [];
+      var wIn = v && v.baseG ? h("input", { type: "number", inputmode: "decimal", min: "1", max: "5000", class: "fx-weigh", placeholder: "Weigh it", "aria-label": "Amount in " + (v.unit === "ml" ? "ml" : "grams"),
+        value: l.grams && !pr.some(function (r) { return r.g === l.grams; }) ? String(l.grams) : null,
+        onchange: function () { var n = Math.round(parseFloat(this.value)); if (n > 0 && n <= 5000) setLogAmount(l, n, null); } }) : null;
+      return h("div", { class: "fx" + (S.plateAnim === "row" ? " anim" : ""), id: "fx-" + l.id },
+        h("div", { class: "fx-hero" },
+          h("div", null,
+            h("strong", { class: "fx-carbs", text: l.carbs != null ? grams(l.carbs) + " carbs" : fmt(l.kcal) + " kcal" }),
+            h("span", { class: "small muted", text: [l.sugars != null ? grams(l.sugars) + " sugars" : null, l.carbs != null ? fmt(l.kcal) + " kcal" : null].filter(Boolean).join(" · ") })),
+          l.impact ? impactBadge(l.impact) : null),
+        v && v.impactWhy ? h("p", { class: "small", text: v.impactWhy }) : null,
+        l.change ? h("p", { class: "small muted", text: "Logged with your change: " + l.change }) : null,
+        v ? (function () {
+          var pills = [];
+          (v.triggers || []).forEach(function (w, i) { pills.push(["s-high", "▲ ", w, "t" + i]); });
+          (v.steady || []).forEach(function (w, i) { pills.push(["s-low", "✓ ", w, "s" + i]); });
+          if (!pills.length) return null;
+          var key = l.id + ":", openP = pills.filter(function (x) { return S.xray === key + x[3]; })[0];
+          return h("div", null,
+            h("div", { class: "xr-pills" }, pills.map(function (x) {
+              var on = openP === x;
+              return h("button", { class: "xr-pill " + x[0], "aria-expanded": String(on), onclick: function () { S.xray = on ? null : key + x[3]; render(); }, text: x[1] + x[2].name });
+            })),
+            openP ? h("p", { class: "small xr-why", role: "status", text: openP[2].reason || "" }) : null);
+        })() : null,
+        pr.length ? h("div", { class: "fx-amt", role: "group", "aria-label": "Amount" },
+          pr.slice(0, 3).map(function (r) {
+            return h("button", { class: "chip-btn", "aria-pressed": String(l.grams === r.g), onclick: function () { setLogAmount(l, r.g, r.g === v.baseG ? null : r.label); }, text: r.g + " " + v.unit });
+          }), wIn) : null,
+        h("div", { class: "fx-acts" },
+          h("button", { class: "chip-btn", onclick: function () { S.moveSheet = { id: l.id, mode: "move", meal: m, day: l.day }; render(); } }, icon("move"), "Move"),
+          h("button", { class: "chip-btn", onclick: function () { S.moveSheet = { id: l.id, mode: "copy", meal: m, day: l.day }; render(); } }, icon("copy"), "Copy"),
+          h("button", { class: "chip-btn", "aria-pressed": String(isFav(l)), "aria-label": isFav(l) ? "Remove from favourites" : "Add to favourites", onclick: function () { var on = toggleFav(l, true); toast(on ? "Saved " + l.name + " to favourites" : "Removed " + l.name + " from favourites"); render(); } }, icon("heart"), isFav(l) ? "Saved" : "Favourite"),
+          h("button", { class: "chip-btn danger", onclick: function () { removeLog(l.id); } }, icon("trash"), "Delete")),
+        v ? h("button", { class: "text-link", onclick: function () { openDetails(l, l.id); } }, "Full details and ingredients")
+          : S.sample ? h("button", { class: "text-link", onclick: function () { checkIngredients(l); } }, "Check ingredients for this food") : null);
+    }
 
     // Meals that fold open
     var meals = MEALS.map(function (m) {
-      var items = byMeal[m[0]], k = items.reduce(function (a, l) { return a + (l.kcal || 0); }, 0);
+      var items = byMeal[m[0]].slice().sort(function (a, c) { return a.ts - c.ts; }), k = items.reduce(function (a, l) { return a + (l.kcal || 0); }, 0);
       var open = S.plateOpen[m[0]] != null ? S.plateOpen[m[0]] : m[0] === defaultOpen;
       var bodyId = "meal-" + m[0];
+      var trig = {}; items.forEach(function (l) { ((l.v && l.v.triggers) || []).forEach(function (t) { trig[t.name.toLowerCase()] = 1; }); });
+      var nt = Object.keys(trig).length, spike = mealSpike(items);
+      var sub = items.length ? items.length + (items.length === 1 ? " food" : " foods") + (nt ? " · " + nt + (nt === 1 ? " trigger" : " triggers") : "") : "Nothing yet";
       var headBtn = h("button", { class: "pm-head", "aria-expanded": String(open), "aria-controls": bodyId,
         onclick: function () { S.plateOpen[m[0]] = !open; S.plateAnim = open ? null : m[0]; S.plateRow = null; render(); } },
-        spikeDot(mealSpike(items)), h("span", { class: "pm-name", text: m[1] }),
-        h("span", { class: "pm-kcal" }, k ? fmt(k) + " kcal" : h("span", { class: "muted", text: "Add" })),
+        spikeDot(spike),
+        h("span", { class: "pm-ht" }, h("span", { class: "pm-name", text: m[1] }), h("span", { class: "pm-sub", text: sub })),
+        spike ? h("span", { class: "spike-tag s-" + spike.toLowerCase(), text: spike.charAt(0) + spike.slice(1).toLowerCase() }) : null,
+        h("span", { class: "pm-kcal" }, k ? fmt(k) : h("span", { class: "muted", text: "Add" })),
         h("span", { class: "pm-chev", html: chev("M6 9l6 6 6-6") }));
       var body = null;
       if (open) {
         var rows = items.map(function (l) {
           var picked = S.plateRow === l.id;
           return h("div", { class: "pm-item" + (picked ? " picked" : "") },
-            h("button", { class: "pm-row", "aria-expanded": String(picked), onclick: function () { S.plateRow = picked ? null : l.id; render(); } },
-              h("span", { class: "pm-food" }, spikeDot(l.impact, "small"),
-                h("span", { class: "pm-food-t" }, h("span", { class: "pm-fname", text: (l.treat ? "Treat · " : "") + l.name }), h("span", { class: "pm-por", text: l.portion || "" }))),
+            h("button", { class: "fx-row", "aria-expanded": String(picked), "aria-controls": "fx-" + l.id, onclick: function () { S.plateRow = picked ? null : l.id; S.xray = null; render(); } },
+              spikeDot(l.impact),
+              h("span", { class: "pm-food-t" }, h("span", { class: "pm-fname", text: (l.treat ? "Treat · " : "") + l.name }), h("span", { class: "pm-por", text: rowSub(l) })),
               h("span", { class: "pm-n strong", text: fmt(l.kcal) }),
-              h("span", { class: "pm-n", text: l.carbs != null ? grams(l.carbs) : "–" }),
-              h("span", { class: "pm-n", text: l.sugars != null ? grams(l.sugars) : "–" })),
-            picked ? h("div", { class: "pm-acts" },
-              h("button", { class: "chip-btn", "aria-pressed": String(isFav(l)), onclick: function () { toggleFav(l); } }, icon("heart"), isFav(l) ? "Favourite" : "Add to favourites"),
-              h("button", { class: "chip-btn", onclick: function () { quickAdd(l, m[0]); } }, icon("plus"), "Have again"),
-              h("button", { class: "chip-btn danger", onclick: function () { S.plateRow = null; removeLog(l.id); } }, icon("trash"), "Delete")) : null);
+              h("span", { class: "pm-chev sm", html: chev("M6 9l6 6 6-6") })),
+            picked ? openFood(l, m[0]) : null);
         });
         body = h("div", { id: bodyId, class: "pm-body" + (S.plateAnim === m[0] ? " anim" : "") },
-          items.length ? h("div", { class: "pm-cols", "aria-hidden": "true" }, h("span"), h("span", { text: "Kcal" }), h("span", { text: "Carbs" }), h("span", { text: "Sugars" })) : null,
           rows,
           h("button", { class: "btn primary pm-add", onclick: function () { S.sheet = { meal: m[0], day: day, q: "" }; render(); } }, icon("plus"), "Add to " + m[1].toLowerCase()));
       }
       return h("section", { class: "plate-meal", "aria-label": m[1] }, headBtn, body);
     });
 
-    var toast = S.toast ? h("p", { class: "plate-toast", role: "status", text: S.toast }) : null;
-    S.toast = null; S.plateAnim = null;
-    return h("main", { class: "stack" }, dayBar, ring, bar, toast, meals,
-      h("p", { class: "tiny muted", text: "Dot colour shows the likely blood-sugar spike: green low, amber medium, red high. Gym calories are kept separate." }));
+    var t = S.toast && (typeof S.toast === "string" || Date.now() < S.toast.until) ? S.toast : null;
+    var toastEl = t ? h("div", { class: "plate-toast", role: "status" }, h("span", { class: "grow", text: typeof t === "string" ? t : t.text }),
+      t.undo ? h("button", { class: "toast-undo", onclick: function () { var u = t.undo; S.toast = null; u(); }, text: "Undo" }) : null) : null;
+    if (typeof S.toast === "string") S.toast = null;
+    var anim = S.plateAnim; S.plateAnim = null;
+    if (anim === "row" && S.plateRow) setTimeout(function () { var el = document.getElementById("fx-" + S.plateRow); if (el && el.scrollIntoView) el.scrollIntoView({ block: "nearest", behavior: reduced() ? "auto" : "smooth" }); }, 60);
+    return h("main", { class: "stack" }, dayBar, ring, bar, toastEl, meals,
+      h("p", { class: "tiny muted", text: "Dot colour shows the likely blood-sugar spike: green low, amber medium, red high. Tap a food to see what's in it. Gym calories are kept separate." }));
+  }
+
+  // Move or copy a food to another meal or day.
+  function moveSheet() {
+    var ms = S.moveSheet; if (!ms) return null;
+    var l = S.logs.filter(function (x) { return x.id === ms.id; })[0]; if (!l) { S.moveSheet = null; return null; }
+    var close = function () { S.moveSheet = null; render(); };
+    var today = dayKey(new Date()), yest = dayKey(addDays(new Date(), -1));
+    var dateIn = h("input", { type: "date", class: "search", max: today, value: ms.day, "aria-label": "Pick a date",
+      onchange: function () { if (this.value && this.value <= today) { ms.day = this.value; render(); } } });
+    var same = ms.mode === "move" && ms.meal === mealOf(l) && ms.day === l.day;
+    return h("div", { class: "scrim sheet-scrim", onclick: function (e) { if (e.target === this) close(); }, onkeydown: function (e) { if (e.key === "Escape") close(); } },
+      h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "mv-t" },
+        h("span", { class: "sheet-grip", "aria-hidden": "true" }),
+        h("div", { class: "row" }, h("h2", { id: "mv-t", class: "grow", text: (ms.mode === "move" ? "Move " : "Copy ") + l.name }), h("button", { class: "btn ghost", onclick: close, text: "Close" })),
+        h("div", { class: "seg2", role: "radiogroup", "aria-label": "Move or copy" }, [["move", "Move"], ["copy", "Copy"]].map(function (o) {
+          return h("button", { role: "radio", "aria-checked": String(ms.mode === o[0]), onclick: function () { ms.mode = o[0]; render(); }, text: o[1] });
+        })),
+        h("p", { class: "small muted", text: ms.mode === "move" ? "Takes it off " + mealName(mealOf(l)).toLowerCase() + " and puts it here." : "Keeps it where it is and adds the same food here too." }),
+        h("h3", { class: "sh-h", text: "Meal" }),
+        h("div", { class: "meal-pick", role: "radiogroup", "aria-label": "Meal" }, MEALS.map(function (m) {
+          return h("button", { type: "button", role: "radio", "aria-checked": String(ms.meal === m[0]), onclick: function () { ms.meal = m[0]; render(); }, text: m[1] });
+        })),
+        h("h3", { class: "sh-h", text: "Day" }),
+        h("div", { class: "seg2 three", role: "radiogroup", "aria-label": "Day" },
+          h("button", { role: "radio", "aria-checked": String(ms.day === yest), onclick: function () { ms.day = yest; render(); }, text: "Yesterday" }),
+          h("button", { role: "radio", "aria-checked": String(ms.day === today), onclick: function () { ms.day = today; render(); }, text: "Today" }),
+          h("button", { role: "radio", "aria-checked": String(ms.day !== today && ms.day !== yest), onclick: function () { ms.pick = true; render(); }, text: "Pick a date" })),
+        ms.pick || (ms.day !== today && ms.day !== yest) ? dateIn : null,
+        h("button", { class: "btn primary block", disabled: same || null, onclick: function () { moveOrCopy(l, ms.mode, ms.meal, ms.day); },
+          text: (ms.mode === "move" ? "Move to " : "Copy to ") + mealName(ms.meal).toLowerCase() + " · " + dayLabel(ms.day).title.toLowerCase() })));
   }
 
   function addSheet() {
@@ -1580,36 +1970,208 @@ body.sheet-open { overflow: hidden; }
         list));
   }
 
+  // ---------- Favourites ----------
+  function viewFavs() {
+    var favs = S.profile.favs || [], q = (S.favQ || "").trim().toLowerCase(), flt = S.favFilter || "all";
+    var dishNames = {}; DISHES.forEach(function (d) { dishNames[d.name.toLowerCase()] = 1; });
+    var shown = favs.filter(function (f) {
+      if (q && f.name.toLowerCase().indexOf(q) < 0) return false;
+      if (flt === "low") return f.impact === "LOW";
+      if (flt === "label") return f.source === "label";
+      if (flt === "dish") return f.source === "dish" || dishNames[f.name.toLowerCase()];
+      return true;
+    });
+    var list = h("div", { class: "sh-list" }, shown.map(function (f) {
+      var t = f.v && f.v.triggers ? f.v.triggers.length : null;
+      return h("div", { class: "sh-row" },
+        spikeDot(f.impact, "small"),
+        h("button", { class: "sh-main", onclick: function () { S.favSheet = { key: favKey(f), g: f.grams || null, meal: S.plateDay === dayKey(new Date()) || !S.plateDay ? mealFor(Date.now()) : "lunch", day: S.plateDay || dayKey(new Date()) }; render(); } },
+          h("span", { class: "pm-fname", text: f.name }),
+          h("span", { class: "pm-por", text: [f.portion, fmt(f.kcal) + " kcal", t == null ? null : t ? "▲ " + t + (t === 1 ? " trigger" : " triggers") : "✓ No triggers"].filter(Boolean).join(" · ") })),
+        h("button", { class: "round-btn dark sm", "aria-label": "Add " + f.name, onclick: function () { S.favSheet = { key: favKey(f), g: f.grams || null, meal: mealFor(Date.now()), day: S.plateDay || dayKey(new Date()) }; render(); } }, icon("plus")));
+    }));
+    var search = h("input", { type: "search", class: "search", placeholder: "Search favourites", "aria-label": "Search favourites", autocomplete: "off",
+      oninput: function () { S.favQ = this.value; render(); var el = document.querySelector(".favs-search"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } } });
+    search.classList.add("favs-search"); search.value = S.favQ || "";
+    var filters = h("div", { class: "fav-filters", role: "group", "aria-label": "Filter" }, [["all", "All"], ["low", "Low spike"], ["label", "Labels"], ["dish", "Nigerian"]].map(function (o) {
+      return h("button", { class: "chip-btn", "aria-pressed": String(flt === o[0]), onclick: function () { S.favFilter = o[0]; render(); }, text: o[1] });
+    }));
+    return h("main", { class: "stack" },
+      h("div", { class: "add-ctx" },
+        h("button", { class: "round-btn", "aria-label": "Back to Plate", onclick: function () { go("plate"); }, html: ICON.back }),
+        h("span", { text: "Plate" })),
+      appbar("favourites."),
+      favs.length ? [search, filters] : null,
+      shown.length ? list : h("div", { class: "card soft" },
+        h("h3", { text: favs.length ? "Nothing matches" : "No favourites yet" }),
+        h("p", { class: "small muted", text: favs.length ? "Try another word or filter." : "Tap Save on any scan result, or the heart on a food in Plate. Favourites keep their ingredients, so you can add them again in one tap." })),
+      h("p", { class: "tiny muted", text: "Up to 30 favourites. They're saved with your profile and private to you." }));
+  }
+
+  // Add a favourite to any meal and day, at the amount you want.
+  function favSheet() {
+    var fs = S.favSheet; if (!fs) return null;
+    var f = (S.profile.favs || []).filter(function (x) { return favKey(x) === fs.key; })[0];
+    if (!f) { S.favSheet = null; return null; }
+    var v = verdictOf(f), close = function () { S.favSheet = null; render(); };
+    var today = dayKey(new Date()), yest = dayKey(addDays(new Date(), -1));
+    var g0 = f.grams || (v && v.baseG) || null;
+    function valsAt(g) {
+      if (!g || !g0) return { kcal: f.kcal, carbs: f.carbs, sugars: f.sugars };
+      if (v && v.baseG) { var r = rowFromVerdict(v, g, null); return { kcal: r.kcal, carbs: r.carbs, sugars: r.sugars }; }
+      var k = g / g0; return { kcal: Math.round(f.kcal * k), carbs: f.carbs != null ? r1(f.carbs * k) : null, sugars: f.sugars != null ? r1(f.sugars * k) : null };
+    }
+    var liveBox = h("div", { class: "fs-live", "aria-live": "polite" });
+    var addBtn = h("button", { class: "btn primary block" });
+    function upd() {
+      var x = valsAt(fs.g || g0);
+      liveBox.textContent = "";
+      [[fmt(x.kcal), "kcal"], [grams(x.carbs), "carbs"], [grams(x.sugars), "sugars"]].forEach(function (c) { liveBox.appendChild(h("div", null, h("strong", { text: c[0] }), h("span", { text: c[1] }))); });
+      addBtn.textContent = "Add " + (fs.g || g0 ? fmt(fs.g || g0) + " " + ((v && v.unit) || "g") : f.name) + " to " + mealName(fs.meal).toLowerCase();
+    }
+    addBtn.onclick = function () { quickAdd(f, fs.meal, fs.day, fs.g || g0); };
+    var amt = g0 ? h("div", { class: "fx-amt", role: "group", "aria-label": "Amount" },
+      (v && v.baseG ? portionRows(v).slice(0, 3).map(function (r) { return r.g; }) : [g0, Math.round(g0 / 2)]).map(function (gg) {
+        return h("button", { class: "chip-btn", "aria-pressed": String((fs.g || g0) === gg), onclick: function () { fs.g = gg; render(); }, text: gg + " " + ((v && v.unit) || "g") });
+      }),
+      h("input", { type: "number", inputmode: "decimal", min: "1", max: "5000", class: "fx-weigh", placeholder: "Weigh it", "aria-label": "Amount in grams",
+        oninput: function () { var n = Math.round(parseFloat(this.value)); if (n > 0 && n <= 5000) { fs.g = n; upd(); } } })) : null;
+    upd();
+    return h("div", { class: "scrim sheet-scrim", onclick: function (e) { if (e.target === this) close(); }, onkeydown: function (e) { if (e.key === "Escape") close(); } },
+      h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "fs-t" },
+        h("span", { class: "sheet-grip", "aria-hidden": "true" }),
+        h("div", { class: "row" }, spikeDot(f.impact), h("h2", { id: "fs-t", class: "grow", text: f.name }), h("button", { class: "btn ghost", onclick: close, text: "Close" })),
+        f.portion ? h("p", { class: "small muted", text: "Saved as " + f.portion }) : null,
+        amt ? h("h3", { class: "sh-h", text: "How much?" }) : null, amt,
+        liveBox,
+        h("h3", { class: "sh-h", text: "Meal" }),
+        h("div", { class: "meal-pick", role: "radiogroup", "aria-label": "Meal" }, MEALS.map(function (m) {
+          return h("button", { type: "button", role: "radio", "aria-checked": String(fs.meal === m[0]), onclick: function () { fs.meal = m[0]; render(); }, text: m[1] });
+        })),
+        h("h3", { class: "sh-h", text: "Day" }),
+        h("div", { class: "seg2", role: "radiogroup", "aria-label": "Day" },
+          h("button", { role: "radio", "aria-checked": String(fs.day === yest), onclick: function () { fs.day = yest; render(); }, text: "Yesterday" }),
+          h("button", { role: "radio", "aria-checked": String(fs.day === today), onclick: function () { fs.day = today; render(); }, text: "Today" })),
+        addBtn,
+        h("div", { class: "grid2" },
+          v ? h("button", { class: "btn", onclick: function () { S.favSheet = null; openDetails(Object.assign({}, f, { meal: fs.meal, day: fs.day, grams: fs.g || f.grams }), null); } }, "See ingredients") : null,
+          h("button", { class: "btn danger-btn", onclick: function () { S.favSheet = null; toggleFav(f, true); render(); } }, "Remove"))));
+  }
+
+  // ---------- Coach pieces shared by the result screen and Plate ----------
+  var CURVES = {
+    HIGH: "M0 80 C40 80 50 16 82 16 C114 16 128 94 168 94 C200 94 230 80 300 80",
+    MEDIUM: "M0 80 C50 80 68 42 104 42 C140 42 168 80 220 80 L300 80",
+    LOW: "M0 80 C60 80 90 62 130 62 C170 62 200 80 250 80 L300 80"
+  };
+  function spikeLine(impact, alt) {
+    var col = function (i) { return "var(--s-" + i.toLowerCase() + ")"; };
+    return '<svg viewBox="0 0 300 112" aria-hidden="true" class="spike-svg">' +
+      '<line x1="0" y1="80" x2="300" y2="80" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>' +
+      (alt && alt !== impact ? '<path d="' + CURVES[alt] + '" fill="none" stroke="' + col(alt) + '" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>' : "") +
+      '<path d="' + CURVES[impact] + '" fill="none" stroke="' + col(impact) + '" stroke-width="4" stroke-linecap="round"' + (alt && alt !== impact ? ' opacity="0.45"' : "") + "/>" +
+      '<g font-size="11" fill="var(--muted)" font-family="inherit"><text x="0" y="106">Now</text><text x="96" y="106">1 h</text><text x="196" y="106">2 h</text><text x="272" y="106">3 h</text></g></svg>';
+  }
+  // The cause-and-effect timeline, written from what we know about this food and today. No extra Claude call.
+  function coachSteps(v, sc, b) {
+    var trig = (v.triggers && v.triggers[0] && v.triggers[0].name) || (sc.carbs != null && sc.carbs >= 15 ? "carbs" : null);
+    var steady = v.steady && v.steady[0] && v.steady[0].name;
+    var carbTxt = sc.carbs != null ? grams(sc.carbs) + " of carbs" : "the carbs";
+    var imp = sc.impact, hr = new Date().getHours(), out = [];
+    out.push(["0–15 min", trig ? "You start digesting " + (trig === "carbs" ? "the carbs" : "the " + trig.toLowerCase()) + "." : "Mostly protein, fat or fibre, so there's little to turn into sugar."]);
+    out.push(["30–60 min", imp === "HIGH" ? "Blood sugar is likely to rise fast: " + carbTxt + " reach your blood quickly."
+      : imp === "MEDIUM" ? "A moderate rise" + (steady ? ", slowed by the " + steady.toLowerCase() : "") + "."
+      : "A small, gentle rise" + (steady ? ": the " + steady.toLowerCase() + " keep" + (/s$/.test(steady) ? "" : "s") + " it slow" : "") + "."]);
+    out.push(["1–3 h", imp === "HIGH" ? "A quick drop often follows, which can bring hunger or cravings for a snack."
+      : imp === "MEDIUM" ? "It settles gradually. You should stay full for a while."
+      : "Steady energy. You're likely to stay full for longer."]);
+    var after = b.left - sc.mid;
+    var goal = after >= 0 ? "Leaves " + fmt(after) + " kcal for the rest of today." : "Takes you " + fmt(-after) + " kcal over today's target.";
+    if (imp !== "LOW" && hr >= 20) goal += " Late, starchy meals can keep blood sugar higher overnight.";
+    out.push(["Your day", goal]);
+    return out;
+  }
+  function xrayCard(v, keyPrefix) {
+    var groups = [["triggers", "Spike drivers", "s-high"], ["steady", "Steady and protective", "s-low"], ["watch", "Worth knowing", "s-medium"]]
+      .filter(function (g) { return v[g[0]] && v[g[0]].length; });
+    if (!groups.length) return null;
+    return h("section", { class: "card soft xray", "aria-label": "Ingredient X-ray" },
+      h("h3", { text: "Ingredient X-ray" }),
+      groups.map(function (g) {
+        var openIdx = null;
+        v[g[0]].forEach(function (w, i) { if (S.xray === keyPrefix + g[0] + i) openIdx = i; });
+        return h("div", { class: "xr-group" },
+          h("span", { class: "xr-h" }, spikeDot(g[2].slice(2).toUpperCase(), "small"), g[1]),
+          h("div", { class: "xr-pills" }, v[g[0]].map(function (w, i) {
+            var on = openIdx === i;
+            return h("button", { class: "xr-pill " + g[2], "aria-expanded": String(on), onclick: function () { S.xray = on ? null : keyPrefix + g[0] + i; render(); }, text: w.name });
+          })),
+          openIdx != null ? h("p", { class: "small xr-why", role: "status", text: v[g[0]][openIdx].reason || "No extra detail for this one." }) : null);
+      }),
+      h("p", { class: "tiny muted", text: "Tap an ingredient to see why it matters." }));
+  }
+  var FACTS = [
+    "Fibre, protein and fat slow how fast carbs reach your blood. That's why beans spike less than white bread.",
+    "Eating vegetables or protein before the starch can soften the rise that follows.",
+    "Unripe plantain has resistant starch, which behaves more like fibre than sugar.",
+    "A 10-minute walk after a meal helps your muscles use some of the sugar straight away.",
+    "Pounding yam breaks down its starch, so pounded yam rises faster than boiled yam.",
+    "Glucose syrup, dextrose and maltodextrin are all sugars, even when the label doesn't say 'sugar'.",
+    "Halving a starchy portion more than halves the spike for many people, because the body copes better with smaller loads."
+  ];
+
   function viewVerdict() {
     if (S.busy) {
-      return h("main", { class: "stack", style: "align-items:center;text-align:center;padding-top:80px" },
+      var fact = FACTS[(S.factIdx || 0) % FACTS.length];
+      return h("main", { class: "stack", style: "align-items:center;text-align:center;padding-top:56px" },
         h("div", { class: "spinner", role: "presentation" }),
         h("p", { role: "status", text: S.busy }),
         h("p", { class: "tiny muted", text: "Claude is looking. This usually takes 5–30 seconds." }),
+        h("section", { class: "card soft fact", "aria-label": "While you wait" },
+          h("span", { class: "com", text: "Did you know?" }), h("p", { text: fact })),
         h("button", { class: "btn", onclick: function () { if (S.ctl) S.ctl.abort(); }, text: "Stop" }));
     }
     if (S.error && !S.verdict) {
-      return h("main", { class: "stack" }, appbar("Couldn't check that"),
+      var src = S.lastSource;
+      var tips = src === "label" ? ["Fill the frame with the ingredients or nutrition panel.", "Hold steady in good light so the text is sharp.", "Flat labels read best: smooth out crinkled packets."]
+        : src === "meal" ? ["Shoot from above with the whole plate in view.", "Use daylight or a bright room.", "One plate per photo works best."]
+        : src === "describe" ? ["Name the food the way you'd say it, e.g. 'Tesco chicken wrap'.", "Add the amount if you know it."] : [];
+      var canRetry = (src === "describe" && S.describeText.trim()) || ((src === "label" || src === "meal") && S.file);
+      return h("main", { class: "stack" }, appbar("couldn't check that."),
         h("div", { class: "notice", role: "alert", text: S.error }),
-        h("button", { class: "btn primary", onclick: function () { S.error = null; S.screen = "scan"; render(); }, text: "Try again" }),
-        h("button", { class: "btn ghost", onclick: function () { go("today"); }, text: "Back to today" }));
+        tips.length ? h("section", { class: "card soft" }, h("h3", { text: "Tips for next time" }), h("ul", { class: "tips" }, tips.map(function (t) { return h("li", { text: t }); }))) : null,
+        h("button", { class: "btn primary block", onclick: function () { if (canRetry) analyse(src); else { S.error = null; S.screen = "scan"; render(); } }, text: "Try again" }),
+        h("div", { class: "grid2" },
+          S.sample ? h("button", { class: "btn", onclick: function () { S.error = null; S.scanTab = "describe"; S.screen = "scan"; render(); } }, icon("search"), "Type it") : null,
+          h("button", { class: "btn", onclick: function () { S.error = null; S.scanTab = "dish"; S.screen = "scan"; render(); } }, icon("plate"), "Nigerian dish")),
+        h("button", { class: "btn ghost block", onclick: function () { go("plate"); }, text: "Back to Plate" }));
     }
     var v = S.verdict; if (!v) { S.screen = "scan"; return viewScan(); }
-    var b = budget();
+    var b = budget(), p = S.profile;
     var conf = v.confidence === "LOW" ? " (rough estimate)" : v.low !== v.high ? " (estimate)" : "";
     var est = !v.exact && v.low !== v.high;
+    var editing = !!S.editing;
     if (!S.meal) S.meal = mealFor(Date.now());
+    var opt = steadyOpt(v);
 
     // Live part: everything that changes with the amount.
     var live = h("div", { class: "stack", "aria-live": "polite" });
+    var coach = h("div");
+    var logBtn = h("button", { class: "btn primary block" });
+    function logLabel() {
+      var g = amountOf(v);
+      return (editing ? "Save " : "Log ") + (opt ? "with your change" : g ? fmt(g) + " " + v.unit : "it") + (editing ? "" : " to " + mealName(S.meal).toLowerCase());
+    }
     function fillLive() {
-      var g = amountOf(v), sc = scaled(v, g), after = b.left - sc.mid;
-      var moved = sc.impact !== v.impact;
+      var g = amountOf(v), sc = scaled(v, g);
+      if (opt) { var r = rowFromVerdict(v, g, opt); sc = Object.assign({}, sc, { low: r.low, high: r.high, mid: r.kcal, carbs: r.carbs, sugars: r.sugars, impact: r.impact }); }
+      var after = b.left - sc.mid;
+      var moved = !opt && sc.impact !== v.impact;
       live.textContent = "";
       [h("div", { class: "big" }, range(sc.low, sc.high), h("small", { text: conf })),
-        g ? h("p", { class: "small muted", text: "For " + fmt(g) + " " + v.unit + (v.exact ? " · from the label" : "") }) : null,
+        g ? h("p", { class: "small muted", text: "For " + fmt(g) + " " + v.unit + (v.exact ? " · from the label" : "") + (opt ? " · with your change" : "") }) : null,
         S.note ? h("p", { class: "tiny muted", text: S.note }) : null,
-        h("p", { text: after >= 0 ? "Leaves you " + fmt(after) + " kcal for today" : "Takes you " + fmt(-after) + " kcal over today's target" }),
+        editing ? null : h("p", { text: after >= 0 ? "Leaves you " + fmt(after) + " kcal for today" : "Takes you " + fmt(-after) + " kcal over today's target" }),
         h("div", { class: "row wrap", style: "gap:8px" }, impactBadge(sc.impact), qualityBadge(v.quality)),
         moved ? h("p", { class: "small", text: (sc.f > 1 ? "Higher" : "Lower") + " than a typical portion because of the amount. A typical " + fmt(v.baseG) + " " + v.unit + " portion is rated " + v.impact.toLowerCase() + "." }) : null,
         sc.carbs != null ? h("div", { class: "macros", "aria-label": "Nutrition for this amount" },
@@ -1617,7 +2179,20 @@ body.sheet-open { overflow: hidden; }
             return h("div", null, h("strong", { text: grams(m[1]) }), h("span", { text: m[0] }));
           })) : null
       ].forEach(function (n) { if (n) live.appendChild(n); });
+      // What this plate does
+      var base = scaled(v, g);
+      coach.textContent = "";
+      coach.appendChild(h("section", { class: "card coach", "aria-label": "What this plate does" },
+        h("div", { class: "row" }, h("h3", { class: "grow", text: "What this plate does" }), impactBadge(sc.impact)),
+        h("div", { class: "spike-wrap", role: "img", "aria-label": "Likely blood-sugar curve: " + sc.impact.toLowerCase() + (opt ? ", compared with " + base.impact.toLowerCase() + " before your change" : ""), html: spikeLine(opt ? base.impact : sc.impact, opt ? sc.impact : null) }),
+        h("p", { class: "tiny muted", text: "An illustration of the likely shape, not a measurement." + (opt && sc.impact !== base.impact ? " Dashed line: with your change." : "") }),
+        h("ol", { class: "steps" }, coachSteps(v, sc, b).map(function (s) {
+          return h("li", null, h("span", { class: "st-t", text: s[0] }), h("span", { text: s[1] }));
+        })),
+        v.impactWhy ? h("p", { class: "small", text: v.impactWhy }) : null));
+      logBtn.textContent = logLabel();
     }
+    logBtn.onclick = function () { logVerdict(false); };
 
     // Portion picker: Nutracheck-style rows plus a typed weight.
     var amountCard = null;
@@ -1658,37 +2233,80 @@ body.sheet-open { overflow: hidden; }
     }
     fillLive();
 
-    var mealPick = h("div", { class: "meal-pick", role: "radiogroup", "aria-label": "Add to meal" }, MEALS.map(function (m) {
+    // Make it steadier: options with numbers can be picked and change what's logged; the rest are tips.
+    var steadier = v.steadier && v.steadier.length ? h("section", { class: "card soft", "aria-label": "Make it steadier" },
+      h("h3", { text: "Make it steadier" }),
+      h("div", { class: "stack", style: "gap:8px" }, v.steadier.map(function (s, i) {
+        var pickable = s.kcal != null, on = S.steadyPick === i;
+        var sub = (pickable ? "≈ " + fmt(s.kcal) + " kcal" + (s.carbs != null ? " · " + grams(s.carbs) + " carbs" : "") + " · " : "") + (s.impact ? s.impact.charAt(0) + s.impact.slice(1).toLowerCase() + " spike" : "");
+        var inner = [spikeDot(s.impact || v.impact, "small"), h("span", { class: "sd-t" }, h("strong", { text: s.text }), sub ? h("span", { class: "tiny muted", text: sub }) : null)];
+        return pickable ? h("button", { class: "sd-opt", "aria-pressed": String(on), onclick: function () { S.steadyPick = on ? null : i; render(); } }, inner, h("span", { class: "sd-tick", html: ICON.check }))
+          : h("div", { class: "sd-opt tip" }, inner, h("span", { class: "tiny muted", text: "Tip" }));
+      })),
+      h("p", { class: "tiny muted", text: opt ? "Your change is used when you log it." : "Pick a change to log it that way." })) : null;
+
+    var mealPick = h("div", { class: "meal-pick", role: "radiogroup", "aria-label": editing ? "Meal" : "Add to meal" }, MEALS.map(function (m) {
       return h("button", { type: "button", role: "radio", "aria-checked": String(S.meal === m[0]),
-        onclick: function () { S.meal = m[0]; this.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-checked", String(x === this)); }, this); },
+        onclick: function () { S.meal = m[0]; this.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-checked", String(x === this)); }, this); logBtn.textContent = logLabel(); },
         text: m[1] });
     }));
 
-    return h("main", { class: "stack" },
-      appbar(v.name),
-      h("p", { class: "muted", text: v.portion }),
-      amountCard,
-      live,
-      v.impactWhy ? h("p", { text: v.impactWhy }) : null,
-      v.qualityWhy ? h("p", { text: v.qualityWhy }) : null,
-      v.recipe ? h("details", { class: "recipe" },
-        h("summary", { text: "How we worked this out" }),
-        h("p", { class: "small muted", text: "Calculated from the West African Food Composition Table (FAO, 2019) using a typical home recipe for one portion: " + v.recipe.join("; ") + ". The range runs from light to generous oil, or ±15% for portion size where there's no oil. Blood-sugar ratings come from published glycaemic-index research, not the table." })) : null,
-      v.watch.length ? h("section", { class: "card soft" }, h("h3", { text: "Ingredients to watch" }),
-        v.watch.map(function (w) { return h("div", null, h("strong", { text: w.name }), h("p", { class: "small muted", text: w.reason })); })) : null,
-      S.error ? h("div", { class: "notice", role: "alert", text: S.error }) : null,
-      h("h3", { class: "meal-pick-title", text: "Add to" }),
-      mealPick,
-      h("button", { class: "btn primary block", onclick: function () { logVerdict(false); }, text: "Log it" }),
-      h("button", { class: "btn block", onclick: function () { logVerdict(true); }, text: "Log as treat" }),
+    // Fasting: say plainly whether this ends the fast.
+    var fastBanner = null;
+    if (p.activeFast && !editing) {
+      var kc = scaled(v, amountOf(v)).mid, safe = kc <= 10;
+      fastBanner = h("section", { class: "fast-warn" + (safe ? " safe" : ""), role: "status" },
+        h("div", { class: "row" }, icon(safe ? "check" : "timer"),
+          h("div", { class: "grow" }, h("strong", { text: safe ? "Safe during your fast" : "Will break your fast" }),
+            h("span", { class: "small", text: fmtDur(Date.now() - p.activeFast.start) + " into your " + p.activeFast.goalH + " h fast" }))),
+        safe ? null : h("button", { class: "btn block", onclick: function () {
+          var f = favFromVerdict(); if (f && !isFav(f)) toggleFav(f, true);
+          var name = v.name; go("plate"); toast("Saved " + name + " to favourites for your eating window"); render();
+        } }, icon("heart"), "Save for my eating window"));
+    }
+
+    var favRow = favFromVerdict(), faved = favRow && isFav(favRow);
+    var saveBtn = h("button", { class: "btn", "aria-pressed": String(!!faved), onclick: function () { var on = toggleFav(favFromVerdict(), true); S.favMsg = on ? "Saved to favourites" : "Removed from favourites"; render(); } },
+      icon("heart"), faved ? "Saved" : "Save");
+    var more = S.more ? h("div", { class: "stack more", id: "more" },
+      editing ? null : h("button", { class: "btn block", onclick: function () { logVerdict(true); }, text: "Log as treat" }),
       v.packaged ? h("a", { class: "btn block", href: "https://www.trolley.co.uk/search/?q=" + encodeURIComponent(v.name), target: "_blank", rel: "noopener" }, icon("cart"), "Find cheaper on Trolley") : null,
-      h("button", { class: "btn ghost block", onclick: function () { go("plate"); }, text: "Skip, don't log" }),
+      h("button", { class: "btn ghost block", onclick: function () { go("plate"); }, text: editing ? "Close without saving" : "Skip, don't log" }),
       h("section", { class: "feedback", "aria-label": "Verdict feedback" },
         h("p", { class: "muted", text: "Does the blood-sugar verdict look right?" }),
         h("div", { class: "grid2" },
           h("button", { class: "tile", "aria-pressed": String(S.feedback === false), onclick: function () { sendFeedback(false); } }, icon("thumbdown"), "No"),
           h("button", { class: "tile", "aria-pressed": String(S.feedback === true), onclick: function () { sendFeedback(true); } }, icon("up"), "Yes")),
-        S.feedback != null ? h("p", { class: "tiny muted", role: "status", text: "Thanks. This helps us check the verdicts during your trial." }) : null),
+        S.feedback != null ? h("p", { class: "tiny muted", role: "status", text: "Thanks. This helps us check the verdicts during your trial." }) : null)) : null;
+    var favMsg = S.favMsg ? h("p", { class: "small muted", role: "status", style: "text-align:center", text: S.favMsg }) : null; S.favMsg = null;
+
+    return h("main", { class: "stack" },
+      editing ? h("div", { class: "add-ctx" },
+        h("button", { class: "round-btn", "aria-label": "Back to Plate", onclick: function () { go("plate"); },
+          html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>' }),
+        h("span", { text: "Logged food" })) : null,
+      fastBanner,
+      appbar(v.name),
+      h("p", { class: "muted", text: v.portion }),
+      live,
+      amountCard,
+      coach,
+      steadier,
+      xrayCard(v, "v-"),
+      v.qualityWhy ? h("p", { text: v.qualityWhy }) : null,
+      v.recipe ? h("details", { class: "recipe" },
+        h("summary", { text: "How we worked this out" }),
+        h("p", { class: "small muted", text: "Calculated from the West African Food Composition Table (FAO, 2019) using a typical home recipe for one portion: " + v.recipe.join("; ") + ". The range runs from light to generous oil, or ±15% for portion size where there's no oil. Blood-sugar ratings come from published glycaemic-index research, not the table." })) : null,
+      S.error ? h("div", { class: "notice", role: "alert", text: S.error }) : null,
+      h("h3", { class: "meal-pick-title", text: editing ? "Meal" : "Add to" }),
+      mealPick,
+      logBtn,
+      h("div", { class: "grid2" }, saveBtn,
+        editing ? h("button", { class: "btn danger-btn", onclick: function () { var id = S.editing; go("plate"); removeLog(id); } }, icon("trash"), "Delete")
+          : h("button", { class: "btn", "aria-expanded": String(!!S.more), "aria-controls": "more", onclick: function () { S.more = !S.more; render(); }, text: S.more ? "Less" : "More" })),
+      favMsg,
+      editing ? h("button", { class: "btn ghost block", "aria-expanded": String(!!S.more), onclick: function () { S.more = !S.more; render(); }, text: S.more ? "Less" : "More" }) : null,
+      more,
       h("p", { class: "tiny muted", text: "Estimates only, not medical advice." }));
   }
   function sendFeedback(agree) {
@@ -1698,7 +2316,8 @@ body.sheet-open { overflow: hidden; }
   }
 
   function viewSettings(first) {
-    var p = S.profile || { name: S.defaultName, target: 2400, alertPct: 70, bank: 200, treats: [] };
+    var p = S.profile || { name: S.defaultName, target: 2400, alertPct: 70, bank: 200, bankMode: "leftover", bankCap: 600, treats: [] };
+    var curMode = bankMode(p);
     var errBox = h("p", { class: "small", role: "alert", style: "color:var(--bad-fg)" });
     var form = h("form", { class: "stack", novalidate: true, onsubmit: async function (e) {
       e.preventDefault();
@@ -1708,9 +2327,12 @@ body.sheet-open { overflow: hidden; }
       if (!name) problems.push("Add your name.");
       if (!(target >= 1000 && target <= 6000)) problems.push("Daily target must be between 1,000 and 6,000 kcal.");
       if (!(alertPct >= 10 && alertPct <= 99)) problems.push("Warning level must be between 10% and 99%.");
-      if (!(bank >= 0 && bank <= 1000)) problems.push("Weekday banking must be between 0 and 1,000 kcal.");
+      var mode = ["leftover", "fixed", "off"].indexOf(f.bankMode.value) >= 0 ? f.bankMode.value : "leftover";
+      var cap = [400, 600, 800].indexOf(parseInt(f.bankCap.value, 10)) >= 0 ? parseInt(f.bankCap.value, 10) : 600;
+      if (mode === "fixed" && !(bank >= 50 && bank <= 1000)) problems.push("The set amount to bank must be between 50 and 1,000 kcal.");
+      if (mode !== "fixed") bank = Number(p.bank) > 0 ? Number(p.bank) : 200;
       if (problems.length) { errBox.textContent = problems.join(" "); return; }
-      var next = Object.assign({}, S.profile || {}, { name: name, target: target, alertPct: alertPct, bank: bank,
+      var next = Object.assign({}, S.profile || {}, { name: name, target: target, alertPct: alertPct, bank: bank, bankMode: mode, bankCap: cap,
         encourage: ["both", "quotes", "off"].indexOf(f.encourage.value) >= 0 ? f.encourage.value : "both",
         treats: f.treats.value.split(",").map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 20) });
       try { await store.saveProfile(next); S.profile = next; S.screen = "today"; render(); window.scrollTo(0, 0); }
@@ -1719,7 +2341,20 @@ body.sheet-open { overflow: hidden; }
       field("name", "Your name", "text", p.name, null),
       field("target", "Daily calorie target (kcal)", "number", p.target, "For example 2,400."),
       field("alertPct", "Warn me at this % of my target", "number", p.alertPct, "Default 70%."),
-      field("bank", "Calories to bank each weekday for the weekend", "number", p.bank, "Default 200, which gives about 1,000 for the weekend."),
+      (function () {
+        var capWrap, amtWrap;
+        var sel = h("select", { id: "bankMode", name: "bankMode", onchange: function () { capWrap.hidden = this.value !== "leftover"; amtWrap.hidden = this.value !== "fixed"; } },
+          [["leftover", "Bank what I don't eat"], ["fixed", "Bank a set amount each weekday"], ["off", "No banking"]].map(function (o) {
+            return h("option", { value: o[0], selected: o[0] === curMode || null, text: o[1] });
+          }));
+        capWrap = h("label", { class: "field", for: "bankCap" }, "Most to bank in one day",
+          h("span", { class: "hint", text: "Stops a very light day from banking a huge amount." }),
+          h("select", { id: "bankCap", name: "bankCap" }, [400, 600, 800].map(function (c) { return h("option", { value: String(c), selected: c === (p.bankCap || 600) || null, text: fmt(c) + " kcal" }); })));
+        amtWrap = field("bank", "Calories to bank each weekday", "number", Number(p.bank) > 0 ? p.bank : 200, "Lowers your weekday target. 200 gives about 1,000 for the weekend.");
+        capWrap.hidden = curMode !== "leftover"; amtWrap.hidden = curMode !== "fixed";
+        return [h("label", { class: "field", for: "bankMode" }, "Weekend bank",
+          h("span", { class: "hint", text: "Carry calories from Monday to Friday over to Saturday and Sunday." }), sel), capWrap, amtWrap];
+      })(),
       h("label", { class: "field", for: "treats" }, "Favourite treats, separated by commas",
         h("span", { class: "hint", text: "Used for weekend treat ideas, for example popcorn, digestives." }),
         h("textarea", { id: "treats", name: "treats", rows: "2" }, (p.treats || []).join(", "))),
@@ -1902,7 +2537,7 @@ body.sheet-open { overflow: hidden; }
 
   function tabBar() {
     var items = [["today", "Today", "home"], ["plate", "Plate", "plate"], ["fast", "Fast", "timer"], ["settings", "Settings", "settings"]];
-    var current = S.screen === "verdict" || S.screen === "scan" ? "plate" : S.screen;
+    var current = S.screen === "verdict" || S.screen === "scan" || S.screen === "favs" ? "plate" : S.screen === "bank" ? "today" : S.screen;
     return h("div", { class: "tabbar" }, h("nav", { "aria-label": "Main" }, items.map(function (t) {
       return h("button", { "aria-current": current === t[0] ? "page" : null, onclick: function () { go(t[0]); } },
         h("span", { class: "pill" }, icon(t[2])), t[1]);
@@ -1962,7 +2597,8 @@ body.sheet-open { overflow: hidden; }
   function obInit() {
     var p = S.profile || {};
     S.ob = { step: 0, anim: true, dir: "fwd", name: p.name || S.defaultName || "", target: p.target || 2400,
-      alertPct: p.alertPct || 70, bank: p.bank != null ? p.bank : 200, treats: (p.treats || []).slice(), error: "",
+      alertPct: p.alertPct || 70, bank: Number(p.bank) > 0 ? Number(p.bank) : 200, bankMode: S.profile ? bankMode(p) : "leftover", bankCap: p.bankCap || 600,
+      treats: (p.treats || []).slice(), error: "",
       goal: p.goal || null, unit: p.unit || "kg", weight: p.weightKg != null ? p.weightKg : null,
       targetWeight: p.targetKg != null ? p.targetKg : null, jump: false,
       pace: p.pace || null, goalDate: p.pace === "date" ? (p.goalBy || null) : null, goalBy: p.goalBy || null };
@@ -2320,26 +2956,41 @@ body.sheet-open { overflow: hidden; }
           bars.push(bar);
           return h("div", { class: "wcol" }, bar, h("span", { text: ch }));
         }));
-      var opts = [[0, "No banking", "Same every day"], [100, "100 kcal", "≈ +250 each weekend day"], [200, "200 kcal", "≈ +500 each weekend day"], [300, "300 kcal", "≈ +750 each weekend day"]];
-      var tiles4 = opts.map(function (op) {
-        var t = h("button", { class: "tile", "aria-pressed": String(o.bank === op[0]),
-          onclick: function () { o.bank = op[0]; tiles4.forEach(function (x) { x.setAttribute("aria-pressed", String(x === t)); }); drawWeek(); } },
+      var modes = [["leftover", "What's left", "Bank what you don't eat"], ["fixed", "Set amount", "Eat a little less on weekdays"], ["off", "No banking", "Same every day"]];
+      var amtRow = h("div", { class: "fav-filters", role: "group", "aria-label": "Amount", style: "justify-content:center" });
+      var tiles4 = modes.map(function (op) {
+        var t = h("button", { class: "tile", "aria-pressed": String(o.bankMode === op[0]),
+          onclick: function () { o.bankMode = op[0]; tiles4.forEach(function (x) { x.setAttribute("aria-pressed", String(x === t)); }); drawWeek(); } },
           tickMark(), h("span", { class: "big-tile", text: op[1] }), h("span", { class: "tsub", text: op[2] }));
         return t;
       });
+      function drawAmt() {
+        amtRow.textContent = "";
+        if (o.bankMode === "off") return;
+        var lf = o.bankMode === "leftover", vals = lf ? [400, 600, 800] : [100, 200, 300];
+        amtRow.appendChild(h("span", { class: "small", style: "align-self:center", text: lf ? "Up to" : "Bank" }));
+        vals.forEach(function (n) {
+          var on = lf ? o.bankCap === n : o.bank === n;
+          amtRow.appendChild(h("button", { class: "chip-btn", "aria-pressed": String(on), onclick: function () { if (lf) o.bankCap = n; else o.bank = n; drawWeek(); }, text: n + (lf ? " a day" : " kcal") }));
+        });
+      }
       function drawWeek() {
-        var wd = o.target - o.bank, we = o.target + Math.round(o.bank * 5 / 2);
+        var save = o.bankMode === "fixed" ? o.bank : o.bankMode === "leftover" ? Math.min(250, o.bankCap) : 0;
+        var wd = o.target - save, we = o.target + Math.round(save * 5 / 2);
         var max = Math.max(we, o.target) * 1.05;
         bars.forEach(function (b, i) { b.style.height = Math.round((i < 5 ? wd : we) / max * 100) + "%"; });
-        caption.textContent = o.bank ? "Mon–Fri " + fmt(wd) + " kcal · Sat & Sun about " + fmt(we) + " kcal" : "Every day " + fmt(o.target) + " kcal";
+        caption.textContent = o.bankMode === "leftover" ? "Example: leave " + save + " a day and Sat & Sun get about +" + fmt(Math.round(save * 5 / 2)) + " each. Up to " + fmt(o.bankCap) + " a day."
+          : o.bankMode === "fixed" ? "Mon–Fri " + fmt(wd) + " kcal · Sat & Sun about " + fmt(we) + " kcal" : "Every day " + fmt(o.target) + " kcal";
+        drawAmt();
       }
       setTimeout(drawWeek, o.anim ? 300 : 0);
       body = h("div", { class: "ob-body" + animCls() },
         stepArt(BANK_ART, wasAnim),
         h("h1", { class: "ob-h", text: "save a little\nfor the weekend" }),
-        h("p", { class: "ob-sub", text: "Eat slightly less on weekdays and the difference carries over to Saturday and Sunday." }),
+        h("p", { class: "ob-sub", text: "Calories you don't use on weekdays can carry over to Saturday and Sunday." }),
         h("div", { class: "ob-card" }, viz, caption),
-        h("div", { class: "grid2", role: "group", "aria-label": "Calories to bank each weekday" }, tiles4));
+        h("div", { class: "grid3", role: "group", "aria-label": "How to bank" }, tiles4),
+        amtRow);
       primary = h("button", { class: "pill-btn", onclick: function () { obGo(7); }, text: "Continue" });
     }
 
@@ -2388,13 +3039,13 @@ body.sheet-open { overflow: hidden; }
             : o.targetWeight != null ? "Lose " + fmtDiff(o.weight - o.targetWeight, o.unit) + (o.goalBy ? " by " + shortDate(o.goalBy) : "") : "Lose weight" }) : null,
           h("span", { class: "chip", text: fmt(o.target) + " kcal a day" }),
           h("span", { class: "chip", text: "Nudge at " + o.alertPct + "%" }),
-          h("span", { class: "chip", text: o.bank ? "Bank " + o.bank + " on weekdays" : "No banking" }),
+          h("span", { class: "chip", text: o.bankMode === "leftover" ? "Bank what's left, up to " + o.bankCap + " a day" : o.bankMode === "fixed" ? "Bank " + o.bank + " on weekdays" : "No banking" }),
           h("span", { class: "chip", text: o.treats.length + (o.treats.length === 1 ? " treat" : " treats") })),
         h("p", { class: "ob-sub", style: "text-align:center", text: "Tap Scan any time to check a label, a meal or a Nigerian dish." }));
       var startBtn = h("button", { class: "pill-btn", text: replay ? "Save changes" : "Start checking food",
         onclick: async function () {
           startBtn.disabled = true;
-          var next = Object.assign({}, S.profile || {}, { name: o.name.trim() || "friend", target: o.target, alertPct: o.alertPct, bank: o.bank, treats: o.treats.slice(0, 20),
+          var next = Object.assign({}, S.profile || {}, { name: o.name.trim() || "friend", target: o.target, alertPct: o.alertPct, bank: o.bank, bankMode: o.bankMode, bankCap: o.bankCap, bankSplit: (S.profile && S.profile.bankSplit) || "even", treats: o.treats.slice(0, 20),
             goal: o.goal || null, unit: o.unit || "kg", weightKg: o.weight != null ? o.weight : null,
             targetKg: o.goal === "lose" && o.targetWeight != null ? o.targetWeight : null,
             pace: o.goal === "lose" ? (o.pace || "0.5") : null, goalBy: o.goal === "lose" ? (o.goalBy || null) : null });
@@ -2422,30 +3073,29 @@ body.sheet-open { overflow: hidden; }
 
   // ---------- Weekend bank card (filling jar) ----------
   function bankCard(p, b, animateIn) {
-    if (!p.bank) return null;
-    var full = p.bank * 5;
-    var banked = b.banked;
+    if (b.mode === "off") return null;
+    var per = bankPerDay(p), full = Math.max(1, per * 5);
+    var banked = b.banked, pos = Math.max(0, banked), sh = weekendShares(p, pos);
     var frac = Math.max(0, Math.min(1, banked / full));
-    var coins = b.days.filter(function (d, i) {
-      return i < 5 && d.key < b.today && d.eaten > 0 && Math.min(p.target - d.eaten, p.bank) > 0;
-    }).length;
+    var coins = b.days.filter(function (d, i) { return i < 5 && d.add > 0; }).length;
     var big, line1, line2;
     if (b.dow === 5) {
-      big = fmt(Math.max(0, banked)) + " kcal";
+      big = fmt(pos) + " kcal";
       line1 = "Treat day: today's target is " + fmt(b.todayTarget) + " kcal.";
-      line2 = "Sunday: about " + fmt(p.target + Math.max(0, banked) - Math.floor(Math.max(0, banked) / 2)) + " kcal if you stay on target today.";
+      line2 = "Sunday: about " + fmt(p.target + pos - sh[0]) + " kcal if you stay on target today.";
     } else if (b.dow === 6) {
-      big = fmt(Math.max(0, banked)) + " kcal";
+      big = fmt(pos) + " kcal";
       line1 = "Treat day: today's target is " + fmt(b.todayTarget) + " kcal.";
       line2 = "The jar empties tonight and starts filling again on Monday.";
     } else if (banked < 0) {
       big = "0 kcal";
       line1 = "Over this week by " + fmt(-banked) + " kcal, so nothing banked yet.";
-      line2 = "Stay under " + fmt(b.todayTarget) + " today to start refilling.";
+      line2 = b.mode === "leftover" ? "Finish today under " + fmt(p.target) + " to start refilling." : "Stay under " + fmt(b.todayTarget) + " today to start refilling.";
     } else {
       big = fmt(banked) + " kcal";
-      line1 = Math.round(frac * 100) + "% full · fills to " + fmt(full) + " by Friday";
-      line2 = "Sat & Sun: about " + fmt(p.target + Math.floor(banked / 2)) + " each";
+      line1 = b.mode === "leftover" ? "What you didn't eat, up to " + fmt(per) + " a day" : Math.round(frac * 100) + "% full · fills to " + fmt(full) + " by Friday";
+      line2 = (p.bankSplit || "even") === "even" ? "Sat & Sun: about " + fmt(p.target + sh[0]) + " each"
+        : p.bankSplit === "sat" ? "Saturday: about " + fmt(p.target + pos) + " kcal" : "Sunday: about " + fmt(p.target + pos) + " kcal";
     }
     // New banking since you last looked? Drop a coin in and say how much.
     var wk = dayKey(weekStart(new Date()));
@@ -2472,14 +3122,123 @@ body.sheet-open { overflow: hidden; }
         coinSvg + '</g></g>' : "") +
       (celebrate ? '<circle class="coin-drop" cx="82" cy="' + Math.min(112, +top + 10).toFixed(1) + '" r="9" fill="#F5B942" stroke="var(--bank-ink)" stroke-width="2.5"/>' : "") +
       '<g stroke="var(--bank-ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M46 30 H114 V42 H46 Z"/><path d="M70 36 H90"/><path d="' + body + '"/></g></svg>';
-    return h("section", { class: "bank", "aria-label": "Weekend bank" },
+    var coinRow = b.dow < 5 ? h("span", { class: "bank-coins", "aria-hidden": "true" }, b.days.slice(0, 5).map(function (d) {
+      return h("span", { class: d.add > 0 ? "on" : d.add < 0 ? "over" : "", text: d.label });
+    })) : null;
+    return h("button", { class: "bank", "aria-label": "Weekend bank: " + big + ". Open the breakdown", onclick: function () { go("bank"); } },
       h("div", { class: "bank-jar", role: "img", "aria-label": "Jar " + Math.round(frac * 100) + " percent full", html: jar }),
       h("div", { class: "bank-text" },
-        celebrate ? h("span", { class: "bank-plus", role: "status", text: "+" + fmt(gained) + " kcal banked" + (gained <= p.bank ? " from yesterday" : "") }) : null,
+        celebrate ? h("span", { class: "bank-plus", role: "status", text: "+" + fmt(gained) + " kcal banked" + (gained <= per && !b.closedToday ? " from yesterday" : "") }) : null,
         h("span", { class: "lbl", text: "Weekend bank" }),
         h("span", { class: "bank-big", text: big }),
         h("span", { class: "ln", text: line1 }),
-        h("span", { class: "ln", text: line2 })));
+        h("span", { class: "ln", text: line2 }),
+        coinRow));
+  }
+
+  // Close the day: today's leftover only goes in the bank once you say you've finished eating.
+  async function closeDay(k) {
+    var p = S.profile, keep = dayKey(addDays(new Date(), -14));
+    p.closedDays = p.closedDays || {};
+    p.closedDays[k] = true;
+    Object.keys(p.closedDays).forEach(function (x) { if (x < keep) delete p.closedDays[x]; });
+    p.closeAsked = k;
+    render();
+    try { await store.saveProfile(p); } catch (e) {}
+  }
+  function closeDaySheet() {
+    var p = S.profile, b = budget();
+    if (b.mode !== "leftover" || b.dow >= 5 || b.closedToday || new Date().getHours() < 20) return null;
+    if (!b.eaten || p.closeAsked === b.today) return null;
+    var add = dayBank(p, b.eaten);
+    var notYet = function () { p.closeAsked = b.today; render(); store.saveProfile(p).catch(function () {}); };
+    var light = b.eaten < 1500 && p.target > 1500;
+    return h("div", { class: "scrim sheet-scrim", onclick: function (e) { if (e.target === this) notYet(); }, onkeydown: function (e) { if (e.key === "Escape") notYet(); } },
+      h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "cd-t" },
+        h("span", { class: "sheet-grip", "aria-hidden": "true" }),
+        h("h2", { id: "cd-t", text: "Done eating for today?" }),
+        h("p", { text: "You've had " + fmt(b.eaten) + " of " + fmt(p.target) + " kcal." + (add > 0 ? " Close the day to bank " + fmt(add) + " kcal for the weekend." : add < 0 ? " You're " + fmt(-add) + " over, which comes out of the bank." : "") }),
+        light ? h("p", { class: "small notice", text: "That's a light day. Banking works best from steady days, not skipped meals, so eat if you're hungry." }) : null,
+        h("p", { class: "small muted", text: "If you eat more later, add it and the bank updates." }),
+        h("button", { class: "btn primary block", onclick: function () { closeDay(b.today); }, text: add > 0 ? "Yes, bank " + fmt(add) + " kcal" : "Yes, close today" }),
+        h("button", { class: "btn ghost block", onclick: notYet, text: "Not yet" })));
+  }
+
+  // The breakdown behind the jar: what each weekday added and what the weekend gets.
+  function viewBank() {
+    var p = S.profile, b = budget(), mode = b.mode, per = bankPerDay(p);
+    if (mode === "off") return h("main", { class: "stack" },
+      h("div", { class: "add-ctx" }, h("button", { class: "round-btn", "aria-label": "Back to Today", onclick: function () { go("today"); }, html: ICON.back }), h("span", { text: "Today" })),
+      appbar("weekend bank."), h("div", { class: "card soft" }, h("p", { text: "Banking is off, so every day has the same target." }),
+        h("button", { class: "btn", onclick: function () { go("settings"); }, text: "Turn banking on" })));
+    var pos = Math.max(0, b.banked), sh = weekendShares(p, pos);
+    var names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var lightDays = [];
+    var rows = b.days.slice(0, 5).map(function (d, i) {
+      var future = d.key > b.today, amt;
+      if (future) amt = h("span", { class: "bk-amt muted", text: "Later" });
+      else if (d.isToday && !d.done) amt = mode === "leftover" ? h("button", { class: "chip-btn", onclick: function () { closeDay(d.key); }, text: "Close today" }) : h("span", { class: "bk-amt muted", text: "Tonight" });
+      else if (!d.logged) amt = h("button", { class: "chip-btn", onclick: function () { S.plateDay = d.key; S.plateOpen = {}; go("plate"); } }, icon("plus"), "Add food");
+      else amt = h("span", { class: "bk-amt " + (d.add > 0 ? "plus" : d.add < 0 ? "minus" : ""), text: (d.add > 0 ? "+" : d.add < 0 ? "−" : "") + fmt(Math.abs(d.add || 0)) });
+      if (d.logged && !future && (d.done || !d.isToday) && d.eaten < 1500 && p.target > 1500) lightDays.push(names[i]);
+      var cap = d.planned || p.target, w = Math.min(100, Math.round(d.eaten / cap * 100));
+      return h("div", { class: "bk-day" },
+        h("span", { class: "bk-d", text: names[i] }),
+        h("div", { class: "bk-mid" },
+          h("span", { class: "small", text: d.logged ? fmt(d.eaten) + " of " + fmt(cap) + " kcal" + (d.isToday && !d.done ? " so far" : "") : future ? "–" : "Nothing logged" }),
+          h("span", { class: "bk-bar", "aria-hidden": "true" }, h("span", { class: d.eaten > cap ? "over" : null, style: "width:" + w + "%" }))),
+        amt);
+    });
+    var split = p.bankSplit || "even";
+    var weekend = b.days.slice(5).map(function (d, j) {
+      var past = d.key < b.today;
+      var tgt = d.isToday ? b.todayTarget : b.dow === 5 && j === 1 ? p.target + pos - sh[0] : p.target + sh[j];
+      var w = Math.min(100, Math.round((past || d.isToday ? d.eaten : 0) / Math.max(1, tgt) * 100));
+      return h("div", { class: "bk-day" },
+        h("span", { class: "bk-d", text: names[5 + j] }),
+        h("div", { class: "bk-mid" },
+          h("span", { class: "small", text: past ? fmt(d.eaten) + " kcal eaten" : "Target about " + fmt(tgt) + " kcal" + (d.isToday ? " · " + fmt(d.eaten) + " so far" : "") }),
+          h("span", { class: "bk-bar", "aria-hidden": "true" }, h("span", { class: d.eaten > tgt ? "over" : null, style: "width:" + w + "%" }))),
+        h("span", { class: "bk-amt plus", text: past ? "" : "+" + fmt(Math.max(0, tgt - p.target)) }));
+    });
+    var ideas = p.treatIdeas && p.treatIdeas.week === dayKey(weekStart(new Date())) ? p.treatIdeas.ideas : null;
+    var maxDay = Math.max(sh[0], sh[1]);
+    var buys = ideas && ideas.length ? h("section", { class: "card soft" }, h("h3", { text: "What it buys" }),
+      ideas.map(function (x) {
+        var fits = x.calories <= maxDay || x.calories <= pos;
+        return h("div", { class: "row", style: "min-height:44px" }, h("span", { class: "grow" }, h("strong", { text: x.treat }), h("span", { class: "small muted", text: " · " + x.portion + " · " + fmt(x.calories) + " kcal" })),
+          h("span", { class: "badge " + (fits ? "b-good" : "b-bad"), text: fits ? "Fits" : "Too much" }));
+      })) : S.sample && p.treats.length ? h("section", { class: "card soft" }, h("h3", { text: "What it buys" }),
+        h("p", { class: "small muted", text: "Treat ideas from your list that fit what you've banked." }),
+        S.treatError ? h("p", { class: "small", text: S.treatError }) : null,
+        h("button", { class: "btn", disabled: S.treatBusy || null, onclick: function () { loadTreatIdeas(b); }, text: S.treatBusy ? "Thinking…" : "Get treat ideas" })) : null;
+    var note = lightDays.length ? lightDays.join(", ") + (lightDays.length === 1 ? " was a light day" : " were light days") + " (under 1,500 kcal). Banking works best from steady days, not skipped meals."
+      : b.banked < 0 ? "You're over for the week so far. A steady day or two puts it right; there's no need to skip meals."
+      : mode === "leftover" ? "Eat when you're hungry. The bank only counts what's left once a day is done, up to " + fmt(per) + " a day."
+      : "Your weekday target is " + fmt(weekdayTarget(p)) + " kcal, so " + fmt(p.bank) + " a day moves to the weekend.";
+    return h("main", { class: "stack" },
+      h("div", { class: "add-ctx" }, h("button", { class: "round-btn", "aria-label": "Back to Today", onclick: function () { go("today"); }, html: ICON.back }), h("span", { text: "Today" })),
+      appbar("weekend bank."),
+      h("section", { class: "bk-hero", "aria-label": "Banked this week" },
+        h("span", { class: "lbl", text: b.isWeekend ? "Left in the bank" : "Banked this week" }),
+        h("span", { class: "bank-big", text: fmt(pos) + " kcal" }),
+        h("span", { class: "small", text: mode === "leftover" ? "Whatever you don't eat Mon–Fri, up to " + fmt(per) + " a day." : fmt(p.bank) + " kcal set aside each weekday." })),
+      h("section", { class: "card", "aria-label": "Monday to Friday" }, h("h3", { text: "Monday to Friday" }), h("div", { class: "bk-days" }, rows)),
+      h("section", { class: "card", "aria-label": "Your weekend" },
+        h("h3", { text: "Your weekend" }),
+        b.dow < 5 ? h("div", { class: "seg2 three", role: "radiogroup", "aria-label": "How to share it" }, [["even", "Even"], ["sat", "More Sat"], ["sun", "More Sun"]].map(function (o) {
+          return h("button", { role: "radio", "aria-checked": String(split === o[0]), onclick: function () { p.bankSplit = o[0]; render(); store.saveProfile(p).catch(function () {}); }, text: o[1] });
+        })) : null,
+        h("div", { class: "bk-days" }, weekend)),
+      buys,
+      h("section", { class: "card soft" }, h("span", { class: "com", text: "Coach" }), h("p", { text: note })),
+      h("section", { class: "card soft" },
+        h("h3", { text: "How banking works" }),
+        h("p", { class: "small muted", text: mode === "leftover"
+          ? "Each weekday, what you don't eat goes in the bank, up to " + fmt(per) + " kcal. Going over your " + fmt(p.target) + " takes it back out. Today counts once you close it, or at midnight. Days with nothing logged bank nothing."
+          : "Your weekday target is lowered by " + fmt(p.bank) + " kcal and the difference carries to Saturday and Sunday. Going over takes it back out. Days with nothing logged bank nothing." }),
+        h("button", { class: "btn", onclick: function () { go("settings"); }, text: "Change" })),
+      h("p", { class: "tiny muted", text: "Estimates only, not medical advice." }));
   }
 
   // ---------- Weekly weigh-in ----------
@@ -2832,13 +3591,13 @@ body.sheet-open { overflow: hidden; }
     document.body.classList.toggle("ob-mode", onboarding);
     if (onboarding) { if (!S.ob) obInit(); add(shell, viewOnboarding()); app.appendChild(shell); return; }
     var view = S.screen === "plate" ? viewPlate() : S.screen === "scan" ? viewScan() : S.screen === "verdict" ? viewVerdict() : S.screen === "settings" ? viewSettings(false)
-      : S.screen === "fast" ? viewFast() : viewToday();
+      : S.screen === "fast" ? viewFast() : S.screen === "favs" ? viewFavs() : S.screen === "bank" ? viewBank() : viewToday();
     add(shell, view);
     app.appendChild(shell);
     app.appendChild(tabBar());
     var dlg = alertDialog(); if (dlg) app.appendChild(dlg);
     var fd = fastEndDialog(); if (fd) app.appendChild(fd);
-    var sh = S.screen === "plate" ? addSheet() : null;
+    var sh = S.screen === "plate" ? (moveSheet() || addSheet()) : S.screen === "favs" ? favSheet() : S.screen === "today" ? closeDaySheet() : null;
     if (sh) { app.appendChild(sh); document.body.classList.add("sheet-open"); var f = sh.querySelector("input"); if (f && S.sheet && S.sheet.q) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }
     else document.body.classList.remove("sheet-open");
   }
@@ -2852,6 +3611,7 @@ body.sheet-open { overflow: hidden; }
       if (p) {
         p.treats = Array.isArray(p.treats) ? p.treats : [];
         p.target = Number(p.target) || 2400; p.alertPct = Number(p.alertPct) || 70; p.bank = p.bank == null ? 200 : Number(p.bank);
+        p.bankMode = bankMode(p); p.bankCap = Number(p.bankCap) || 600; p.bankSplit = p.bankSplit || "even";
         S.profile = p;
       }
       var from = dayKey(addDays(new Date(), -30)), wk = dayKey(weekStart(new Date()));
