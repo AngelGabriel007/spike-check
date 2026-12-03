@@ -73,7 +73,7 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
   <header class="card" style="gap:16px">
     <div class="num">Spike Check · design review</div>
     <h1>every screen, in one place<span>.</span></h1>
-    <p class="lede">56 screens from the live web app. Screens keep their numbers so your notes stay attached; the newest are 49–56: the Valley walk fasting page (Psalm 23), the "How are you holding up?" check-in and the Classic switch. Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
+    <p class="lede">61 screens from the live web app. Screens keep their numbers so your notes stay attached; the newest are 57–61: the Product tab, which finds UK supermarket products in the free Open Food Facts database by name or barcode. Before that, 49–56 added the Valley walk fasting page. Write what you'd change under any screen, add new feature ideas at the bottom, then tell me in chat when you're ready.</p>
     <div class="steps">
       <div class="card" style="background:var(--soft)"><b>1</b><h3>Look through</h3><p class="muted">Screens are grouped: setup, Today, Plate, adding food, Settings and Fasting.</p></div>
       <div class="card" style="background:var(--soft)"><b>2</b><h3>Write your changes</h3><p class="muted">Type under any screen and tap Save. Words, layout, colours, features: anything goes.</p></div>
@@ -103,8 +103,18 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
 
   <section class="card" aria-labelledby="scan-h">
     <h2 id="scan-h">How adding food works</h2>
-    <p class="muted">Tap + on a meal in Plate (or the search, camera or label buttons at the top). There are four ways to check a food. Three ask Claude, and one uses a list built into the app. Whatever you log goes into the meal and day you picked.</p>
+    <p class="muted">Tap + on a meal in Plate (or the search, camera or label buttons at the top). There are five ways to check a food. Three ask Claude, one uses a list built into the app, and Product uses the pack figures from Open Food Facts with Claude judging the rest. Whatever you log goes into the meal and day you picked.</p>
     <div class="scan-grid">
+      <div class="lane">
+        <span class="pill local">Open Food Facts + Claude</span>
+        <h3>Product (screens 57–61, new)</h3>
+        <ol>
+          <li>Search 154,000 UK products by name, brand or barcode number, or take a photo of the barcode.</li>
+          <li>The list is a copy of the free Open Food Facts database that ships with the app (about 14 MB, loaded the first time you open the tab).</li>
+          <li>Calories, carbs, sugars, fibre, protein and fat come straight from the pack figures.</li>
+          <li>Claude then judges the blood-sugar effect, quality, X-ray and steadier ideas. Not in the list? Snap the label instead.</li>
+        </ol>
+      </div>
       <div class="lane">
         <span class="pill ai">Asks Claude</span>
         <h3>Label (screen 14)</h3>
@@ -147,7 +157,7 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       </div>
     </div>
     <h3 style="margin-top:8px">What Claude sends back</h3>
-    <p class="muted">Every check, from any of the four, ends on the same verdict card (19, 20, 40): a "How much are you having?" table with kcal, carbs and sugars, then the food's name and portion, calories, likely blood-sugar impact (Low, Medium or High) with a reason, an ingredient X-ray (spike drivers, steady and protective, worth knowing), up to three "make it steadier" changes, and a quality rating (Good, OK or Limit). The "What this plate does" timeline is written by the app from those answers, so it adds no extra wait. Claude judges blood sugar from sugars, refined starch, fibre, protein and fat, the same idea as glycaemic index and load. It can't measure insulin, so it's always "likely". The rating moves with the amount: a small portion of rice can be Medium where a full plate is High (screen 40).</p>
+    <p class="muted">Every check, from any of the five, ends on the same verdict card (19, 20, 40): a "How much are you having?" table with kcal, carbs and sugars, then the food's name and portion, calories, likely blood-sugar impact (Low, Medium or High) with a reason, an ingredient X-ray (spike drivers, steady and protective, worth knowing), up to three "make it steadier" changes, and a quality rating (Good, OK or Limit). The "What this plate does" timeline is written by the app from those answers, so it adds no extra wait. Claude judges blood sugar from sugars, refined starch, fibre, protein and fat, the same idea as glycaemic index and load. It can't measure insulin, so it's always "likely". The rating moves with the amount: a small portion of rice can be Medium where a full plate is High (screen 40).</p>
     <h3 style="margin-top:8px">What happens after the verdict</h3>
     <div class="after">
       <div><strong>Log it</strong>Saves the amount you chose (and any steadier change you picked) to the meal you picked, with the ingredient details. Plate opens with the food already open, and you can Undo.</div>
@@ -171,7 +181,9 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       <li>Screens 27–29 now show the same view: the whole fasting screen fits on one phone screen. Screen 31 (Breathe) is unchanged.</li>
       <li>Screens 27–30 were captured before the Valley walk switch was added. Screen 56 shows Classic as it looks now.</li>
       <li>The Valley walk screens use a 60-hour fast with sample times, so the clock times won't match yours.</li>
-      <li>There's no barcode scanning in the web version, because claude.ai pages can't reach the product database. It comes back in the Android app.</li>
+      <li>claude.ai pages can't reach other websites, so the Product tab carries its own copy of Open Food Facts (UK products with nutrition labels, taken 3 December 2026). New products appear when the copy is refreshed. The Android app looks products up live.</li>
+      <li>Screens 59–60 were captured offline, so Claude's part (the blood-sugar call, tips and X-ray) is a sample answer. The calories and macros are the real Open Food Facts figures.</li>
+      <li>Screens 14–17 were captured before the Product tab was added, so they show four tabs.</li>
       <li>Gym calories are typed in by hand here. The automatic Google Fit / Health Connect link only works in the Android app.</li>
     </ul>
   </section>
@@ -234,6 +246,13 @@ section.group { display: flex; flex-direction: column; gap: 18px; }
       ["46", "46-verdict-fasting", "Result while fasting (new)", ["Banner: Will break your fast (or Safe during your fast for near-zero foods), with how far in you are.", "Save for my eating window keeps it as a favourite for later."]],
       ["20", "20-verdict-actions", "Result: log it (updated)", ["Add to: Breakfast, Lunch, Dinner, Snacks or Drinks.", "One main button: Log 300 g to lunch. Then Save (favourite) and More.", "More: Log as treat, Find cheaper (packaged), Skip, and Was the blood-sugar call right?"]],
       ["21", "21-error", "Couldn't check that (updated)", ["Plain-English reason and tips for next time.", "Try again, or switch to Type it or a Nigerian dish. Back to Plate."]]
+    ]},
+    { title: "Product: UK supermarket products (new)", blurb: "A new tab on the add-food screen. The pack figures come from Open Food Facts, a free database built by volunteers; Claude judges the blood-sugar effect.", screens: [
+      ["57", "57-product", "Product tab (new)", ["Tabs are now Label, Product, Meal, Type it, Nigerian.", "Search by name, brand or barcode number.", "Or take a photo of the barcode: Camera or Gallery.", "Credit to Open Food Facts at the bottom."]],
+      ["58", "58-product-results", "Search results (new)", ["Popular UK products first.", "Pack size, kcal, carbs and sugars per 100 g on each row.", "M&S and Marks and Spencer, Co-op and Coop both work."]],
+      ["59", "59-product-result", "Product result (new)", ["\"from Open Food Facts\" under the calories.", "How much are you having? shows the serving, 2 slices and the whole pack, worked out from the pack figures."]],
+      ["60", "60-product-result-more", "Where the numbers come from (new)", ["Note under the portions: worked out from the pack's per-100 g values on Open Food Facts; check the pack if the recipe has changed.", "The rest of the result is the same as any other check."]],
+      ["61", "61-product-not-found", "Barcode not in the list (new)", ["Shown when a barcode (typed or from a photo) isn't in the copy yet.", "Snap the label instead takes you to the Label tab."]]
     ]},
     { title: "Settings", blurb: "Change anything you chose in setup, plus the encouragement setting.", screens: [
       ["22", "22-settings", "Settings (updated)", ["Goal and weight, with a button that jumps to screens 3–4.", "Weekend bank: Bank what I don't eat, with the most to bank in one day.", "Name, daily target, warning level, treats, encouragement."]],

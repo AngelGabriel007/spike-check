@@ -1800,7 +1800,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
     v.packaged = true;
     var m = /([\d.]+)\s*(g|ml|kg|l)\b/i.exec(r[3] || ""), seen = {};
     var sv = (v.servings || []).slice();
-    if (m) { var pk = Number(m[1]) * (/^k|^l$/i.test(m[2]) ? 1000 : 1); if (pk > 0 && pk <= 5000) sv.push({ label: "Whole pack (" + r[3] + ")", g: Math.round(pk) }); }
+    if (m) { var pk = Number(m[1]) * (/^k|^l$/i.test(m[2]) ? 1000 : 1); if (pk > 0 && pk <= 5000 && pk >= g * 1.5) sv.push({ label: "Whole pack (" + r[3] + ")", g: Math.round(pk) }); }
     v.servings = sv.filter(function (s) { if (!s || seen[s.g]) return false; seen[s.g] = 1; return true; }).slice(0, 4);
     if (/\bml\b|\bl\b|drink|juice|cola|milk/i.test((r[3] || "") + " " + r[1]) && /ml|\bl\b/i.test(r[3] || "")) v.unit = "ml";
     return v;
@@ -1844,7 +1844,6 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
     if (!OFF.rows) { S.barcodeErr = "Read barcode " + code + ". The product list is still loading, so tap a result once it appears."; render(); return; }
     var r = offByCode(code);
     if (r) { pickProduct(r); return; }
-    S.barcodeErr = "Barcode " + code + " isn't in the Open Food Facts list yet. Snap the label instead.";
     render();
   }
   function productPanel() {
@@ -1867,7 +1866,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
       var hits = offSearch(qq);
       if (!hits.length) {
         listBox.appendChild(h("div", { style: "padding:12px 4px", class: "stack" },
-          h("p", { class: "muted", text: /^\d+$/.test(qq) ? "No product with that barcode yet." : "No product matches that. Try fewer words, or the brand." }),
+          h("p", { class: "muted", text: /^\d+$/.test(qq) ? "Barcode " + qq + " isn't in the Open Food Facts list yet." : "No product matches that. Try fewer words, or the brand." }),
           h("button", { class: "btn", onclick: function () { S.scanTab = "label"; resetScan(); render(); } }, icon("camera"), "Snap the label instead")));
         return;
       }
@@ -1877,7 +1876,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
           h("h3", { text: productName(r) }), h("span", { class: "small muted", text: bits + " per 100 g" }))));
       });
     }
-    var search = h("input", { id: "offq", class: "search", type: "search", placeholder: "e.g. Warburtons toastie or 5010029000016", autocomplete: "off",
+    var search = h("input", { id: "offq", class: "search", type: "search", placeholder: "e.g. Warburtons toastie", autocomplete: "off",
       disabled: !OFF.rows || null, oninput: function () { S.productQuery = this.value; fill(this.value); } });
     search.value = S.productQuery;
     fill(S.productQuery);
@@ -1893,7 +1892,7 @@ body.vw-night .tabbar button[aria-current="page"] { color: #F4EBD8; background: 
         h("p", { class: "small", text: S.barcodeBusy ? "Reading the barcode…" : "Or take a photo of the barcode on the pack." }),
         camIn, libIn,
         S.barcodeErr ? h("p", { class: "small", role: "alert", style: "color:var(--danger, #B3261E)", text: S.barcodeErr }) : null,
-        h("div", { class: "pick-row" }, pickBtn(camIn, "camera", "Photo of barcode", false), pickBtn(libIn, "image", "From gallery", false))),
+        h("div", { class: "pick-row" }, pickBtn(camIn, "camera", "Camera", false), pickBtn(libIn, "image", "Gallery", false))),
       h("p", { class: "tiny muted", text: "Product figures from Open Food Facts, the free database built by volunteers, under the Open Database Licence" + (OFF.date ? " (copy taken " + OFF.date + ")" : "") + ". Recipes change, so check the pack if something looks off." })];
   }
 
